@@ -2341,7 +2341,28 @@ bool RISCVInstrInfo::areRVVInstsReassociable(const MachineInstr &Root,
     return false;
 
   // Mask
-  if (RISCVII::usesMaskPolicy(TSFlags)) {
+  // Until RISCVVMV0Elimination, it is a virtual register, a copy of its own.
+  // What two copies of v0 hold may differ.
+  auto GetCopied = [&](Register Reg) {
+    while (const MachineInstr *Def = MRI->getUniqueVRegDef(Reg)) {
+      if (!Def->isFullCopy() || !Def->getOperand(1).getReg().isVirtual())
+        break;
+      Reg = Def->getOperand(1).getReg();
+    }
+    return Reg;
+  };
+  Register Mask;
+  for (const auto &[I, Op] : enumerate(Desc.operands())) {
+    if (Op.RegClass != RISCV::VMV0RegClassID)
+      continue;
+    Mask = Root.getOperand(I).getReg();
+    Register PrevMask = Prev.getOperand(I).getReg();
+    if (Mask != PrevMask &&
+        (!Mask.isVirtual() || !PrevMask.isVirtual() ||
+         GetCopied(Mask) != GetCopied(PrevMask)))
+      return false;
+  }
+  if (Mask == RISCV::V0) {
     const MachineBasicBlock *MBB = Root.getParent();
     const MachineBasicBlock::const_reverse_iterator It1(&Root);
     const MachineBasicBlock::const_reverse_iterator It2(&Prev);
