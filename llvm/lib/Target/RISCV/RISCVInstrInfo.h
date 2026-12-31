@@ -151,8 +151,8 @@ public:
   InstSizeVerifyMode
   getInstSizeVerifyMode(const MachineInstr &MI) const override;
 
-  /// Whether a masked instruction reads any of v0-v15, not only v0.
-  static bool hasMaskRegisters();
+  /// The offset RISCVVectorOffset gives a vector load or store.
+  bool isExtraOperand(const MachineInstr &MI, unsigned OpNum) const override;
 
   const TargetRegisterClass *getRegClass(const MCInstrDesc &MCID,
                                          unsigned OpNum) const override;

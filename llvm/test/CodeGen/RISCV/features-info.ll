@@ -274,6 +274,7 @@
 ; CHECK-NEXT:   xtheadvdot                       - 'XTHeadVdot' (T-Head Vector Extensions for Dot).
 ; CHECK-NEXT:   xventanacondops                  - 'XVentanaCondOps' (Ventana Conditional Ops).
 ; CHECK-NEXT:   xwchc                            - 'Xwchc' (WCH/QingKe additional compressed opcodes).
+; CHECK-NEXT:   xwideregfile                     - 'Xwideregfile' (PyTorchSim Wide Vector Register File: a word in front of a vector instruction names v0-v255, a mask of v0-v15 and a byte offset).
 ; CHECK-NEXT:   za128rs                          - 'Za128rs' (Reservation Set Size of at Most 128 Bytes).
 ; CHECK-NEXT:   za64rs                           - 'Za64rs' (Reservation Set Size of at Most 64 Bytes).
 ; CHECK-NEXT:   zaamo                            - 'Zaamo' (Atomic Memory Operations).

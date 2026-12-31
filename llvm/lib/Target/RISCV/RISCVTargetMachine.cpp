@@ -104,10 +104,6 @@ static cl::opt<bool>
                            cl::desc("Enable Machine Pipeliner for RISC-V"),
                            cl::init(false), cl::Hidden);
 
-static cl::opt<bool> EnableVectorOffsets(
-    "riscv-vector-offsets", cl::init(false), cl::Hidden,
-    cl::desc("Vector loads and stores take a 12-bit byte offset"));
-
 static cl::opt<bool> EnableCFIInstrInserter(
     "riscv-enable-cfi-instr-inserter",
     cl::desc("Enable CFI Instruction Inserter for RISC-V"), cl::init(false),
@@ -280,8 +276,12 @@ RISCVTargetMachine::getSubtargetImpl(const Function &F) const {
 MachineFunctionInfo *RISCVTargetMachine::createMachineFunctionInfo(
     BumpPtrAllocator &Allocator, const Function &F,
     const TargetSubtargetInfo *STI) const {
+  const auto *ST = static_cast<const RISCVSubtarget *>(STI);
+  if (RISCV::getNumVectorRegisters() > 32 && !ST->hasVendorXwideregfile())
+    reportFatalUsageError("riscv-vector-registers above 32 requires "
+                          "'xwideregfile'");
   return RISCVMachineFunctionInfo::create<RISCVMachineFunctionInfo>(
-      Allocator, F, static_cast<const RISCVSubtarget *>(STI));
+      Allocator, F, ST);
 }
 
 TargetTransformInfo
@@ -591,10 +591,10 @@ void RISCVPassConfig::addPreEmitPass() {
   if (TM->getOptLevel() >= CodeGenOptLevel::Default &&
       EnableRISCVCopyPropagation)
     addPass(createMachineCopyPropagationPass(true));
-  if (EnableVectorOffsets)
+  if (TM->getOptLevel() >= CodeGenOptLevel::Default) {
     addPass(createRISCVVectorOffsetPass());
-  if (TM->getOptLevel() >= CodeGenOptLevel::Default)
     addPass(createRISCVLateBranchOptPass());
+  }
   // The IndirectBranchTrackingPass inserts lpad and could have changed the
   // basic block alignment. It must be done before Branch Relaxation to
   // prevent the adjusted offset exceeding the branch range.

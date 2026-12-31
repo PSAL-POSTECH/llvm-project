@@ -1377,6 +1377,7 @@ R"(All available -march extensions for RISC-V
     xtheadvdot           1.0
     xventanacondops      1.0
     xwchc                2.2
+    xwideregfile         1.0
 
 Experimental extensions
     p                    0.21

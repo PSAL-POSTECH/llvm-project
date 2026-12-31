@@ -50,10 +50,6 @@ STATISTIC(NumVRegSpilled,
 STATISTIC(NumVRegReloaded,
           "Number of registers within vector register groups reloaded");
 
-static cl::opt<bool> MaskRegisters(
-    "riscv-mask-registers", cl::init(false), cl::Hidden,
-    cl::desc("A masked instruction reads any of v0-v15, not only v0"));
-
 static cl::opt<bool> PreferWholeRegisterMove(
     "riscv-prefer-whole-register-move", cl::init(false), cl::Hidden,
     cl::desc("Prefer whole register move for vector registers."));
@@ -1984,13 +1980,19 @@ RISCVInstrInfo::optimizeSelect(MachineInstr &MI,
   return NewMI;
 }
 
-bool RISCVInstrInfo::hasMaskRegisters() { return MaskRegisters; }
+bool RISCVInstrInfo::isExtraOperand(const MachineInstr &MI,
+                                    unsigned OpNum) const {
+  return STI.hasVendorXwideregfile() && (MI.mayLoad() || MI.mayStore()) &&
+         OpNum == MI.getDesc().getNumOperands() && MI.getOperand(OpNum).isImm();
+}
 
 const TargetRegisterClass *
 RISCVInstrInfo::getRegClass(const MCInstrDesc &MCID, unsigned OpNum) const {
   const TargetRegisterClass *RC = TargetInstrInfo::getRegClass(MCID, OpNum);
-  return RC == &RISCV::VMV0RegClass && MaskRegisters ? &RISCV::VRMaskRegClass
-                                                     : RC;
+  // The word in front of an instruction names a mask of v0-v15
+  return RC == &RISCV::VMV0RegClass && STI.hasVendorXwideregfile()
+             ? &RISCV::VRMaskRegClass
+             : RC;
 }
 
 // The first register of a vector register, a group or a segment

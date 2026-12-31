@@ -9,8 +9,8 @@
 // A unit-stride or whole-register vector load or store of an address an ADDI
 // computes takes the ADDI's base, and its immediate as the offset of the word
 // in front of the instruction (RISCVMCCodeEmitter). The immediate is an operand
-// after the instruction's own, which the machine verifier does not know. An
-// ADDI nothing reads any more is removed.
+// after the instruction's own (RISCVInstrInfo::isExtraOperand). An ADDI nothing
+// reads any more is removed.
 //
 //===----------------------------------------------------------------------===//
 
@@ -85,7 +85,7 @@ static bool takesOffset(const MachineInstr &MI) {
 }
 
 bool RISCVVectorOffset::runOnMachineFunction(MachineFunction &MF) {
-  if (!MF.getSubtarget<RISCVSubtarget>().hasVInstructions())
+  if (!MF.getSubtarget<RISCVSubtarget>().hasVendorXwideregfile())
     return false;
   const TargetRegisterInfo *TRI = MF.getSubtarget().getRegisterInfo();
   MachineRegisterInfo &MRI = MF.getRegInfo();

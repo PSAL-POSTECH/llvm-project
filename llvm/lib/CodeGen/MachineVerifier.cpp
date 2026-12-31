@@ -2651,7 +2651,7 @@ MachineVerifier::visitMachineOperand(const MachineOperand *MO, unsigned MONum) {
       report("Explicit operand should not be tied", MO, MONum);
   } else if (!MI->isVariadic()) {
     // ARM adds %reg0 operands to indicate predicates. We'll allow that.
-    if (!MO->isValidExcessOperand())
+    if (!MO->isValidExcessOperand() && !TII->isExtraOperand(*MI, MONum))
       report("Extra explicit operand on non-variadic instruction", MO, MONum);
   }
 

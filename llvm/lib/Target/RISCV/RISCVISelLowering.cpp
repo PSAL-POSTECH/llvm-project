@@ -26758,8 +26758,9 @@ RISCVTargetLowering::getRegisterByName(const char *RegName, LLT VT,
   Register Reg = MatchRegisterAltName(RegName);
   if (!Reg)
     Reg = MatchRegisterName(RegName);
-  if (!Reg)
-    return Reg;
+  if (!Reg || (Reg >= RISCV::V0 + RISCV::getNumVectorRegisters() &&
+               Reg <= RISCV::V255))
+    return Register();
 
   BitVector ReservedRegs = Subtarget.getRegisterInfo()->getReservedRegs(MF);
   if (!ReservedRegs.test(Reg) && !Subtarget.isRegisterReservedByUser(Reg))

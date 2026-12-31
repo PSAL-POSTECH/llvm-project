@@ -1284,6 +1284,18 @@ def HasVendorXTHeadVdot : Predicate<"Subtarget->hasVendorXTHeadVdot()">,
                           AssemblerPredicate<(all_of FeatureVendorXTHeadVdot),
                               "'XTHeadVdot' (T-Head Vector Extensions for Dot)">;
 
+// PyTorchSim Extensions
+
+def FeatureVendorXwideregfile
+    : RISCVExtension<1, 0,
+                     "PyTorchSim Wide Vector Register File: a word in front of a vector "
+                     "instruction names v0-v255, a mask of v0-v15 and a byte offset",
+                     [FeatureStdExtZve32x]>;
+def HasVendorXwideregfile
+    : Predicate<"Subtarget->hasVendorXwideregfile()">,
+      AssemblerPredicate<(all_of FeatureVendorXwideregfile),
+                         "'Xwideregfile' (PyTorchSim Wide Vector Register File)">;
+
 // SiFive Extensions
 
 def FeatureVendorXSfvcp

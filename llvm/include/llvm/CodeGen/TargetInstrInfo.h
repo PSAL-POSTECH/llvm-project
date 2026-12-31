@@ -452,6 +452,12 @@ public:
     return InstSizeVerifyMode::NoVerify;
   }
 
+  /// Whether an instruction may have this explicit operand, which its
+  /// description does not list.
+  virtual bool isExtraOperand(const MachineInstr &MI, unsigned OpNum) const {
+    return false;
+  }
+
   /// Return true if the instruction is as cheap as a move instruction.
   ///
   /// Targets for different archs need to override this, and different

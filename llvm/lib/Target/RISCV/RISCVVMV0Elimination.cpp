@@ -106,7 +106,10 @@ bool RISCVVMV0Elimination::runOnMachineFunction(MachineFunction &MF) {
   if (!ST->hasVInstructions())
     return false;
 
-  if (ST->getInstrInfo()->hasMaskRegisters())
+  // Without optimization the mask still goes to v0: the fast allocator might
+  // leave no group of eight registers beside a mask in any other.
+  if (ST->hasVendorXwideregfile() &&
+      MF.getTarget().getOptLevel() != CodeGenOptLevel::None)
     return keepResultsOffMasks(MF);
 
   MachineRegisterInfo &MRI = MF.getRegInfo();
@@ -186,7 +189,8 @@ bool RISCVVMV0Elimination::runOnMachineFunction(MachineFunction &MF) {
     for (MachineInstr &MI : MBB) {
       for (MachineOperand &MO : MI.uses()) {
         if (MO.isReg() && MO.getReg().isVirtual() &&
-            MRI.getRegClass(MO.getReg()) == &RISCV::VMV0RegClass) {
+            (MRI.getRegClass(MO.getReg()) == &RISCV::VMV0RegClass ||
+             MRI.getRegClass(MO.getReg()) == &RISCV::VRMaskRegClass)) {
           MRI.recomputeRegClass(MO.getReg());
           assert((MRI.getRegClass(MO.getReg()) != &RISCV::VMV0RegClass ||
                   MI.isInlineAsm() ||
