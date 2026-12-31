@@ -15332,22 +15332,22 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    sub sp, sp, a0
 ; RV32V-NEXT:    lui a1, 524288
-; RV32V-NEXT:    li s5, 1
+; RV32V-NEXT:    li s4, 1
 ; RV32V-NEXT:    li a3, 2
 ; RV32V-NEXT:    li a2, 4
 ; RV32V-NEXT:    li a0, 8
-; RV32V-NEXT:    li s3, 16
-; RV32V-NEXT:    li s2, 32
-; RV32V-NEXT:    li s4, 64
-; RV32V-NEXT:    li s6, 128
-; RV32V-NEXT:    li s8, 256
-; RV32V-NEXT:    li s0, 512
-; RV32V-NEXT:    li s7, 1024
+; RV32V-NEXT:    li s2, 16
+; RV32V-NEXT:    li s1, 32
+; RV32V-NEXT:    li s3, 64
+; RV32V-NEXT:    li s5, 128
+; RV32V-NEXT:    li s7, 256
+; RV32V-NEXT:    li s8, 512
+; RV32V-NEXT:    li s6, 1024
 ; RV32V-NEXT:    lui ra, 1
 ; RV32V-NEXT:    lui s11, 2
 ; RV32V-NEXT:    lui s10, 4
 ; RV32V-NEXT:    lui s9, 8
-; RV32V-NEXT:    lui s1, 16
+; RV32V-NEXT:    lui s0, 16
 ; RV32V-NEXT:    lui t6, 32
 ; RV32V-NEXT:    lui t5, 64
 ; RV32V-NEXT:    lui t4, 128
@@ -15362,7 +15362,7 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    sw a1, 16(sp)
 ; RV32V-NEXT:    sw zero, 20(sp)
 ; RV32V-NEXT:    sw zero, 272(sp)
-; RV32V-NEXT:    sw s5, 276(sp)
+; RV32V-NEXT:    sw s4, 276(sp)
 ; RV32V-NEXT:    sw zero, 264(sp)
 ; RV32V-NEXT:    sw a3, 268(sp)
 ; RV32V-NEXT:    lui a3, 65536
@@ -15377,48 +15377,49 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vand.vi v24, v12, 4
 ; RV32V-NEXT:    vand.vi v20, v12, 8
 ; RV32V-NEXT:    sw zero, 240(sp)
-; RV32V-NEXT:    sw s3, 244(sp)
-; RV32V-NEXT:    vand.vx v16, v12, s3
+; RV32V-NEXT:    sw s2, 244(sp)
+; RV32V-NEXT:    vand.vx v16, v12, s2
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    mv s2, a0
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    add s2, s2, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    add s2, s2, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, a0, s2
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    addi s3, sp, 16
+; RV32V-NEXT:    addi s2, sp, 16
 ; RV32V-NEXT:    sw zero, 232(sp)
-; RV32V-NEXT:    sw s2, 236(sp)
-; RV32V-NEXT:    vand.vx v0, v12, s2
-; RV32V-NEXT:    addi s2, sp, 272
+; RV32V-NEXT:    sw s1, 236(sp)
+; RV32V-NEXT:    vand.vx v0, v12, s1
+; RV32V-NEXT:    addi s1, sp, 272
 ; RV32V-NEXT:    sw zero, 224(sp)
-; RV32V-NEXT:    sw s4, 228(sp)
+; RV32V-NEXT:    sw s3, 228(sp)
 ; RV32V-NEXT:    vmul.vv v16, v8, v28
 ; RV32V-NEXT:    vmul.vv v28, v8, v4
 ; RV32V-NEXT:    vxor.vv v28, v28, v16
-; RV32V-NEXT:    vand.vx v16, v12, s4
-; RV32V-NEXT:    addi s4, sp, 264
+; RV32V-NEXT:    vand.vx v16, v12, s3
+; RV32V-NEXT:    addi s3, sp, 264
 ; RV32V-NEXT:    sw zero, 216(sp)
-; RV32V-NEXT:    sw s6, 220(sp)
+; RV32V-NEXT:    sw s5, 220(sp)
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v28, v28, v24
-; RV32V-NEXT:    vand.vx v24, v12, s6
-; RV32V-NEXT:    addi s6, sp, 256
+; RV32V-NEXT:    vand.vx v24, v12, s5
+; RV32V-NEXT:    addi s5, sp, 256
 ; RV32V-NEXT:    sw zero, 208(sp)
-; RV32V-NEXT:    sw s8, 212(sp)
+; RV32V-NEXT:    sw s7, 212(sp)
 ; RV32V-NEXT:    vmul.vv v20, v8, v20
 ; RV32V-NEXT:    vxor.vv v20, v28, v20
-; RV32V-NEXT:    vand.vx v28, v12, s8
-; RV32V-NEXT:    addi s8, sp, 248
+; RV32V-NEXT:    vand.vx v28, v12, s7
+; RV32V-NEXT:    addi s7, sp, 248
 ; RV32V-NEXT:    sw zero, 200(sp)
-; RV32V-NEXT:    sw s0, 204(sp)
+; RV32V-NEXT:    sw s8, 204(sp)
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    sw a1, 4(sp) # 4-byte Folded Spill
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a1, a1, a0
@@ -15426,18 +15427,20 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    lw a1, 4(sp) # 4-byte Folded Reload
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v4, (a0) # vscale x 32-byte Folded Reload
 ; RV32V-NEXT:    vmul.vv v4, v8, v4
 ; RV32V-NEXT:    vxor.vv v20, v20, v4
-; RV32V-NEXT:    vand.vx v4, v12, s0
+; RV32V-NEXT:    vand.vx v4, v12, s8
+; RV32V-NEXT:    addi s8, sp, 240
 ; RV32V-NEXT:    sw zero, 192(sp)
-; RV32V-NEXT:    sw s7, 196(sp)
+; RV32V-NEXT:    sw s6, 196(sp)
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v20, v20, v0
-; RV32V-NEXT:    vand.vx v0, v12, s7
-; RV32V-NEXT:    slli a0, s5, 11
+; RV32V-NEXT:    vand.vx v0, v12, s6
+; RV32V-NEXT:    slli a0, s4, 11
 ; RV32V-NEXT:    vmul.vv v16, v8, v16
 ; RV32V-NEXT:    vxor.vv v20, v20, v16
 ; RV32V-NEXT:    vand.vx v16, v12, ra
@@ -15445,7 +15448,7 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    sw a0, 188(sp)
 ; RV32V-NEXT:    sw zero, 176(sp)
 ; RV32V-NEXT:    sw ra, 180(sp)
-; RV32V-NEXT:    addi s5, sp, 224
+; RV32V-NEXT:    addi s6, sp, 224
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v24, v20, v24
 ; RV32V-NEXT:    vand.vx v20, v12, s11
@@ -15470,10 +15473,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    addi ra, sp, 192
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v0, v4, v0
-; RV32V-NEXT:    vand.vx v4, v12, s1
+; RV32V-NEXT:    vand.vx v4, v12, s0
 ; RV32V-NEXT:    sw zero, 144(sp)
-; RV32V-NEXT:    sw s1, 148(sp)
-; RV32V-NEXT:    addi s1, sp, 184
+; RV32V-NEXT:    sw s0, 148(sp)
+; RV32V-NEXT:    addi s4, sp, 184
 ; RV32V-NEXT:    vmul.vv v16, v8, v16
 ; RV32V-NEXT:    vxor.vv v0, v0, v16
 ; RV32V-NEXT:    vand.vx v16, v12, t6
@@ -15527,13 +15530,13 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vand.vx v28, v12, a6
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    mv a7, a0
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    add a7, a7, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    add a7, a7, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, a0, a7
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs4r.v v28, (a0) # vscale x 32-byte Folded Spill
@@ -15545,11 +15548,11 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vand.vx v28, v12, a5
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    mv a6, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    add a6, a6, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, a0, a6
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs4r.v v28, (a0) # vscale x 32-byte Folded Spill
@@ -15575,374 +15578,374 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    sw a2, 44(sp)
 ; RV32V-NEXT:    addi a3, sp, 80
 ; RV32V-NEXT:    sw zero, 32(sp)
-; RV32V-NEXT:    lui a1, 262144
-; RV32V-NEXT:    sw a1, 36(sp)
+; RV32V-NEXT:    lui a0, 262144
+; RV32V-NEXT:    sw a0, 36(sp)
 ; RV32V-NEXT:    sw zero, 24(sp)
-; RV32V-NEXT:    lui a0, 524288
-; RV32V-NEXT:    sw a0, 28(sp)
+; RV32V-NEXT:    sw a1, 28(sp)
 ; RV32V-NEXT:    addi a2, sp, 72
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v20, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    sw a7, 4(sp) # 4-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    mv a7, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a7, a7, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a7, a7, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a7
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vl4r.v v20, (a1) # vscale x 32-byte Folded Reload
 ; RV32V-NEXT:    vmul.vv v20, v8, v20
 ; RV32V-NEXT:    vxor.vv v20, v16, v20
-; RV32V-NEXT:    vlse64.v v16, (s3), zero
-; RV32V-NEXT:    addi s3, sp, 64
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v0, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vlse64.v v16, (s2), zero
+; RV32V-NEXT:    addi s2, sp, 64
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 4
+; RV32V-NEXT:    mv a7, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a7, a7, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a7
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vl4r.v v0, (a1) # vscale x 32-byte Folded Reload
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v0, v20, v0
-; RV32V-NEXT:    vlse64.v v20, (s2), zero
-; RV32V-NEXT:    addi s2, sp, 56
+; RV32V-NEXT:    vlse64.v v20, (s1), zero
+; RV32V-NEXT:    addi a1, sp, 56
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v0, v0, v24
-; RV32V-NEXT:    vlse64.v v24, (s4), zero
-; RV32V-NEXT:    addi s4, sp, 48
+; RV32V-NEXT:    vlse64.v v24, (s3), zero
+; RV32V-NEXT:    addi s1, sp, 48
 ; RV32V-NEXT:    vmul.vv v28, v8, v28
 ; RV32V-NEXT:    vxor.vv v0, v0, v28
-; RV32V-NEXT:    vlse64.v v28, (s6), zero
-; RV32V-NEXT:    addi s6, sp, 40
+; RV32V-NEXT:    vlse64.v v28, (s5), zero
+; RV32V-NEXT:    addi s3, sp, 40
 ; RV32V-NEXT:    vmul.vv v4, v8, v4
 ; RV32V-NEXT:    vxor.vv v4, v0, v4
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v4, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v4, (s8), zero
-; RV32V-NEXT:    addi s8, sp, 32
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    mv s5, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add s5, s5, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add s5, s5, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, s5
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs4r.v v4, (a7) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v4, (s7), zero
+; RV32V-NEXT:    addi s5, sp, 32
+; RV32V-NEXT:    vlse64.v v0, (s8), zero
+; RV32V-NEXT:    addi s7, sp, 24
 ; RV32V-NEXT:    vand.vv v16, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    addi a7, sp, 288
+; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    mv s8, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add s8, s8, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, s8
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    mv s8, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add s8, s8, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add s8, s8, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, s8
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s7, s7, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s7
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    addi a0, sp, 24
-; RV32V-NEXT:    addi s7, sp, 240
-; RV32V-NEXT:    vlse64.v v16, (s7), zero
-; RV32V-NEXT:    addi s7, sp, 232
-; RV32V-NEXT:    vlse64.v v20, (s7), zero
-; RV32V-NEXT:    vlse64.v v24, (s5), zero
-; RV32V-NEXT:    vlse64.v v28, (s11), zero
-; RV32V-NEXT:    vand.vv v16, v12, v16
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 4
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    mv s7, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s7, s7, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s5, s5, s7
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    mv s7, s5
-; RV32V-NEXT:    slli s5, s5, 4
-; RV32V-NEXT:    add s5, s5, s7
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    mv s7, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s7, s7, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s7, s7, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s5, s5, s7
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v20, (s10), zero
-; RV32V-NEXT:    vlse64.v v24, (s9), zero
-; RV32V-NEXT:    vlse64.v v28, (ra), zero
-; RV32V-NEXT:    vlse64.v v4, (s1), zero
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr s1, vlenb
-; RV32V-NEXT:    slli s1, s1, 2
-; RV32V-NEXT:    mv s5, s1
-; RV32V-NEXT:    slli s1, s1, 1
-; RV32V-NEXT:    add s1, s1, s5
-; RV32V-NEXT:    add s1, sp, s1
-; RV32V-NEXT:    addi s1, s1, 288
-; RV32V-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr s1, vlenb
-; RV32V-NEXT:    slli s1, s1, 3
-; RV32V-NEXT:    mv s5, s1
-; RV32V-NEXT:    slli s1, s1, 2
-; RV32V-NEXT:    add s1, s1, s5
-; RV32V-NEXT:    add s1, sp, s1
-; RV32V-NEXT:    addi s1, s1, 288
-; RV32V-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr s1, vlenb
-; RV32V-NEXT:    slli s1, s1, 6
-; RV32V-NEXT:    add s1, sp, s1
-; RV32V-NEXT:    addi s1, s1, 288
-; RV32V-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr s1, vlenb
-; RV32V-NEXT:    slli s1, s1, 3
-; RV32V-NEXT:    mv s5, s1
-; RV32V-NEXT:    slli s1, s1, 1
-; RV32V-NEXT:    add s5, s5, s1
-; RV32V-NEXT:    slli s1, s1, 2
-; RV32V-NEXT:    add s1, s1, s5
-; RV32V-NEXT:    add s1, sp, s1
-; RV32V-NEXT:    addi s1, s1, 288
-; RV32V-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s0), zero
-; RV32V-NEXT:    vlse64.v v28, (t6), zero
-; RV32V-NEXT:    vlse64.v v4, (t5), zero
-; RV32V-NEXT:    vlse64.v v0, (t4), zero
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr t4, vlenb
-; RV32V-NEXT:    slli t4, t4, 3
-; RV32V-NEXT:    add t4, sp, t4
-; RV32V-NEXT:    addi t4, t4, 288
-; RV32V-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr t4, vlenb
-; RV32V-NEXT:    slli t4, t4, 2
-; RV32V-NEXT:    mv t5, t4
-; RV32V-NEXT:    slli t4, t4, 3
-; RV32V-NEXT:    add t4, t4, t5
-; RV32V-NEXT:    add t4, sp, t4
-; RV32V-NEXT:    addi t4, t4, 288
-; RV32V-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr t4, vlenb
-; RV32V-NEXT:    slli t4, t4, 2
-; RV32V-NEXT:    mv t5, t4
-; RV32V-NEXT:    slli t4, t4, 1
-; RV32V-NEXT:    add t5, t5, t4
-; RV32V-NEXT:    slli t4, t4, 1
-; RV32V-NEXT:    add t5, t5, t4
-; RV32V-NEXT:    slli t4, t4, 1
-; RV32V-NEXT:    add t4, t4, t5
-; RV32V-NEXT:    add t4, sp, t4
-; RV32V-NEXT:    addi t4, t4, 288
-; RV32V-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 3
+; RV32V-NEXT:    mv a7, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add a7, a7, s8
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    add s8, s8, a7
+; RV32V-NEXT:    lw a7, 4(sp) # 4-byte Folded Reload
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    addi s8, sp, 232
+; RV32V-NEXT:    vlse64.v v24, (s8), zero
+; RV32V-NEXT:    vlse64.v v28, (s6), zero
+; RV32V-NEXT:    vlse64.v v4, (s11), zero
 ; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    csrr s6, vlenb
+; RV32V-NEXT:    slli s6, s6, 3
+; RV32V-NEXT:    mv s8, s6
+; RV32V-NEXT:    slli s6, s6, 1
+; RV32V-NEXT:    add s6, s6, s8
+; RV32V-NEXT:    add s6, sp, s6
+; RV32V-NEXT:    addi s6, s6, 288
+; RV32V-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v24
+; RV32V-NEXT:    csrr s6, vlenb
+; RV32V-NEXT:    slli s6, s6, 3
+; RV32V-NEXT:    mv s8, s6
+; RV32V-NEXT:    slli s6, s6, 1
+; RV32V-NEXT:    add s8, s8, s6
+; RV32V-NEXT:    slli s6, s6, 1
+; RV32V-NEXT:    add s6, s6, s8
+; RV32V-NEXT:    add s6, sp, s6
+; RV32V-NEXT:    addi s6, s6, 288
+; RV32V-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v28
+; RV32V-NEXT:    csrr s6, vlenb
+; RV32V-NEXT:    slli s6, s6, 2
+; RV32V-NEXT:    mv s8, s6
+; RV32V-NEXT:    slli s6, s6, 2
+; RV32V-NEXT:    add s8, s8, s6
+; RV32V-NEXT:    slli s6, s6, 2
+; RV32V-NEXT:    add s6, s6, s8
+; RV32V-NEXT:    add s6, sp, s6
+; RV32V-NEXT:    addi s6, s6, 288
+; RV32V-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr s6, vlenb
+; RV32V-NEXT:    slli s6, s6, 4
+; RV32V-NEXT:    mv s8, s6
+; RV32V-NEXT:    slli s6, s6, 1
+; RV32V-NEXT:    add s8, s8, s6
+; RV32V-NEXT:    slli s6, s6, 1
+; RV32V-NEXT:    add s6, s6, s8
+; RV32V-NEXT:    add s6, sp, s6
+; RV32V-NEXT:    addi s6, s6, 288
+; RV32V-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s10), zero
+; RV32V-NEXT:    vlse64.v v28, (s9), zero
+; RV32V-NEXT:    vlse64.v v4, (ra), zero
+; RV32V-NEXT:    vlse64.v v0, (s4), zero
+; RV32V-NEXT:    vand.vv v16, v12, v24
+; RV32V-NEXT:    csrr s4, vlenb
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    mv s6, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s4, s4, s6
+; RV32V-NEXT:    add s4, sp, s4
+; RV32V-NEXT:    addi s4, s4, 288
+; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v28
+; RV32V-NEXT:    csrr s4, vlenb
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    mv s6, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s6, s6, s4
+; RV32V-NEXT:    slli s4, s4, 1
+; RV32V-NEXT:    add s4, s4, s6
+; RV32V-NEXT:    add s4, sp, s4
+; RV32V-NEXT:    addi s4, s4, 288
+; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr s4, vlenb
+; RV32V-NEXT:    slli s4, s4, 4
+; RV32V-NEXT:    mv s6, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s4, s4, s6
+; RV32V-NEXT:    add s4, sp, s4
+; RV32V-NEXT:    addi s4, s4, 288
+; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    csrr s4, vlenb
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    mv s6, s4
+; RV32V-NEXT:    slli s4, s4, 1
+; RV32V-NEXT:    add s6, s6, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s6, s6, s4
+; RV32V-NEXT:    slli s4, s4, 1
+; RV32V-NEXT:    add s4, s4, s6
+; RV32V-NEXT:    add s4, sp, s4
+; RV32V-NEXT:    addi s4, s4, 288
+; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v28, (s0), zero
+; RV32V-NEXT:    vlse64.v v4, (t6), zero
+; RV32V-NEXT:    vlse64.v v0, (t5), zero
+; RV32V-NEXT:    vlse64.v v16, (t4), zero
+; RV32V-NEXT:    vand.vv v28, v12, v28
+; RV32V-NEXT:    vand.vv v20, v12, v4
+; RV32V-NEXT:    csrr t4, vlenb
+; RV32V-NEXT:    slli t4, t4, 4
+; RV32V-NEXT:    mv t5, t4
+; RV32V-NEXT:    slli t4, t4, 1
+; RV32V-NEXT:    add t4, t4, t5
+; RV32V-NEXT:    add t4, sp, t4
+; RV32V-NEXT:    addi t4, t4, 288
+; RV32V-NEXT:    vs4r.v v20, (t4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v20, v12, v0
 ; RV32V-NEXT:    csrr t4, vlenb
 ; RV32V-NEXT:    slli t4, t4, 2
 ; RV32V-NEXT:    mv t5, t4
+; RV32V-NEXT:    slli t4, t4, 1
+; RV32V-NEXT:    add t5, t5, t4
+; RV32V-NEXT:    slli t4, t4, 3
+; RV32V-NEXT:    add t4, t4, t5
+; RV32V-NEXT:    add t4, sp, t4
+; RV32V-NEXT:    addi t4, t4, 288
+; RV32V-NEXT:    vs4r.v v20, (t4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v16
+; RV32V-NEXT:    csrr t4, vlenb
+; RV32V-NEXT:    slli t4, t4, 3
+; RV32V-NEXT:    mv t5, t4
 ; RV32V-NEXT:    slli t4, t4, 2
 ; RV32V-NEXT:    add t5, t5, t4
-; RV32V-NEXT:    slli t4, t4, 2
+; RV32V-NEXT:    slli t4, t4, 1
 ; RV32V-NEXT:    add t4, t4, t5
 ; RV32V-NEXT:    add t4, sp, t4
 ; RV32V-NEXT:    addi t4, t4, 288
 ; RV32V-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v28, (t3), zero
-; RV32V-NEXT:    vlse64.v v4, (t2), zero
-; RV32V-NEXT:    vlse64.v v0, (t1), zero
-; RV32V-NEXT:    vlse64.v v16, (t0), zero
-; RV32V-NEXT:    vand.vv v20, v12, v28
-; RV32V-NEXT:    csrr t0, vlenb
-; RV32V-NEXT:    slli t0, t0, 2
-; RV32V-NEXT:    add t0, sp, t0
-; RV32V-NEXT:    addi t0, t0, 288
-; RV32V-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v20, v12, v4
-; RV32V-NEXT:    csrr t0, vlenb
-; RV32V-NEXT:    slli t0, t0, 5
-; RV32V-NEXT:    add t0, sp, t0
-; RV32V-NEXT:    addi t0, t0, 288
-; RV32V-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v20, v12, v0
-; RV32V-NEXT:    csrr t0, vlenb
-; RV32V-NEXT:    slli t0, t0, 3
-; RV32V-NEXT:    mv t1, t0
-; RV32V-NEXT:    slli t0, t0, 1
-; RV32V-NEXT:    add t1, t1, t0
-; RV32V-NEXT:    slli t0, t0, 1
-; RV32V-NEXT:    add t0, t0, t1
-; RV32V-NEXT:    add t0, sp, t0
-; RV32V-NEXT:    addi t0, t0, 288
-; RV32V-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v16, (t3), zero
+; RV32V-NEXT:    vlse64.v v0, (t2), zero
+; RV32V-NEXT:    vlse64.v v4, (t1), zero
+; RV32V-NEXT:    vlse64.v v20, (t0), zero
 ; RV32V-NEXT:    vand.vv v16, v12, v16
 ; RV32V-NEXT:    csrr t0, vlenb
 ; RV32V-NEXT:    slli t0, t0, 4
+; RV32V-NEXT:    add t0, sp, t0
+; RV32V-NEXT:    addi t0, t0, 288
+; RV32V-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    csrr t0, vlenb
+; RV32V-NEXT:    slli t0, t0, 2
 ; RV32V-NEXT:    mv t1, t0
+; RV32V-NEXT:    slli t0, t0, 1
+; RV32V-NEXT:    add t1, t1, t0
 ; RV32V-NEXT:    slli t0, t0, 2
 ; RV32V-NEXT:    add t0, t0, t1
 ; RV32V-NEXT:    add t0, sp, t0
 ; RV32V-NEXT:    addi t0, t0, 288
 ; RV32V-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v16, (a7), zero
-; RV32V-NEXT:    vlse64.v v0, (a6), zero
-; RV32V-NEXT:    vlse64.v v20, (a5), zero
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr t0, vlenb
+; RV32V-NEXT:    slli t0, t0, 3
+; RV32V-NEXT:    mv t1, t0
+; RV32V-NEXT:    slli t0, t0, 3
+; RV32V-NEXT:    add t0, t0, t1
+; RV32V-NEXT:    add t0, sp, t0
+; RV32V-NEXT:    addi t0, t0, 288
+; RV32V-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    csrr t0, vlenb
+; RV32V-NEXT:    slli t0, t0, 2
+; RV32V-NEXT:    mv t1, t0
+; RV32V-NEXT:    slli t0, t0, 3
+; RV32V-NEXT:    add t1, t1, t0
+; RV32V-NEXT:    slli t0, t0, 1
+; RV32V-NEXT:    add t0, t0, t1
+; RV32V-NEXT:    add t0, sp, t0
+; RV32V-NEXT:    addi t0, t0, 288
+; RV32V-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v20, (a7), zero
+; RV32V-NEXT:    vlse64.v v4, (a6), zero
+; RV32V-NEXT:    vlse64.v v16, (a5), zero
 ; RV32V-NEXT:    vlse64.v v24, (a4), zero
-; RV32V-NEXT:    vand.vv v4, v12, v16
-; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    vand.vv v0, v12, v20
+; RV32V-NEXT:    vand.vv v20, v12, v4
 ; RV32V-NEXT:    csrr a4, vlenb
-; RV32V-NEXT:    slli a4, a4, 2
+; RV32V-NEXT:    slli a4, a4, 3
 ; RV32V-NEXT:    mv a5, a4
-; RV32V-NEXT:    slli a4, a4, 1
-; RV32V-NEXT:    add a5, a5, a4
-; RV32V-NEXT:    slli a4, a4, 1
+; RV32V-NEXT:    slli a4, a4, 2
 ; RV32V-NEXT:    add a4, a4, a5
 ; RV32V-NEXT:    add a4, sp, a4
 ; RV32V-NEXT:    addi a4, a4, 288
-; RV32V-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    vs4r.v v20, (a4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v16
 ; RV32V-NEXT:    csrr a4, vlenb
 ; RV32V-NEXT:    slli a4, a4, 2
 ; RV32V-NEXT:    mv a5, a4
-; RV32V-NEXT:    slli a4, a4, 2
-; RV32V-NEXT:    add a5, a5, a4
-; RV32V-NEXT:    slli a4, a4, 1
+; RV32V-NEXT:    slli a4, a4, 4
 ; RV32V-NEXT:    add a4, a4, a5
 ; RV32V-NEXT:    add a4, sp, a4
 ; RV32V-NEXT:    addi a4, a4, 288
 ; RV32V-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v24
 ; RV32V-NEXT:    csrr a4, vlenb
-; RV32V-NEXT:    slli a4, a4, 2
+; RV32V-NEXT:    slli a4, a4, 5
 ; RV32V-NEXT:    mv a5, a4
 ; RV32V-NEXT:    slli a4, a4, 1
-; RV32V-NEXT:    add a5, a5, a4
-; RV32V-NEXT:    slli a4, a4, 3
 ; RV32V-NEXT:    add a4, a4, a5
 ; RV32V-NEXT:    add a4, sp, a4
 ; RV32V-NEXT:    addi a4, a4, 288
 ; RV32V-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v16, (a3), zero
 ; RV32V-NEXT:    vlse64.v v20, (a2), zero
-; RV32V-NEXT:    vlse64.v v24, (s3), zero
-; RV32V-NEXT:    vlse64.v v28, (s2), zero
-; RV32V-NEXT:    vand.vv v0, v12, v16
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    mv a3, a2
-; RV32V-NEXT:    slli a2, a2, 1
-; RV32V-NEXT:    add a2, a2, a3
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 4
-; RV32V-NEXT:    mv a3, a2
-; RV32V-NEXT:    slli a2, a2, 1
-; RV32V-NEXT:    add a2, a2, a3
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    mv a3, a2
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    add a2, a2, a3
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v16, (s4), zero
-; RV32V-NEXT:    vlse64.v v20, (s6), zero
-; RV32V-NEXT:    vlse64.v v24, (s8), zero
-; RV32V-NEXT:    vlse64.v v28, (a0), zero
+; RV32V-NEXT:    vlse64.v v24, (s2), zero
+; RV32V-NEXT:    vlse64.v v4, (a1), zero
 ; RV32V-NEXT:    vand.vv v16, v12, v16
-; RV32V-NEXT:    addi a0, sp, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a2, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a2
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v24
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 6
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v16, (s1), zero
+; RV32V-NEXT:    vlse64.v v20, (s3), zero
+; RV32V-NEXT:    vlse64.v v24, (s5), zero
+; RV32V-NEXT:    vlse64.v v4, (s7), zero
+; RV32V-NEXT:    vand.vv v16, v12, v16
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v12, v24
-; RV32V-NEXT:    vand.vv v20, v12, v28
-; RV32V-NEXT:    vand.vx v12, v12, a1
+; RV32V-NEXT:    vand.vv v20, v12, v4
+; RV32V-NEXT:    vand.vx v12, v12, a0
 ; RV32V-NEXT:    vmul.vv v12, v8, v12
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
@@ -15957,6 +15960,246 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
 ; RV32V-NEXT:    vxor.vv v12, v16, v12
+; RV32V-NEXT:    addi a0, sp, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    vmul.vv v16, v8, v28
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    vmul.vv v16, v8, v0
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 5
 ; RV32V-NEXT:    mv a1, a0
@@ -15970,110 +16213,17 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -16088,8 +16238,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vmul.vv v16, v8, v16
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 2
@@ -16101,49 +16253,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -16151,112 +16260,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    vmul.vv v16, v8, v4
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    vmul.vv v16, v8, v0
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    addi a0, sp, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -16589,22 +16592,22 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    sub sp, sp, a0
 ; RV32ZVBC32-NEXT:    lui a1, 524288
-; RV32ZVBC32-NEXT:    li s5, 1
+; RV32ZVBC32-NEXT:    li s4, 1
 ; RV32ZVBC32-NEXT:    li a3, 2
 ; RV32ZVBC32-NEXT:    li a2, 4
 ; RV32ZVBC32-NEXT:    li a0, 8
-; RV32ZVBC32-NEXT:    li s3, 16
-; RV32ZVBC32-NEXT:    li s2, 32
-; RV32ZVBC32-NEXT:    li s4, 64
-; RV32ZVBC32-NEXT:    li s6, 128
-; RV32ZVBC32-NEXT:    li s8, 256
-; RV32ZVBC32-NEXT:    li s0, 512
-; RV32ZVBC32-NEXT:    li s7, 1024
+; RV32ZVBC32-NEXT:    li s2, 16
+; RV32ZVBC32-NEXT:    li s1, 32
+; RV32ZVBC32-NEXT:    li s3, 64
+; RV32ZVBC32-NEXT:    li s5, 128
+; RV32ZVBC32-NEXT:    li s7, 256
+; RV32ZVBC32-NEXT:    li s8, 512
+; RV32ZVBC32-NEXT:    li s6, 1024
 ; RV32ZVBC32-NEXT:    lui ra, 1
 ; RV32ZVBC32-NEXT:    lui s11, 2
 ; RV32ZVBC32-NEXT:    lui s10, 4
 ; RV32ZVBC32-NEXT:    lui s9, 8
-; RV32ZVBC32-NEXT:    lui s1, 16
+; RV32ZVBC32-NEXT:    lui s0, 16
 ; RV32ZVBC32-NEXT:    lui t6, 32
 ; RV32ZVBC32-NEXT:    lui t5, 64
 ; RV32ZVBC32-NEXT:    lui t4, 128
@@ -16619,7 +16622,7 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    sw a1, 16(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 20(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 272(sp)
-; RV32ZVBC32-NEXT:    sw s5, 276(sp)
+; RV32ZVBC32-NEXT:    sw s4, 276(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 264(sp)
 ; RV32ZVBC32-NEXT:    sw a3, 268(sp)
 ; RV32ZVBC32-NEXT:    lui a3, 65536
@@ -16634,48 +16637,49 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vand.vi v24, v12, 4
 ; RV32ZVBC32-NEXT:    vand.vi v20, v12, 8
 ; RV32ZVBC32-NEXT:    sw zero, 240(sp)
-; RV32ZVBC32-NEXT:    sw s3, 244(sp)
-; RV32ZVBC32-NEXT:    vand.vx v16, v12, s3
+; RV32ZVBC32-NEXT:    sw s2, 244(sp)
+; RV32ZVBC32-NEXT:    vand.vx v16, v12, s2
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    mv s2, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    add s2, s2, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    add s2, s2, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, a0, s2
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s3, sp, 16
+; RV32ZVBC32-NEXT:    addi s2, sp, 16
 ; RV32ZVBC32-NEXT:    sw zero, 232(sp)
-; RV32ZVBC32-NEXT:    sw s2, 236(sp)
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, s2
-; RV32ZVBC32-NEXT:    addi s2, sp, 272
+; RV32ZVBC32-NEXT:    sw s1, 236(sp)
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, s1
+; RV32ZVBC32-NEXT:    addi s1, sp, 272
 ; RV32ZVBC32-NEXT:    sw zero, 224(sp)
-; RV32ZVBC32-NEXT:    sw s4, 228(sp)
+; RV32ZVBC32-NEXT:    sw s3, 228(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v28
 ; RV32ZVBC32-NEXT:    vmul.vv v28, v8, v4
 ; RV32ZVBC32-NEXT:    vxor.vv v28, v28, v16
-; RV32ZVBC32-NEXT:    vand.vx v16, v12, s4
-; RV32ZVBC32-NEXT:    addi s4, sp, 264
+; RV32ZVBC32-NEXT:    vand.vx v16, v12, s3
+; RV32ZVBC32-NEXT:    addi s3, sp, 264
 ; RV32ZVBC32-NEXT:    sw zero, 216(sp)
-; RV32ZVBC32-NEXT:    sw s6, 220(sp)
+; RV32ZVBC32-NEXT:    sw s5, 220(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v28, v28, v24
-; RV32ZVBC32-NEXT:    vand.vx v24, v12, s6
-; RV32ZVBC32-NEXT:    addi s6, sp, 256
+; RV32ZVBC32-NEXT:    vand.vx v24, v12, s5
+; RV32ZVBC32-NEXT:    addi s5, sp, 256
 ; RV32ZVBC32-NEXT:    sw zero, 208(sp)
-; RV32ZVBC32-NEXT:    sw s8, 212(sp)
+; RV32ZVBC32-NEXT:    sw s7, 212(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v20, v8, v20
 ; RV32ZVBC32-NEXT:    vxor.vv v20, v28, v20
-; RV32ZVBC32-NEXT:    vand.vx v28, v12, s8
-; RV32ZVBC32-NEXT:    addi s8, sp, 248
+; RV32ZVBC32-NEXT:    vand.vx v28, v12, s7
+; RV32ZVBC32-NEXT:    addi s7, sp, 248
 ; RV32ZVBC32-NEXT:    sw zero, 200(sp)
-; RV32ZVBC32-NEXT:    sw s0, 204(sp)
+; RV32ZVBC32-NEXT:    sw s8, 204(sp)
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    sw a1, 4(sp) # 4-byte Folded Spill
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
@@ -16683,18 +16687,20 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    lw a1, 4(sp) # 4-byte Folded Reload
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v4, (a0) # vscale x 32-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vmul.vv v4, v8, v4
 ; RV32ZVBC32-NEXT:    vxor.vv v20, v20, v4
-; RV32ZVBC32-NEXT:    vand.vx v4, v12, s0
+; RV32ZVBC32-NEXT:    vand.vx v4, v12, s8
+; RV32ZVBC32-NEXT:    addi s8, sp, 240
 ; RV32ZVBC32-NEXT:    sw zero, 192(sp)
-; RV32ZVBC32-NEXT:    sw s7, 196(sp)
+; RV32ZVBC32-NEXT:    sw s6, 196(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v20, v20, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, s7
-; RV32ZVBC32-NEXT:    slli a0, s5, 11
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, s6
+; RV32ZVBC32-NEXT:    slli a0, s4, 11
 ; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
 ; RV32ZVBC32-NEXT:    vxor.vv v20, v20, v16
 ; RV32ZVBC32-NEXT:    vand.vx v16, v12, ra
@@ -16702,7 +16708,7 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    sw a0, 188(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 176(sp)
 ; RV32ZVBC32-NEXT:    sw ra, 180(sp)
-; RV32ZVBC32-NEXT:    addi s5, sp, 224
+; RV32ZVBC32-NEXT:    addi s6, sp, 224
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v20, v24
 ; RV32ZVBC32-NEXT:    vand.vx v20, v12, s11
@@ -16727,10 +16733,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    addi ra, sp, 192
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v0, v4, v0
-; RV32ZVBC32-NEXT:    vand.vx v4, v12, s1
+; RV32ZVBC32-NEXT:    vand.vx v4, v12, s0
 ; RV32ZVBC32-NEXT:    sw zero, 144(sp)
-; RV32ZVBC32-NEXT:    sw s1, 148(sp)
-; RV32ZVBC32-NEXT:    addi s1, sp, 184
+; RV32ZVBC32-NEXT:    sw s0, 148(sp)
+; RV32ZVBC32-NEXT:    addi s4, sp, 184
 ; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
 ; RV32ZVBC32-NEXT:    vxor.vv v0, v0, v16
 ; RV32ZVBC32-NEXT:    vand.vx v16, v12, t6
@@ -16784,13 +16790,13 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vand.vx v28, v12, a6
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    mv a7, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    add a7, a7, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    add a7, a7, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, a0, a7
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v28, (a0) # vscale x 32-byte Folded Spill
@@ -16802,11 +16808,11 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vand.vx v28, v12, a5
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    mv a6, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    add a6, a6, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, a0, a6
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v28, (a0) # vscale x 32-byte Folded Spill
@@ -16832,374 +16838,374 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    sw a2, 44(sp)
 ; RV32ZVBC32-NEXT:    addi a3, sp, 80
 ; RV32ZVBC32-NEXT:    sw zero, 32(sp)
-; RV32ZVBC32-NEXT:    lui a1, 262144
-; RV32ZVBC32-NEXT:    sw a1, 36(sp)
+; RV32ZVBC32-NEXT:    lui a0, 262144
+; RV32ZVBC32-NEXT:    sw a0, 36(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 24(sp)
-; RV32ZVBC32-NEXT:    lui a0, 524288
-; RV32ZVBC32-NEXT:    sw a0, 28(sp)
+; RV32ZVBC32-NEXT:    sw a1, 28(sp)
 ; RV32ZVBC32-NEXT:    addi a2, sp, 72
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v20, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    sw a7, 4(sp) # 4-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    mv a7, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a7, a7, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a7, a7, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a7
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vl4r.v v20, (a1) # vscale x 32-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vmul.vv v20, v8, v20
 ; RV32ZVBC32-NEXT:    vxor.vv v20, v16, v20
-; RV32ZVBC32-NEXT:    vlse64.v v16, (s3), zero
-; RV32ZVBC32-NEXT:    addi s3, sp, 64
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v0, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vlse64.v v16, (s2), zero
+; RV32ZVBC32-NEXT:    addi s2, sp, 64
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 4
+; RV32ZVBC32-NEXT:    mv a7, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a7, a7, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a7
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vl4r.v v0, (a1) # vscale x 32-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v0, v20, v0
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s2), zero
-; RV32ZVBC32-NEXT:    addi s2, sp, 56
+; RV32ZVBC32-NEXT:    vlse64.v v20, (s1), zero
+; RV32ZVBC32-NEXT:    addi a1, sp, 56
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v0, v0, v24
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s4), zero
-; RV32ZVBC32-NEXT:    addi s4, sp, 48
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s3), zero
+; RV32ZVBC32-NEXT:    addi s1, sp, 48
 ; RV32ZVBC32-NEXT:    vmul.vv v28, v8, v28
 ; RV32ZVBC32-NEXT:    vxor.vv v0, v0, v28
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s6), zero
-; RV32ZVBC32-NEXT:    addi s6, sp, 40
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s5), zero
+; RV32ZVBC32-NEXT:    addi s3, sp, 40
 ; RV32ZVBC32-NEXT:    vmul.vv v4, v8, v4
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v0, v4
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v4, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v4, (s8), zero
-; RV32ZVBC32-NEXT:    addi s8, sp, 32
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    mv s5, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add s5, s5, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add s5, s5, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, s5
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs4r.v v4, (a7) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s7), zero
+; RV32ZVBC32-NEXT:    addi s5, sp, 32
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s8), zero
+; RV32ZVBC32-NEXT:    addi s7, sp, 24
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi a7, sp, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    mv s8, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add s8, s8, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, s8
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    mv s8, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add s8, s8, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add s8, s8, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, s8
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s7, s7, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s7
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi a0, sp, 24
-; RV32ZVBC32-NEXT:    addi s7, sp, 240
-; RV32ZVBC32-NEXT:    vlse64.v v16, (s7), zero
-; RV32ZVBC32-NEXT:    addi s7, sp, 232
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s7), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s11), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 4
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    mv s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s7
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    mv s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 4
-; RV32ZVBC32-NEXT:    add s5, s5, s7
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    mv s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s7
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s5) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s10), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s9), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (ra), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (s1), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr s1, vlenb
-; RV32ZVBC32-NEXT:    slli s1, s1, 2
-; RV32ZVBC32-NEXT:    mv s5, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 1
-; RV32ZVBC32-NEXT:    add s1, s1, s5
-; RV32ZVBC32-NEXT:    add s1, sp, s1
-; RV32ZVBC32-NEXT:    addi s1, s1, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr s1, vlenb
-; RV32ZVBC32-NEXT:    slli s1, s1, 3
-; RV32ZVBC32-NEXT:    mv s5, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 2
-; RV32ZVBC32-NEXT:    add s1, s1, s5
-; RV32ZVBC32-NEXT:    add s1, sp, s1
-; RV32ZVBC32-NEXT:    addi s1, s1, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr s1, vlenb
-; RV32ZVBC32-NEXT:    slli s1, s1, 6
-; RV32ZVBC32-NEXT:    add s1, sp, s1
-; RV32ZVBC32-NEXT:    addi s1, s1, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr s1, vlenb
-; RV32ZVBC32-NEXT:    slli s1, s1, 3
-; RV32ZVBC32-NEXT:    mv s5, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 2
-; RV32ZVBC32-NEXT:    add s1, s1, s5
-; RV32ZVBC32-NEXT:    add s1, sp, s1
-; RV32ZVBC32-NEXT:    addi s1, s1, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s1) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s0), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (t6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (t5), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t4), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr t4, vlenb
-; RV32ZVBC32-NEXT:    slli t4, t4, 3
-; RV32ZVBC32-NEXT:    add t4, sp, t4
-; RV32ZVBC32-NEXT:    addi t4, t4, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr t4, vlenb
-; RV32ZVBC32-NEXT:    slli t4, t4, 2
-; RV32ZVBC32-NEXT:    mv t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 3
-; RV32ZVBC32-NEXT:    add t4, t4, t5
-; RV32ZVBC32-NEXT:    add t4, sp, t4
-; RV32ZVBC32-NEXT:    addi t4, t4, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr t4, vlenb
-; RV32ZVBC32-NEXT:    slli t4, t4, 2
-; RV32ZVBC32-NEXT:    mv t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 1
-; RV32ZVBC32-NEXT:    add t5, t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 1
-; RV32ZVBC32-NEXT:    add t5, t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t5
-; RV32ZVBC32-NEXT:    add t4, sp, t4
-; RV32ZVBC32-NEXT:    addi t4, t4, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 3
+; RV32ZVBC32-NEXT:    mv a7, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add a7, a7, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    add s8, s8, a7
+; RV32ZVBC32-NEXT:    lw a7, 4(sp) # 4-byte Folded Reload
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s8, sp, 232
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s11), zero
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    csrr s6, vlenb
+; RV32ZVBC32-NEXT:    slli s6, s6, 3
+; RV32ZVBC32-NEXT:    mv s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 1
+; RV32ZVBC32-NEXT:    add s6, s6, s8
+; RV32ZVBC32-NEXT:    add s6, sp, s6
+; RV32ZVBC32-NEXT:    addi s6, s6, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
+; RV32ZVBC32-NEXT:    csrr s6, vlenb
+; RV32ZVBC32-NEXT:    slli s6, s6, 3
+; RV32ZVBC32-NEXT:    mv s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 1
+; RV32ZVBC32-NEXT:    add s6, s6, s8
+; RV32ZVBC32-NEXT:    add s6, sp, s6
+; RV32ZVBC32-NEXT:    addi s6, s6, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
+; RV32ZVBC32-NEXT:    csrr s6, vlenb
+; RV32ZVBC32-NEXT:    slli s6, s6, 2
+; RV32ZVBC32-NEXT:    mv s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 2
+; RV32ZVBC32-NEXT:    add s8, s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 2
+; RV32ZVBC32-NEXT:    add s6, s6, s8
+; RV32ZVBC32-NEXT:    add s6, sp, s6
+; RV32ZVBC32-NEXT:    addi s6, s6, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr s6, vlenb
+; RV32ZVBC32-NEXT:    slli s6, s6, 4
+; RV32ZVBC32-NEXT:    mv s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s6
+; RV32ZVBC32-NEXT:    slli s6, s6, 1
+; RV32ZVBC32-NEXT:    add s6, s6, s8
+; RV32ZVBC32-NEXT:    add s6, sp, s6
+; RV32ZVBC32-NEXT:    addi s6, s6, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s6) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s9), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (ra), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s4), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
+; RV32ZVBC32-NEXT:    csrr s4, vlenb
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    mv s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s4, s4, s6
+; RV32ZVBC32-NEXT:    add s4, sp, s4
+; RV32ZVBC32-NEXT:    addi s4, s4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
+; RV32ZVBC32-NEXT:    csrr s4, vlenb
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    mv s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s6, s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 1
+; RV32ZVBC32-NEXT:    add s4, s4, s6
+; RV32ZVBC32-NEXT:    add s4, sp, s4
+; RV32ZVBC32-NEXT:    addi s4, s4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr s4, vlenb
+; RV32ZVBC32-NEXT:    slli s4, s4, 4
+; RV32ZVBC32-NEXT:    mv s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s4, s4, s6
+; RV32ZVBC32-NEXT:    add s4, sp, s4
+; RV32ZVBC32-NEXT:    addi s4, s4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    csrr s4, vlenb
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    mv s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 1
+; RV32ZVBC32-NEXT:    add s6, s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s6, s6, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 1
+; RV32ZVBC32-NEXT:    add s4, s4, s6
+; RV32ZVBC32-NEXT:    add s4, sp, s4
+; RV32ZVBC32-NEXT:    addi s4, s4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s0), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (t6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v16, (t4), zero
+; RV32ZVBC32-NEXT:    vand.vv v28, v12, v28
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
+; RV32ZVBC32-NEXT:    csrr t4, vlenb
+; RV32ZVBC32-NEXT:    slli t4, t4, 4
+; RV32ZVBC32-NEXT:    mv t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t5
+; RV32ZVBC32-NEXT:    add t4, sp, t4
+; RV32ZVBC32-NEXT:    addi t4, t4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v20, (t4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v0
 ; RV32ZVBC32-NEXT:    csrr t4, vlenb
 ; RV32ZVBC32-NEXT:    slli t4, t4, 2
 ; RV32ZVBC32-NEXT:    mv t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 3
+; RV32ZVBC32-NEXT:    add t4, t4, t5
+; RV32ZVBC32-NEXT:    add t4, sp, t4
+; RV32ZVBC32-NEXT:    addi t4, t4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v20, (t4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
+; RV32ZVBC32-NEXT:    csrr t4, vlenb
+; RV32ZVBC32-NEXT:    slli t4, t4, 3
+; RV32ZVBC32-NEXT:    mv t5, t4
 ; RV32ZVBC32-NEXT:    slli t4, t4, 2
 ; RV32ZVBC32-NEXT:    add t5, t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 2
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
 ; RV32ZVBC32-NEXT:    add t4, t4, t5
 ; RV32ZVBC32-NEXT:    add t4, sp, t4
 ; RV32ZVBC32-NEXT:    addi t4, t4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (t4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v28, (t3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (t2), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t1), zero
-; RV32ZVBC32-NEXT:    vlse64.v v16, (t0), zero
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v28
-; RV32ZVBC32-NEXT:    csrr t0, vlenb
-; RV32ZVBC32-NEXT:    slli t0, t0, 2
-; RV32ZVBC32-NEXT:    add t0, sp, t0
-; RV32ZVBC32-NEXT:    addi t0, t0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
-; RV32ZVBC32-NEXT:    csrr t0, vlenb
-; RV32ZVBC32-NEXT:    slli t0, t0, 5
-; RV32ZVBC32-NEXT:    add t0, sp, t0
-; RV32ZVBC32-NEXT:    addi t0, t0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v0
-; RV32ZVBC32-NEXT:    csrr t0, vlenb
-; RV32ZVBC32-NEXT:    slli t0, t0, 3
-; RV32ZVBC32-NEXT:    mv t1, t0
-; RV32ZVBC32-NEXT:    slli t0, t0, 1
-; RV32ZVBC32-NEXT:    add t1, t1, t0
-; RV32ZVBC32-NEXT:    slli t0, t0, 1
-; RV32ZVBC32-NEXT:    add t0, t0, t1
-; RV32ZVBC32-NEXT:    add t0, sp, t0
-; RV32ZVBC32-NEXT:    addi t0, t0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v16, (t3), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (t1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v20, (t0), zero
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
 ; RV32ZVBC32-NEXT:    csrr t0, vlenb
 ; RV32ZVBC32-NEXT:    slli t0, t0, 4
+; RV32ZVBC32-NEXT:    add t0, sp, t0
+; RV32ZVBC32-NEXT:    addi t0, t0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    csrr t0, vlenb
+; RV32ZVBC32-NEXT:    slli t0, t0, 2
 ; RV32ZVBC32-NEXT:    mv t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 1
+; RV32ZVBC32-NEXT:    add t1, t1, t0
 ; RV32ZVBC32-NEXT:    slli t0, t0, 2
 ; RV32ZVBC32-NEXT:    add t0, t0, t1
 ; RV32ZVBC32-NEXT:    add t0, sp, t0
 ; RV32ZVBC32-NEXT:    addi t0, t0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v16, (a7), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (a6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v20, (a5), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr t0, vlenb
+; RV32ZVBC32-NEXT:    slli t0, t0, 3
+; RV32ZVBC32-NEXT:    mv t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 3
+; RV32ZVBC32-NEXT:    add t0, t0, t1
+; RV32ZVBC32-NEXT:    add t0, sp, t0
+; RV32ZVBC32-NEXT:    addi t0, t0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    csrr t0, vlenb
+; RV32ZVBC32-NEXT:    slli t0, t0, 2
+; RV32ZVBC32-NEXT:    mv t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 3
+; RV32ZVBC32-NEXT:    add t1, t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 1
+; RV32ZVBC32-NEXT:    add t0, t0, t1
+; RV32ZVBC32-NEXT:    add t0, sp, t0
+; RV32ZVBC32-NEXT:    addi t0, t0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v20, (a7), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (a6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v16, (a5), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a4), zero
-; RV32ZVBC32-NEXT:    vand.vv v4, v12, v16
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    vand.vv v0, v12, v20
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
 ; RV32ZVBC32-NEXT:    csrr a4, vlenb
-; RV32ZVBC32-NEXT:    slli a4, a4, 2
+; RV32ZVBC32-NEXT:    slli a4, a4, 3
 ; RV32ZVBC32-NEXT:    mv a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 1
-; RV32ZVBC32-NEXT:    add a5, a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 1
+; RV32ZVBC32-NEXT:    slli a4, a4, 2
 ; RV32ZVBC32-NEXT:    add a4, a4, a5
 ; RV32ZVBC32-NEXT:    add a4, sp, a4
 ; RV32ZVBC32-NEXT:    addi a4, a4, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    vs4r.v v20, (a4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a4, vlenb
 ; RV32ZVBC32-NEXT:    slli a4, a4, 2
 ; RV32ZVBC32-NEXT:    mv a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 2
-; RV32ZVBC32-NEXT:    add a5, a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 1
+; RV32ZVBC32-NEXT:    slli a4, a4, 4
 ; RV32ZVBC32-NEXT:    add a4, a4, a5
 ; RV32ZVBC32-NEXT:    add a4, sp, a4
 ; RV32ZVBC32-NEXT:    addi a4, a4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
 ; RV32ZVBC32-NEXT:    csrr a4, vlenb
-; RV32ZVBC32-NEXT:    slli a4, a4, 2
+; RV32ZVBC32-NEXT:    slli a4, a4, 5
 ; RV32ZVBC32-NEXT:    mv a5, a4
 ; RV32ZVBC32-NEXT:    slli a4, a4, 1
-; RV32ZVBC32-NEXT:    add a5, a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 3
 ; RV32ZVBC32-NEXT:    add a4, a4, a5
 ; RV32ZVBC32-NEXT:    add a4, sp, a4
 ; RV32ZVBC32-NEXT:    addi a4, a4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a4) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v16, (a3), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v20, (a2), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s2), zero
-; RV32ZVBC32-NEXT:    vand.vv v0, v12, v16
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    mv a3, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a3
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 4
-; RV32ZVBC32-NEXT:    mv a3, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a3
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    mv a3, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    add a2, a2, a3
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v16, (s4), zero
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (a0), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (a1), zero
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
-; RV32ZVBC32-NEXT:    addi a0, sp, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a2
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 6
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v16, (s1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v20, (s3), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s7), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a1) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v12, v24
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v28
-; RV32ZVBC32-NEXT:    vand.vx v12, v12, a1
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
+; RV32ZVBC32-NEXT:    vand.vx v12, v12, a0
 ; RV32ZVBC32-NEXT:    vmul.vv v12, v8, v12
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
@@ -17214,6 +17220,246 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v16, v12
+; RV32ZVBC32-NEXT:    addi a0, sp, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v28
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 5
 ; RV32ZVBC32-NEXT:    mv a1, a0
@@ -17227,110 +17473,17 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -17345,8 +17498,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
@@ -17358,49 +17513,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -17408,112 +17520,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vv(<vscale x 4 x i64> %va, <vscale x 4 
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v4
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    addi a0, sp, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -17844,8 +17850,8 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    li s11, 1
 ; RV32V-NEXT:    li a0, 2
 ; RV32V-NEXT:    li s9, 4
-; RV32V-NEXT:    li s10, 8
 ; RV32V-NEXT:    li ra, 64
+; RV32V-NEXT:    li s10, 128
 ; RV32V-NEXT:    li s8, 256
 ; RV32V-NEXT:    li s7, 512
 ; RV32V-NEXT:    li s6, 1024
@@ -17879,12 +17885,13 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    sw s9, 260(sp)
 ; RV32V-NEXT:    lui a1, 131072
 ; RV32V-NEXT:    sw zero, 248(sp)
-; RV32V-NEXT:    sw s10, 252(sp)
+; RV32V-NEXT:    li a0, 8
+; RV32V-NEXT:    sw a0, 252(sp)
 ; RV32V-NEXT:    lui a0, 262144
 ; RV32V-NEXT:    sw zero, 240(sp)
 ; RV32V-NEXT:    li a4, 16
 ; RV32V-NEXT:    sw a4, 244(sp)
-; RV32V-NEXT:    li s10, 16
+; RV32V-NEXT:    li s9, 16
 ; RV32V-NEXT:    sw zero, 232(sp)
 ; RV32V-NEXT:    li a4, 32
 ; RV32V-NEXT:    sw a4, 236(sp)
@@ -17893,9 +17900,8 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    sw ra, 228(sp)
 ; RV32V-NEXT:    li ra, 64
 ; RV32V-NEXT:    sw zero, 216(sp)
-; RV32V-NEXT:    li s9, 128
-; RV32V-NEXT:    sw s9, 220(sp)
-; RV32V-NEXT:    li s9, 128
+; RV32V-NEXT:    sw s10, 220(sp)
+; RV32V-NEXT:    li s10, 128
 ; RV32V-NEXT:    sw zero, 208(sp)
 ; RV32V-NEXT:    sw s8, 212(sp)
 ; RV32V-NEXT:    li s8, 256
@@ -17947,13 +17953,14 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    sw zero, 24(sp)
 ; RV32V-NEXT:    sw t3, 28(sp)
 ; RV32V-NEXT:    addi a0, sp, 16
-; RV32V-NEXT:    vlse64.v v16, (a0), zero
-; RV32V-NEXT:    addi a0, sp, 272
-; RV32V-NEXT:    vlse64.v v28, (a0), zero
-; RV32V-NEXT:    addi a0, sp, 264
 ; RV32V-NEXT:    vlse64.v v20, (a0), zero
-; RV32V-NEXT:    addi a0, sp, 256
+; RV32V-NEXT:    addi a0, sp, 272
+; RV32V-NEXT:    vlse64.v v16, (a0), zero
+; RV32V-NEXT:    addi a0, sp, 264
 ; RV32V-NEXT:    vlse64.v v24, (a0), zero
+; RV32V-NEXT:    addi a0, sp, 256
+; RV32V-NEXT:    vlse64.v v28, (a0), zero
+; RV32V-NEXT:    addi a3, sp, 248
 ; RV32V-NEXT:    vand.vi v4, v12, 2
 ; RV32V-NEXT:    vand.vi v0, v12, 1
 ; RV32V-NEXT:    vmul.vv v4, v8, v4
@@ -17965,17 +17972,18 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vand.vi v0, v12, 8
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
-; RV32V-NEXT:    vand.vx v0, v12, s10
+; RV32V-NEXT:    vand.vx v0, v12, s9
+; RV32V-NEXT:    addi s9, sp, 240
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
 ; RV32V-NEXT:    vand.vx v0, v12, a4
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
 ; RV32V-NEXT:    vand.vx v0, v12, ra
-; RV32V-NEXT:    addi s10, sp, 224
+; RV32V-NEXT:    addi ra, sp, 224
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
-; RV32V-NEXT:    vand.vx v0, v12, s9
+; RV32V-NEXT:    vand.vx v0, v12, s10
 ; RV32V-NEXT:    addi s7, sp, 216
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
@@ -18072,118 +18080,99 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    addi a4, sp, 64
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
-; RV32V-NEXT:    vand.vx v0, v12, a3
-; RV32V-NEXT:    addi a2, sp, 56
+; RV32V-NEXT:    lui a0, 32768
+; RV32V-NEXT:    vand.vx v0, v12, a0
+; RV32V-NEXT:    addi a0, sp, 56
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
-; RV32V-NEXT:    lui a0, 65536
-; RV32V-NEXT:    vand.vx v0, v12, a0
-; RV32V-NEXT:    addi a3, sp, 48
+; RV32V-NEXT:    vand.vx v0, v12, a2
+; RV32V-NEXT:    addi a2, sp, 48
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
 ; RV32V-NEXT:    vand.vx v0, v12, a1
 ; RV32V-NEXT:    addi a1, sp, 40
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v4, v4, v0
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v4, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    addi a0, sp, 248
-; RV32V-NEXT:    vlse64.v v4, (a0), zero
-; RV32V-NEXT:    addi ra, sp, 32
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    mv s10, s8
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    add s10, s10, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s10, s10, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s8, s8, s10
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v4, (s8) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v4, (a3), zero
+; RV32V-NEXT:    addi a3, sp, 32
+; RV32V-NEXT:    vlse64.v v0, (s9), zero
+; RV32V-NEXT:    addi s10, sp, 24
+; RV32V-NEXT:    vand.vv v20, v12, v20
+; RV32V-NEXT:    addi s8, sp, 288
+; RV32V-NEXT:    vs4r.v v20, (s8) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    mv s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s9, s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s8, s8, s9
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v28
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    mv s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s9, s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s9, s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s8, s8, s9
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add s8, s8, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, s8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    addi a0, sp, 24
-; RV32V-NEXT:    addi s8, sp, 240
-; RV32V-NEXT:    vlse64.v v16, (s8), zero
+; RV32V-NEXT:    csrr s8, vlenb
+; RV32V-NEXT:    slli s8, s8, 3
+; RV32V-NEXT:    mv s9, s8
+; RV32V-NEXT:    slli s8, s8, 1
+; RV32V-NEXT:    add s9, s9, s8
+; RV32V-NEXT:    slli s8, s8, 2
+; RV32V-NEXT:    add s8, s8, s9
+; RV32V-NEXT:    add s8, sp, s8
+; RV32V-NEXT:    addi s8, s8, 288
+; RV32V-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    addi s8, sp, 232
-; RV32V-NEXT:    vlse64.v v20, (s8), zero
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    vlse64.v v28, (s7), zero
-; RV32V-NEXT:    vand.vv v16, v12, v16
+; RV32V-NEXT:    vlse64.v v24, (s8), zero
+; RV32V-NEXT:    vlse64.v v28, (ra), zero
+; RV32V-NEXT:    vlse64.v v4, (s7), zero
+; RV32V-NEXT:    vand.vv v16, v12, v0
 ; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 4
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 2
+; RV32V-NEXT:    slli s7, s7, 3
 ; RV32V-NEXT:    mv s8, s7
 ; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s8, s8, s7
-; RV32V-NEXT:    slli s7, s7, 2
 ; RV32V-NEXT:    add s7, s7, s8
 ; RV32V-NEXT:    add s7, sp, s7
 ; RV32V-NEXT:    addi s7, s7, 288
 ; RV32V-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v24
 ; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 2
+; RV32V-NEXT:    slli s7, s7, 3
 ; RV32V-NEXT:    mv s8, s7
-; RV32V-NEXT:    slli s7, s7, 4
+; RV32V-NEXT:    slli s7, s7, 1
+; RV32V-NEXT:    add s8, s8, s7
+; RV32V-NEXT:    slli s7, s7, 1
 ; RV32V-NEXT:    add s7, s7, s8
 ; RV32V-NEXT:    add s7, sp, s7
 ; RV32V-NEXT:    addi s7, s7, 288
@@ -18192,167 +18181,175 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    csrr s7, vlenb
 ; RV32V-NEXT:    slli s7, s7, 2
 ; RV32V-NEXT:    mv s8, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s8, s8, s7
-; RV32V-NEXT:    slli s7, s7, 1
+; RV32V-NEXT:    slli s7, s7, 2
 ; RV32V-NEXT:    add s8, s8, s7
 ; RV32V-NEXT:    slli s7, s7, 2
 ; RV32V-NEXT:    add s7, s7, s8
 ; RV32V-NEXT:    add s7, sp, s7
 ; RV32V-NEXT:    addi s7, s7, 288
 ; RV32V-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v20, (s6), zero
-; RV32V-NEXT:    vlse64.v v24, (s5), zero
-; RV32V-NEXT:    vlse64.v v28, (s4), zero
-; RV32V-NEXT:    vlse64.v v4, (s11), zero
-; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr s7, vlenb
+; RV32V-NEXT:    slli s7, s7, 4
+; RV32V-NEXT:    mv s8, s7
+; RV32V-NEXT:    slli s7, s7, 1
+; RV32V-NEXT:    add s8, s8, s7
+; RV32V-NEXT:    slli s7, s7, 1
+; RV32V-NEXT:    add s7, s7, s8
+; RV32V-NEXT:    add s7, sp, s7
+; RV32V-NEXT:    addi s7, s7, 288
+; RV32V-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s6), zero
+; RV32V-NEXT:    vlse64.v v28, (s5), zero
+; RV32V-NEXT:    vlse64.v v4, (s4), zero
+; RV32V-NEXT:    vlse64.v v0, (s11), zero
+; RV32V-NEXT:    vand.vv v16, v12, v24
 ; RV32V-NEXT:    csrr s4, vlenb
 ; RV32V-NEXT:    slli s4, s4, 2
 ; RV32V-NEXT:    mv s5, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s4, s4, s5
+; RV32V-NEXT:    add s4, sp, s4
+; RV32V-NEXT:    addi s4, s4, 288
+; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v28
+; RV32V-NEXT:    csrr s4, vlenb
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    mv s5, s4
+; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s5, s5, s4
 ; RV32V-NEXT:    slli s4, s4, 1
 ; RV32V-NEXT:    add s4, s4, s5
 ; RV32V-NEXT:    add s4, sp, s4
 ; RV32V-NEXT:    addi s4, s4, 288
 ; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v24
+; RV32V-NEXT:    vand.vv v16, v12, v4
 ; RV32V-NEXT:    csrr s4, vlenb
-; RV32V-NEXT:    slli s4, s4, 3
+; RV32V-NEXT:    slli s4, s4, 4
 ; RV32V-NEXT:    mv s5, s4
 ; RV32V-NEXT:    slli s4, s4, 2
 ; RV32V-NEXT:    add s4, s4, s5
 ; RV32V-NEXT:    add s4, sp, s4
 ; RV32V-NEXT:    addi s4, s4, 288
 ; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
+; RV32V-NEXT:    vand.vv v16, v12, v0
 ; RV32V-NEXT:    csrr s4, vlenb
-; RV32V-NEXT:    slli s4, s4, 6
-; RV32V-NEXT:    add s4, sp, s4
-; RV32V-NEXT:    addi s4, s4, 288
-; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr s4, vlenb
-; RV32V-NEXT:    slli s4, s4, 3
+; RV32V-NEXT:    slli s4, s4, 2
 ; RV32V-NEXT:    mv s5, s4
 ; RV32V-NEXT:    slli s4, s4, 1
 ; RV32V-NEXT:    add s5, s5, s4
 ; RV32V-NEXT:    slli s4, s4, 2
+; RV32V-NEXT:    add s5, s5, s4
+; RV32V-NEXT:    slli s4, s4, 1
 ; RV32V-NEXT:    add s4, s4, s5
 ; RV32V-NEXT:    add s4, sp, s4
 ; RV32V-NEXT:    addi s4, s4, 288
 ; RV32V-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s3), zero
-; RV32V-NEXT:    vlse64.v v28, (s2), zero
-; RV32V-NEXT:    vlse64.v v4, (s1), zero
-; RV32V-NEXT:    vlse64.v v0, (s0), zero
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr s0, vlenb
-; RV32V-NEXT:    slli s0, s0, 3
-; RV32V-NEXT:    add s0, sp, s0
-; RV32V-NEXT:    addi s0, s0, 288
-; RV32V-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr s0, vlenb
-; RV32V-NEXT:    slli s0, s0, 2
-; RV32V-NEXT:    mv s1, s0
-; RV32V-NEXT:    slli s0, s0, 3
-; RV32V-NEXT:    add s0, s0, s1
-; RV32V-NEXT:    add s0, sp, s0
-; RV32V-NEXT:    addi s0, s0, 288
-; RV32V-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v4
-; RV32V-NEXT:    csrr s0, vlenb
-; RV32V-NEXT:    slli s0, s0, 2
-; RV32V-NEXT:    mv s1, s0
-; RV32V-NEXT:    slli s0, s0, 1
-; RV32V-NEXT:    add s1, s1, s0
-; RV32V-NEXT:    slli s0, s0, 1
-; RV32V-NEXT:    add s1, s1, s0
-; RV32V-NEXT:    slli s0, s0, 1
-; RV32V-NEXT:    add s0, s0, s1
-; RV32V-NEXT:    add s0, sp, s0
-; RV32V-NEXT:    addi s0, s0, 288
-; RV32V-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v0
-; RV32V-NEXT:    csrr s0, vlenb
-; RV32V-NEXT:    slli s0, s0, 2
-; RV32V-NEXT:    mv s1, s0
-; RV32V-NEXT:    slli s0, s0, 2
-; RV32V-NEXT:    add s1, s1, s0
-; RV32V-NEXT:    slli s0, s0, 2
-; RV32V-NEXT:    add s0, s0, s1
-; RV32V-NEXT:    add s0, sp, s0
-; RV32V-NEXT:    addi s0, s0, 288
-; RV32V-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v28, (t6), zero
-; RV32V-NEXT:    vlse64.v v4, (t5), zero
-; RV32V-NEXT:    vlse64.v v0, (t4), zero
-; RV32V-NEXT:    vlse64.v v16, (t3), zero
-; RV32V-NEXT:    vand.vv v20, v12, v28
-; RV32V-NEXT:    csrr t3, vlenb
-; RV32V-NEXT:    slli t3, t3, 2
-; RV32V-NEXT:    add t3, sp, t3
-; RV32V-NEXT:    addi t3, t3, 288
-; RV32V-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v28, (s3), zero
+; RV32V-NEXT:    vlse64.v v4, (s2), zero
+; RV32V-NEXT:    vlse64.v v0, (s1), zero
+; RV32V-NEXT:    vlse64.v v16, (s0), zero
+; RV32V-NEXT:    vand.vv v28, v12, v28
 ; RV32V-NEXT:    vand.vv v20, v12, v4
-; RV32V-NEXT:    csrr t3, vlenb
-; RV32V-NEXT:    slli t3, t3, 5
-; RV32V-NEXT:    add t3, sp, t3
-; RV32V-NEXT:    addi t3, t3, 288
-; RV32V-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 4
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs4r.v v20, (s0) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v20, v12, v0
-; RV32V-NEXT:    csrr t3, vlenb
-; RV32V-NEXT:    slli t3, t3, 3
-; RV32V-NEXT:    mv t4, t3
-; RV32V-NEXT:    slli t3, t3, 1
-; RV32V-NEXT:    add t4, t4, t3
-; RV32V-NEXT:    slli t3, t3, 1
-; RV32V-NEXT:    add t3, t3, t4
-; RV32V-NEXT:    add t3, sp, t3
-; RV32V-NEXT:    addi t3, t3, 288
-; RV32V-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs4r.v v20, (s0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v16
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v16, (t6), zero
+; RV32V-NEXT:    vlse64.v v0, (t5), zero
+; RV32V-NEXT:    vlse64.v v4, (t4), zero
+; RV32V-NEXT:    vlse64.v v20, (t3), zero
 ; RV32V-NEXT:    vand.vv v16, v12, v16
 ; RV32V-NEXT:    csrr t3, vlenb
 ; RV32V-NEXT:    slli t3, t3, 4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 2
 ; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
 ; RV32V-NEXT:    slli t3, t3, 2
 ; RV32V-NEXT:    add t3, t3, t4
 ; RV32V-NEXT:    add t3, sp, t3
 ; RV32V-NEXT:    addi t3, t3, 288
 ; RV32V-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v16, (t2), zero
-; RV32V-NEXT:    vlse64.v v0, (t1), zero
-; RV32V-NEXT:    vlse64.v v20, (t0), zero
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 2
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v20, (t2), zero
+; RV32V-NEXT:    vlse64.v v4, (t1), zero
+; RV32V-NEXT:    vlse64.v v16, (t0), zero
 ; RV32V-NEXT:    vlse64.v v24, (a7), zero
-; RV32V-NEXT:    vand.vv v4, v12, v16
-; RV32V-NEXT:    vand.vv v16, v12, v0
+; RV32V-NEXT:    vand.vv v0, v12, v20
+; RV32V-NEXT:    vand.vv v20, v12, v4
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    slli a7, a7, 3
 ; RV32V-NEXT:    mv t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    slli a7, a7, 2
 ; RV32V-NEXT:    add a7, a7, t0
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
-; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    vs4r.v v20, (a7) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v16
 ; RV32V-NEXT:    csrr a7, vlenb
 ; RV32V-NEXT:    slli a7, a7, 2
 ; RV32V-NEXT:    mv t0, a7
-; RV32V-NEXT:    slli a7, a7, 2
-; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    slli a7, a7, 4
 ; RV32V-NEXT:    add a7, a7, t0
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v24
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    slli a7, a7, 5
 ; RV32V-NEXT:    mv t0, a7
 ; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 3
 ; RV32V-NEXT:    add a7, a7, t0
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
@@ -18360,53 +18357,62 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vlse64.v v16, (a6), zero
 ; RV32V-NEXT:    vlse64.v v20, (a5), zero
 ; RV32V-NEXT:    vlse64.v v24, (a4), zero
-; RV32V-NEXT:    vlse64.v v28, (a2), zero
-; RV32V-NEXT:    vand.vv v0, v12, v16
-; RV32V-NEXT:    vand.vv v16, v12, v20
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    mv a4, a2
-; RV32V-NEXT:    slli a2, a2, 1
-; RV32V-NEXT:    add a2, a2, a4
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v24
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 4
-; RV32V-NEXT:    mv a4, a2
-; RV32V-NEXT:    slli a2, a2, 1
-; RV32V-NEXT:    add a2, a2, a4
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vand.vv v16, v12, v28
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    mv a4, a2
-; RV32V-NEXT:    slli a2, a2, 3
-; RV32V-NEXT:    add a2, a2, a4
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v16, (a3), zero
-; RV32V-NEXT:    vlse64.v v20, (a1), zero
-; RV32V-NEXT:    vlse64.v v24, (ra), zero
-; RV32V-NEXT:    vlse64.v v28, (a0), zero
+; RV32V-NEXT:    vlse64.v v4, (a0), zero
 ; RV32V-NEXT:    vand.vv v16, v12, v16
-; RV32V-NEXT:    addi a0, sp, 288
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v16, v12, v20
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v4
+; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v16, (a2), zero
+; RV32V-NEXT:    vlse64.v v20, (a1), zero
+; RV32V-NEXT:    vlse64.v v24, (a3), zero
+; RV32V-NEXT:    vlse64.v v4, (s10), zero
+; RV32V-NEXT:    vand.vv v16, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32V-NEXT:    vand.vv v16, v12, v20
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v12, v24
-; RV32V-NEXT:    vand.vv v20, v12, v28
+; RV32V-NEXT:    vand.vv v20, v12, v4
 ; RV32V-NEXT:    lui a0, 262144
 ; RV32V-NEXT:    vand.vx v12, v12, a0
 ; RV32V-NEXT:    vmul.vv v12, v8, v12
@@ -18423,6 +18429,246 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
 ; RV32V-NEXT:    vxor.vv v12, v16, v12
+; RV32V-NEXT:    addi a0, sp, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    vmul.vv v16, v8, v28
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    vmul.vv v16, v8, v0
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 5
 ; RV32V-NEXT:    mv a1, a0
@@ -18436,110 +18682,17 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v16, v8, v16
+; RV32V-NEXT:    vxor.vv v12, v12, v16
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -18554,8 +18707,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vmul.vv v16, v8, v16
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 2
@@ -18567,49 +18722,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -18617,112 +18729,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vxor.vv v12, v12, v16
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    vmul.vv v16, v8, v4
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    vmul.vv v16, v8, v0
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    addi a0, sp, 288
-; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v16, v8, v16
-; RV32V-NEXT:    vxor.vv v12, v12, v16
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -19059,8 +19065,8 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    li s11, 1
 ; RV32ZVBC32-NEXT:    li a0, 2
 ; RV32ZVBC32-NEXT:    li s9, 4
-; RV32ZVBC32-NEXT:    li s10, 8
 ; RV32ZVBC32-NEXT:    li ra, 64
+; RV32ZVBC32-NEXT:    li s10, 128
 ; RV32ZVBC32-NEXT:    li s8, 256
 ; RV32ZVBC32-NEXT:    li s7, 512
 ; RV32ZVBC32-NEXT:    li s6, 1024
@@ -19094,12 +19100,13 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    sw s9, 260(sp)
 ; RV32ZVBC32-NEXT:    lui a1, 131072
 ; RV32ZVBC32-NEXT:    sw zero, 248(sp)
-; RV32ZVBC32-NEXT:    sw s10, 252(sp)
+; RV32ZVBC32-NEXT:    li a0, 8
+; RV32ZVBC32-NEXT:    sw a0, 252(sp)
 ; RV32ZVBC32-NEXT:    lui a0, 262144
 ; RV32ZVBC32-NEXT:    sw zero, 240(sp)
 ; RV32ZVBC32-NEXT:    li a4, 16
 ; RV32ZVBC32-NEXT:    sw a4, 244(sp)
-; RV32ZVBC32-NEXT:    li s10, 16
+; RV32ZVBC32-NEXT:    li s9, 16
 ; RV32ZVBC32-NEXT:    sw zero, 232(sp)
 ; RV32ZVBC32-NEXT:    li a4, 32
 ; RV32ZVBC32-NEXT:    sw a4, 236(sp)
@@ -19108,9 +19115,8 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    sw ra, 228(sp)
 ; RV32ZVBC32-NEXT:    li ra, 64
 ; RV32ZVBC32-NEXT:    sw zero, 216(sp)
-; RV32ZVBC32-NEXT:    li s9, 128
-; RV32ZVBC32-NEXT:    sw s9, 220(sp)
-; RV32ZVBC32-NEXT:    li s9, 128
+; RV32ZVBC32-NEXT:    sw s10, 220(sp)
+; RV32ZVBC32-NEXT:    li s10, 128
 ; RV32ZVBC32-NEXT:    sw zero, 208(sp)
 ; RV32ZVBC32-NEXT:    sw s8, 212(sp)
 ; RV32ZVBC32-NEXT:    li s8, 256
@@ -19162,13 +19168,14 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    sw zero, 24(sp)
 ; RV32ZVBC32-NEXT:    sw t3, 28(sp)
 ; RV32ZVBC32-NEXT:    addi a0, sp, 16
-; RV32ZVBC32-NEXT:    vlse64.v v16, (a0), zero
-; RV32ZVBC32-NEXT:    addi a0, sp, 272
-; RV32ZVBC32-NEXT:    vlse64.v v28, (a0), zero
-; RV32ZVBC32-NEXT:    addi a0, sp, 264
 ; RV32ZVBC32-NEXT:    vlse64.v v20, (a0), zero
-; RV32ZVBC32-NEXT:    addi a0, sp, 256
+; RV32ZVBC32-NEXT:    addi a0, sp, 272
+; RV32ZVBC32-NEXT:    vlse64.v v16, (a0), zero
+; RV32ZVBC32-NEXT:    addi a0, sp, 264
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a0), zero
+; RV32ZVBC32-NEXT:    addi a0, sp, 256
+; RV32ZVBC32-NEXT:    vlse64.v v28, (a0), zero
+; RV32ZVBC32-NEXT:    addi a3, sp, 248
 ; RV32ZVBC32-NEXT:    vand.vi v4, v12, 2
 ; RV32ZVBC32-NEXT:    vand.vi v0, v12, 1
 ; RV32ZVBC32-NEXT:    vmul.vv v4, v8, v4
@@ -19180,17 +19187,18 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vand.vi v0, v12, 8
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, s10
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, s9
+; RV32ZVBC32-NEXT:    addi s9, sp, 240
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v12, a4
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v12, ra
-; RV32ZVBC32-NEXT:    addi s10, sp, 224
+; RV32ZVBC32-NEXT:    addi ra, sp, 224
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, s9
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, s10
 ; RV32ZVBC32-NEXT:    addi s7, sp, 216
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
@@ -19287,118 +19295,99 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    addi a4, sp, 64
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, a3
-; RV32ZVBC32-NEXT:    addi a2, sp, 56
+; RV32ZVBC32-NEXT:    lui a0, 32768
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, a0
+; RV32ZVBC32-NEXT:    addi a0, sp, 56
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
-; RV32ZVBC32-NEXT:    lui a0, 65536
-; RV32ZVBC32-NEXT:    vand.vx v0, v12, a0
-; RV32ZVBC32-NEXT:    addi a3, sp, 48
+; RV32ZVBC32-NEXT:    vand.vx v0, v12, a2
+; RV32ZVBC32-NEXT:    addi a2, sp, 48
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v12, a1
 ; RV32ZVBC32-NEXT:    addi a1, sp, 40
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v4, v4, v0
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v4, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi a0, sp, 248
-; RV32ZVBC32-NEXT:    vlse64.v v4, (a0), zero
-; RV32ZVBC32-NEXT:    addi ra, sp, 32
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    mv s10, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    add s10, s10, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s10, s10, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s10
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v4, (s8) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v4, (a3), zero
+; RV32ZVBC32-NEXT:    addi a3, sp, 32
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s9), zero
+; RV32ZVBC32-NEXT:    addi s10, sp, 24
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v20
+; RV32ZVBC32-NEXT:    addi s8, sp, 288
+; RV32ZVBC32-NEXT:    vs4r.v v20, (s8) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    mv s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s9, s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s9
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    mv s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s9, s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s9, s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s9
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add s8, s8, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, s8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi a0, sp, 24
-; RV32ZVBC32-NEXT:    addi s8, sp, 240
-; RV32ZVBC32-NEXT:    vlse64.v v16, (s8), zero
+; RV32ZVBC32-NEXT:    csrr s8, vlenb
+; RV32ZVBC32-NEXT:    slli s8, s8, 3
+; RV32ZVBC32-NEXT:    mv s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 1
+; RV32ZVBC32-NEXT:    add s9, s9, s8
+; RV32ZVBC32-NEXT:    slli s8, s8, 2
+; RV32ZVBC32-NEXT:    add s8, s8, s9
+; RV32ZVBC32-NEXT:    add s8, sp, s8
+; RV32ZVBC32-NEXT:    addi s8, s8, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s8) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    addi s8, sp, 232
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s8), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s7), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
+; RV32ZVBC32-NEXT:    vlse64.v v28, (ra), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s7), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
 ; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 4
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
+; RV32ZVBC32-NEXT:    slli s7, s7, 3
 ; RV32ZVBC32-NEXT:    mv s8, s7
 ; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
 ; RV32ZVBC32-NEXT:    add s7, s7, s8
 ; RV32ZVBC32-NEXT:    add s7, sp, s7
 ; RV32ZVBC32-NEXT:    addi s7, s7, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
 ; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
+; RV32ZVBC32-NEXT:    slli s7, s7, 3
 ; RV32ZVBC32-NEXT:    mv s8, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 4
+; RV32ZVBC32-NEXT:    slli s7, s7, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s7
+; RV32ZVBC32-NEXT:    slli s7, s7, 1
 ; RV32ZVBC32-NEXT:    add s7, s7, s8
 ; RV32ZVBC32-NEXT:    add s7, sp, s7
 ; RV32ZVBC32-NEXT:    addi s7, s7, 288
@@ -19407,167 +19396,175 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    csrr s7, vlenb
 ; RV32ZVBC32-NEXT:    slli s7, s7, 2
 ; RV32ZVBC32-NEXT:    mv s8, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
+; RV32ZVBC32-NEXT:    slli s7, s7, 2
 ; RV32ZVBC32-NEXT:    add s8, s8, s7
 ; RV32ZVBC32-NEXT:    slli s7, s7, 2
 ; RV32ZVBC32-NEXT:    add s7, s7, s8
 ; RV32ZVBC32-NEXT:    add s7, sp, s7
 ; RV32ZVBC32-NEXT:    addi s7, s7, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v20, (s6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s4), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (s11), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr s7, vlenb
+; RV32ZVBC32-NEXT:    slli s7, s7, 4
+; RV32ZVBC32-NEXT:    mv s8, s7
+; RV32ZVBC32-NEXT:    slli s7, s7, 1
+; RV32ZVBC32-NEXT:    add s8, s8, s7
+; RV32ZVBC32-NEXT:    slli s7, s7, 1
+; RV32ZVBC32-NEXT:    add s7, s7, s8
+; RV32ZVBC32-NEXT:    add s7, sp, s7
+; RV32ZVBC32-NEXT:    addi s7, s7, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s7) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s4), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s11), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
 ; RV32ZVBC32-NEXT:    csrr s4, vlenb
 ; RV32ZVBC32-NEXT:    slli s4, s4, 2
 ; RV32ZVBC32-NEXT:    mv s5, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s4, s4, s5
+; RV32ZVBC32-NEXT:    add s4, sp, s4
+; RV32ZVBC32-NEXT:    addi s4, s4, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
+; RV32ZVBC32-NEXT:    csrr s4, vlenb
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    mv s5, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s5, s5, s4
 ; RV32ZVBC32-NEXT:    slli s4, s4, 1
 ; RV32ZVBC32-NEXT:    add s4, s4, s5
 ; RV32ZVBC32-NEXT:    add s4, sp, s4
 ; RV32ZVBC32-NEXT:    addi s4, s4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
 ; RV32ZVBC32-NEXT:    csrr s4, vlenb
-; RV32ZVBC32-NEXT:    slli s4, s4, 3
+; RV32ZVBC32-NEXT:    slli s4, s4, 4
 ; RV32ZVBC32-NEXT:    mv s5, s4
 ; RV32ZVBC32-NEXT:    slli s4, s4, 2
 ; RV32ZVBC32-NEXT:    add s4, s4, s5
 ; RV32ZVBC32-NEXT:    add s4, sp, s4
 ; RV32ZVBC32-NEXT:    addi s4, s4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
 ; RV32ZVBC32-NEXT:    csrr s4, vlenb
-; RV32ZVBC32-NEXT:    slli s4, s4, 6
-; RV32ZVBC32-NEXT:    add s4, sp, s4
-; RV32ZVBC32-NEXT:    addi s4, s4, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr s4, vlenb
-; RV32ZVBC32-NEXT:    slli s4, s4, 3
+; RV32ZVBC32-NEXT:    slli s4, s4, 2
 ; RV32ZVBC32-NEXT:    mv s5, s4
 ; RV32ZVBC32-NEXT:    slli s4, s4, 1
 ; RV32ZVBC32-NEXT:    add s5, s5, s4
 ; RV32ZVBC32-NEXT:    slli s4, s4, 2
+; RV32ZVBC32-NEXT:    add s5, s5, s4
+; RV32ZVBC32-NEXT:    slli s4, s4, 1
 ; RV32ZVBC32-NEXT:    add s4, s4, s5
 ; RV32ZVBC32-NEXT:    add s4, sp, s4
 ; RV32ZVBC32-NEXT:    addi s4, s4, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (s4) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (s2), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (s1), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s0), zero
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr s0, vlenb
-; RV32ZVBC32-NEXT:    slli s0, s0, 3
-; RV32ZVBC32-NEXT:    add s0, sp, s0
-; RV32ZVBC32-NEXT:    addi s0, s0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr s0, vlenb
-; RV32ZVBC32-NEXT:    slli s0, s0, 2
-; RV32ZVBC32-NEXT:    mv s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 3
-; RV32ZVBC32-NEXT:    add s0, s0, s1
-; RV32ZVBC32-NEXT:    add s0, sp, s0
-; RV32ZVBC32-NEXT:    addi s0, s0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
-; RV32ZVBC32-NEXT:    csrr s0, vlenb
-; RV32ZVBC32-NEXT:    slli s0, s0, 2
-; RV32ZVBC32-NEXT:    mv s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 1
-; RV32ZVBC32-NEXT:    add s1, s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 1
-; RV32ZVBC32-NEXT:    add s1, s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 1
-; RV32ZVBC32-NEXT:    add s0, s0, s1
-; RV32ZVBC32-NEXT:    add s0, sp, s0
-; RV32ZVBC32-NEXT:    addi s0, s0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
-; RV32ZVBC32-NEXT:    csrr s0, vlenb
-; RV32ZVBC32-NEXT:    slli s0, s0, 2
-; RV32ZVBC32-NEXT:    mv s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 2
-; RV32ZVBC32-NEXT:    add s1, s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 2
-; RV32ZVBC32-NEXT:    add s0, s0, s1
-; RV32ZVBC32-NEXT:    add s0, sp, s0
-; RV32ZVBC32-NEXT:    addi s0, s0, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v28, (t6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v4, (t5), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t4), zero
-; RV32ZVBC32-NEXT:    vlse64.v v16, (t3), zero
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v28
-; RV32ZVBC32-NEXT:    csrr t3, vlenb
-; RV32ZVBC32-NEXT:    slli t3, t3, 2
-; RV32ZVBC32-NEXT:    add t3, sp, t3
-; RV32ZVBC32-NEXT:    addi t3, t3, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v28, (s3), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v16, (s0), zero
+; RV32ZVBC32-NEXT:    vand.vv v28, v12, v28
 ; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
-; RV32ZVBC32-NEXT:    csrr t3, vlenb
-; RV32ZVBC32-NEXT:    slli t3, t3, 5
-; RV32ZVBC32-NEXT:    add t3, sp, t3
-; RV32ZVBC32-NEXT:    addi t3, t3, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 4
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v20, (s0) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v20, v12, v0
-; RV32ZVBC32-NEXT:    csrr t3, vlenb
-; RV32ZVBC32-NEXT:    slli t3, t3, 3
-; RV32ZVBC32-NEXT:    mv t4, t3
-; RV32ZVBC32-NEXT:    slli t3, t3, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t3
-; RV32ZVBC32-NEXT:    slli t3, t3, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t4
-; RV32ZVBC32-NEXT:    add t3, sp, t3
-; RV32ZVBC32-NEXT:    addi t3, t3, 288
-; RV32ZVBC32-NEXT:    vs4r.v v20, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v20, (s0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (s0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v16, (t6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (t4), zero
+; RV32ZVBC32-NEXT:    vlse64.v v20, (t3), zero
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
 ; RV32ZVBC32-NEXT:    csrr t3, vlenb
 ; RV32ZVBC32-NEXT:    slli t3, t3, 4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
 ; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
 ; RV32ZVBC32-NEXT:    slli t3, t3, 2
 ; RV32ZVBC32-NEXT:    add t3, t3, t4
 ; RV32ZVBC32-NEXT:    add t3, sp, t3
 ; RV32ZVBC32-NEXT:    addi t3, t3, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v16, (t2), zero
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t1), zero
-; RV32ZVBC32-NEXT:    vlse64.v v20, (t0), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (t3) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v20, (t2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (t1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v16, (t0), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a7), zero
-; RV32ZVBC32-NEXT:    vand.vv v4, v12, v16
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v0
+; RV32ZVBC32-NEXT:    vand.vv v0, v12, v20
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
 ; RV32ZVBC32-NEXT:    mv t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
 ; RV32ZVBC32-NEXT:    add a7, a7, t0
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    vs4r.v v20, (a7) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
 ; RV32ZVBC32-NEXT:    slli a7, a7, 2
 ; RV32ZVBC32-NEXT:    mv t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 2
-; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    slli a7, a7, 4
 ; RV32ZVBC32-NEXT:    add a7, a7, t0
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a7) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    slli a7, a7, 5
 ; RV32ZVBC32-NEXT:    mv t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 3
 ; RV32ZVBC32-NEXT:    add a7, a7, t0
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
@@ -19575,53 +19572,62 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vlse64.v v16, (a6), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v20, (a5), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a4), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (a2), zero
-; RV32ZVBC32-NEXT:    vand.vv v0, v12, v16
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    mv a4, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a4
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 4
-; RV32ZVBC32-NEXT:    mv a4, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a4
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v16, v12, v28
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    mv a4, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 3
-; RV32ZVBC32-NEXT:    add a2, a2, a4
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs4r.v v16, (a2) # vscale x 32-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v16, (a3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v20, (a1), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (ra), zero
-; RV32ZVBC32-NEXT:    vlse64.v v28, (a0), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (a0), zero
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
-; RV32ZVBC32-NEXT:    addi a0, sp, 288
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v4
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v16, (a2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v20, (a1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a3), zero
+; RV32ZVBC32-NEXT:    vlse64.v v4, (s10), zero
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v16, v12, v20
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs4r.v v16, (a0) # vscale x 32-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v12, v24
-; RV32ZVBC32-NEXT:    vand.vv v20, v12, v28
+; RV32ZVBC32-NEXT:    vand.vv v20, v12, v4
 ; RV32ZVBC32-NEXT:    lui a0, 262144
 ; RV32ZVBC32-NEXT:    vand.vx v12, v12, a0
 ; RV32ZVBC32-NEXT:    vmul.vv v12, v8, v12
@@ -19638,6 +19644,246 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v16, v12
+; RV32ZVBC32-NEXT:    addi a0, sp, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v28
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 5
 ; RV32ZVBC32-NEXT:    mv a1, a0
@@ -19651,110 +19897,17 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
+; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -19769,8 +19922,10 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
@@ -19782,49 +19937,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -19832,112 +19944,6 @@ define <vscale x 4 x i64> @clmul_nxv4i64_vx(<vscale x 4 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v4
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    addi a0, sp, 288
-; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v16, v8, v16
-; RV32ZVBC32-NEXT:    vxor.vv v12, v12, v16
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl4r.v v16, (a0) # vscale x 32-byte Folded Reload
@@ -20252,23 +20258,23 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    sub sp, sp, a0
 ; RV32V-NEXT:    lui a1, 524288
-; RV32V-NEXT:    li s5, 1
+; RV32V-NEXT:    li s2, 1
 ; RV32V-NEXT:    li a3, 2
 ; RV32V-NEXT:    li a2, 4
-; RV32V-NEXT:    li s10, 8
+; RV32V-NEXT:    li s1, 8
 ; RV32V-NEXT:    li a0, 16
-; RV32V-NEXT:    li t6, 32
-; RV32V-NEXT:    li s1, 64
-; RV32V-NEXT:    li s3, 128
-; RV32V-NEXT:    li s7, 256
-; RV32V-NEXT:    li s4, 512
-; RV32V-NEXT:    li s8, 1024
+; RV32V-NEXT:    li s4, 32
+; RV32V-NEXT:    li s6, 64
+; RV32V-NEXT:    li s8, 128
+; RV32V-NEXT:    li s9, 256
+; RV32V-NEXT:    li s11, 512
+; RV32V-NEXT:    li s5, 1024
 ; RV32V-NEXT:    lui ra, 1
-; RV32V-NEXT:    lui s11, 2
-; RV32V-NEXT:    lui s9, 4
-; RV32V-NEXT:    lui s6, 8
-; RV32V-NEXT:    lui s2, 16
-; RV32V-NEXT:    lui s0, 32
+; RV32V-NEXT:    lui s10, 2
+; RV32V-NEXT:    lui s7, 4
+; RV32V-NEXT:    lui s3, 8
+; RV32V-NEXT:    lui s0, 16
+; RV32V-NEXT:    lui t6, 32
 ; RV32V-NEXT:    lui t5, 64
 ; RV32V-NEXT:    lui t4, 128
 ; RV32V-NEXT:    lui t3, 256
@@ -20282,7 +20288,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    sw a1, 16(sp)
 ; RV32V-NEXT:    sw zero, 20(sp)
 ; RV32V-NEXT:    sw zero, 272(sp)
-; RV32V-NEXT:    sw s5, 276(sp)
+; RV32V-NEXT:    sw s2, 276(sp)
 ; RV32V-NEXT:    sw zero, 264(sp)
 ; RV32V-NEXT:    sw a3, 268(sp)
 ; RV32V-NEXT:    lui a3, 65536
@@ -20290,8 +20296,8 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    sw a2, 260(sp)
 ; RV32V-NEXT:    lui a2, 131072
 ; RV32V-NEXT:    sw zero, 248(sp)
-; RV32V-NEXT:    sw s10, 252(sp)
-; RV32V-NEXT:    vsetvli s10, zero, e64, m8, ta, ma
+; RV32V-NEXT:    sw s1, 252(sp)
+; RV32V-NEXT:    vsetvli s1, zero, e64, m8, ta, ma
 ; RV32V-NEXT:    vand.vi v24, v16, 2
 ; RV32V-NEXT:    vand.vi v0, v16, 1
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
@@ -20306,43 +20312,48 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a0
-; RV32V-NEXT:    addi s10, sp, 16
+; RV32V-NEXT:    addi s1, sp, 16
 ; RV32V-NEXT:    sw zero, 232(sp)
-; RV32V-NEXT:    sw t6, 236(sp)
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t6
-; RV32V-NEXT:    sw zero, 224(sp)
-; RV32V-NEXT:    sw s1, 228(sp)
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s1
-; RV32V-NEXT:    sw zero, 216(sp)
-; RV32V-NEXT:    sw s3, 220(sp)
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s3
-; RV32V-NEXT:    sw zero, 208(sp)
-; RV32V-NEXT:    sw s7, 212(sp)
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s7
-; RV32V-NEXT:    sw zero, 200(sp)
-; RV32V-NEXT:    sw s4, 204(sp)
+; RV32V-NEXT:    sw s4, 236(sp)
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, s4
-; RV32V-NEXT:    sw zero, 192(sp)
-; RV32V-NEXT:    sw s8, 196(sp)
+; RV32V-NEXT:    addi s4, sp, 272
+; RV32V-NEXT:    sw zero, 224(sp)
+; RV32V-NEXT:    sw s6, 228(sp)
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, s6
+; RV32V-NEXT:    addi s6, sp, 264
+; RV32V-NEXT:    sw zero, 216(sp)
+; RV32V-NEXT:    sw s8, 220(sp)
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, s8
-; RV32V-NEXT:    slli s5, s5, 11
-; RV32V-NEXT:    sw zero, 184(sp)
-; RV32V-NEXT:    sw s5, 188(sp)
+; RV32V-NEXT:    addi s8, sp, 256
+; RV32V-NEXT:    sw zero, 208(sp)
+; RV32V-NEXT:    sw s9, 212(sp)
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, s9
+; RV32V-NEXT:    addi s9, sp, 248
+; RV32V-NEXT:    sw zero, 200(sp)
+; RV32V-NEXT:    sw s11, 204(sp)
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, s11
+; RV32V-NEXT:    addi s11, sp, 240
+; RV32V-NEXT:    sw zero, 192(sp)
+; RV32V-NEXT:    sw s5, 196(sp)
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, s5
+; RV32V-NEXT:    slli s2, s2, 11
+; RV32V-NEXT:    sw zero, 184(sp)
+; RV32V-NEXT:    sw s2, 188(sp)
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, s2
 ; RV32V-NEXT:    addi s5, sp, 224
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
@@ -20352,917 +20363,974 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    addi ra, sp, 216
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s11
+; RV32V-NEXT:    vand.vx v0, v16, s10
 ; RV32V-NEXT:    sw zero, 168(sp)
-; RV32V-NEXT:    sw s11, 172(sp)
-; RV32V-NEXT:    addi s11, sp, 208
+; RV32V-NEXT:    sw s10, 172(sp)
+; RV32V-NEXT:    addi s10, sp, 208
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s9
+; RV32V-NEXT:    vand.vx v0, v16, s7
 ; RV32V-NEXT:    sw zero, 160(sp)
-; RV32V-NEXT:    sw s9, 164(sp)
-; RV32V-NEXT:    addi s9, sp, 200
+; RV32V-NEXT:    sw s7, 164(sp)
+; RV32V-NEXT:    addi s7, sp, 200
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s6
+; RV32V-NEXT:    vand.vx v0, v16, s3
 ; RV32V-NEXT:    sw zero, 152(sp)
-; RV32V-NEXT:    sw s6, 156(sp)
-; RV32V-NEXT:    addi s6, sp, 192
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s2
-; RV32V-NEXT:    sw zero, 144(sp)
-; RV32V-NEXT:    sw s2, 148(sp)
-; RV32V-NEXT:    addi s3, sp, 184
+; RV32V-NEXT:    sw s3, 156(sp)
+; RV32V-NEXT:    addi s3, sp, 192
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, s0
+; RV32V-NEXT:    sw zero, 144(sp)
+; RV32V-NEXT:    sw s0, 148(sp)
+; RV32V-NEXT:    addi s0, sp, 184
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, t6
 ; RV32V-NEXT:    sw zero, 136(sp)
-; RV32V-NEXT:    sw s0, 140(sp)
-; RV32V-NEXT:    addi s4, sp, 176
+; RV32V-NEXT:    sw t6, 140(sp)
+; RV32V-NEXT:    addi s2, sp, 176
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t5
 ; RV32V-NEXT:    sw zero, 128(sp)
 ; RV32V-NEXT:    sw t5, 132(sp)
-; RV32V-NEXT:    addi s2, sp, 168
+; RV32V-NEXT:    addi t6, sp, 168
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t4
 ; RV32V-NEXT:    sw zero, 120(sp)
 ; RV32V-NEXT:    sw t4, 124(sp)
-; RV32V-NEXT:    addi s1, sp, 160
+; RV32V-NEXT:    addi t5, sp, 160
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t3
 ; RV32V-NEXT:    sw zero, 112(sp)
 ; RV32V-NEXT:    sw t3, 116(sp)
-; RV32V-NEXT:    addi t6, sp, 152
+; RV32V-NEXT:    addi t3, sp, 152
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t2
 ; RV32V-NEXT:    sw zero, 104(sp)
 ; RV32V-NEXT:    sw t2, 108(sp)
-; RV32V-NEXT:    addi s0, sp, 144
+; RV32V-NEXT:    addi t4, sp, 144
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t1
 ; RV32V-NEXT:    sw zero, 96(sp)
 ; RV32V-NEXT:    sw t1, 100(sp)
-; RV32V-NEXT:    addi t5, sp, 136
+; RV32V-NEXT:    addi t2, sp, 136
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, t0
 ; RV32V-NEXT:    sw zero, 88(sp)
 ; RV32V-NEXT:    sw t0, 92(sp)
-; RV32V-NEXT:    addi t4, sp, 128
+; RV32V-NEXT:    addi t1, sp, 128
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a7
 ; RV32V-NEXT:    sw zero, 80(sp)
 ; RV32V-NEXT:    sw a7, 84(sp)
-; RV32V-NEXT:    addi t2, sp, 120
+; RV32V-NEXT:    addi a7, sp, 120
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a6
 ; RV32V-NEXT:    sw zero, 72(sp)
 ; RV32V-NEXT:    sw a6, 76(sp)
-; RV32V-NEXT:    addi t3, sp, 112
+; RV32V-NEXT:    addi t0, sp, 112
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a5
 ; RV32V-NEXT:    sw zero, 64(sp)
 ; RV32V-NEXT:    sw a5, 68(sp)
-; RV32V-NEXT:    addi t1, sp, 104
+; RV32V-NEXT:    addi a6, sp, 104
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a4
 ; RV32V-NEXT:    sw zero, 56(sp)
 ; RV32V-NEXT:    sw a4, 60(sp)
-; RV32V-NEXT:    addi t0, sp, 96
+; RV32V-NEXT:    addi a5, sp, 96
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a3
 ; RV32V-NEXT:    sw zero, 48(sp)
 ; RV32V-NEXT:    sw a3, 52(sp)
-; RV32V-NEXT:    addi a7, sp, 88
+; RV32V-NEXT:    addi a3, sp, 88
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a2
 ; RV32V-NEXT:    sw zero, 40(sp)
 ; RV32V-NEXT:    sw a2, 44(sp)
+; RV32V-NEXT:    addi a4, sp, 80
 ; RV32V-NEXT:    sw zero, 32(sp)
 ; RV32V-NEXT:    lui a0, 262144
 ; RV32V-NEXT:    sw a0, 36(sp)
 ; RV32V-NEXT:    sw zero, 24(sp)
 ; RV32V-NEXT:    sw a1, 28(sp)
+; RV32V-NEXT:    addi a2, sp, 72
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    sw t2, 4(sp) # 4-byte Folded Spill
+; RV32V-NEXT:    sw a6, 4(sp) # 4-byte Folded Spill
 ; RV32V-NEXT:    csrr a1, vlenb
 ; RV32V-NEXT:    slli a1, a1, 3
-; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    mv a6, a1
 ; RV32V-NEXT:    slli a1, a1, 5
-; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, a1, a6
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    addi a6, sp, 80
-; RV32V-NEXT:    addi a5, sp, 72
-; RV32V-NEXT:    addi a4, sp, 64
-; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    vlse64.v v24, (s1), zero
 ; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 8
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    mv a6, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a6, a6, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a6
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi a1, sp, 56
-; RV32V-NEXT:    addi s10, sp, 48
-; RV32V-NEXT:    addi a3, sp, 40
-; RV32V-NEXT:    addi a2, sp, 32
-; RV32V-NEXT:    addi s7, sp, 272
-; RV32V-NEXT:    vlse64.v v24, (s7), zero
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s7, sp, 264
-; RV32V-NEXT:    vlse64.v v0, (s7), zero
-; RV32V-NEXT:    addi s7, sp, 256
-; RV32V-NEXT:    vlse64.v v24, (s7), zero
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s7, sp, 248
-; RV32V-NEXT:    vlse64.v v24, (s7), zero
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 5
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add s7, s7, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, s7
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s7, sp, 24
-; RV32V-NEXT:    addi s8, sp, 240
-; RV32V-NEXT:    vlse64.v v24, (s8), zero
-; RV32V-NEXT:    csrr s8, vlenb
-; RV32V-NEXT:    slli s8, s8, 4
-; RV32V-NEXT:    mv t2, s8
-; RV32V-NEXT:    slli s8, s8, 2
-; RV32V-NEXT:    add t2, t2, s8
-; RV32V-NEXT:    slli s8, s8, 1
-; RV32V-NEXT:    add s8, s8, t2
-; RV32V-NEXT:    lw t2, 4(sp) # 4-byte Folded Reload
-; RV32V-NEXT:    add s8, sp, s8
-; RV32V-NEXT:    addi s8, s8, 288
-; RV32V-NEXT:    vs8r.v v24, (s8) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s8, sp, 232
+; RV32V-NEXT:    addi a1, sp, 64
+; RV32V-NEXT:    vlse64.v v0, (s4), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s1, sp, 56
+; RV32V-NEXT:    vlse64.v v0, (s6), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s4, s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s4, s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s4, s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s4
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s6, sp, 48
 ; RV32V-NEXT:    vlse64.v v0, (s8), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s4, s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s4, s4, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s4
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s4, sp, 40
+; RV32V-NEXT:    vlse64.v v0, (s9), zero
+; RV32V-NEXT:    addi s8, sp, 32
+; RV32V-NEXT:    vlse64.v v24, (s11), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s9, a6
+; RV32V-NEXT:    slli a6, a6, 2
+; RV32V-NEXT:    add s9, s9, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s9, s9, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s9
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s9, sp, 24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 5
+; RV32V-NEXT:    mv s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s11, a6
+; RV32V-NEXT:    slli a6, a6, 2
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s11, a6
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr s11, vlenb
+; RV32V-NEXT:    slli s11, s11, 4
+; RV32V-NEXT:    mv a6, s11
+; RV32V-NEXT:    slli s11, s11, 2
+; RV32V-NEXT:    add a6, a6, s11
+; RV32V-NEXT:    slli s11, s11, 1
+; RV32V-NEXT:    add s11, s11, a6
+; RV32V-NEXT:    lw a6, 4(sp) # 4-byte Folded Reload
+; RV32V-NEXT:    add s11, sp, s11
+; RV32V-NEXT:    addi s11, s11, 288
+; RV32V-NEXT:    vs8r.v v24, (s11) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s11, sp, 232
+; RV32V-NEXT:    vlse64.v v0, (s11), zero
 ; RV32V-NEXT:    vlse64.v v24, (s5), zero
 ; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    slli s5, s5, 8
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (ra), zero
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    add s8, s8, s5
+; RV32V-NEXT:    mv s11, s5
 ; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s5, s5, s11
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 4
-; RV32V-NEXT:    mv s8, s5
+; RV32V-NEXT:    slli s5, s5, 3
+; RV32V-NEXT:    mv s11, s5
 ; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s8, s8, s5
+; RV32V-NEXT:    add s11, s11, s5
 ; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s5, s5, s11
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    mv s11, s5
+; RV32V-NEXT:    slli s5, s5, 3
+; RV32V-NEXT:    add s5, s5, s11
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 4
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v0, v16, v0
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    mv s11, s5
+; RV32V-NEXT:    slli s5, s5, 4
+; RV32V-NEXT:    add s5, s5, s11
+; RV32V-NEXT:    add s5, sp, s5
+; RV32V-NEXT:    addi s5, s5, 288
+; RV32V-NEXT:    vs8r.v v0, (s5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s5, vlenb
+; RV32V-NEXT:    slli s5, s5, 8
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    mv s11, s5
+; RV32V-NEXT:    slli s5, s5, 3
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s5, s5, s11
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    add s8, s8, s5
+; RV32V-NEXT:    mv s11, s5
 ; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s11, s11, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s5, s5, s11
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
+; RV32V-NEXT:    slli s5, s5, 8
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (s11), zero
-; RV32V-NEXT:    vlse64.v v24, (s9), zero
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s8, s5
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    add s8, s8, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s8
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s6), zero
+; RV32V-NEXT:    vlse64.v v24, (s10), zero
 ; RV32V-NEXT:    csrr s5, vlenb
 ; RV32V-NEXT:    slli s5, s5, 4
-; RV32V-NEXT:    mv s6, s5
-; RV32V-NEXT:    slli s5, s5, 2
-; RV32V-NEXT:    add s6, s6, s5
+; RV32V-NEXT:    mv s10, s5
 ; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s6
+; RV32V-NEXT:    add s10, s10, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s10, s10, s5
+; RV32V-NEXT:    slli s5, s5, 1
+; RV32V-NEXT:    add s5, s5, s10
 ; RV32V-NEXT:    add s5, sp, s5
 ; RV32V-NEXT:    addi s5, s5, 288
 ; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (s7), zero
 ; RV32V-NEXT:    vlse64.v v24, (s3), zero
 ; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 6
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v0, v16, v0
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 4
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vs8r.v v0, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s3, vlenb
 ; RV32V-NEXT:    slli s3, s3, 3
 ; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    slli s3, s3, 1
 ; RV32V-NEXT:    add s5, s5, s3
 ; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 3
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 2
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
 ; RV32V-NEXT:    add s5, s5, s3
 ; RV32V-NEXT:    slli s3, s3, 1
 ; RV32V-NEXT:    add s3, s3, s5
 ; RV32V-NEXT:    add s3, sp, s3
 ; RV32V-NEXT:    addi s3, s3, 288
 ; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 4
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 2
-; RV32V-NEXT:    add s5, s5, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 5
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 2
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 6
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 4
-; RV32V-NEXT:    mv s5, s3
-; RV32V-NEXT:    slli s3, s3, 2
-; RV32V-NEXT:    add s5, s5, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s5
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s4), zero
-; RV32V-NEXT:    csrr s3, vlenb
-; RV32V-NEXT:    slli s3, s3, 6
-; RV32V-NEXT:    mv s4, s3
-; RV32V-NEXT:    slli s3, s3, 1
-; RV32V-NEXT:    add s3, s3, s4
-; RV32V-NEXT:    add s3, sp, s3
-; RV32V-NEXT:    addi s3, s3, 288
-; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (s2), zero
-; RV32V-NEXT:    vlse64.v v24, (s1), zero
-; RV32V-NEXT:    csrr s1, vlenb
-; RV32V-NEXT:    slli s1, s1, 3
-; RV32V-NEXT:    mv s2, s1
-; RV32V-NEXT:    slli s1, s1, 3
-; RV32V-NEXT:    add s2, s2, s1
-; RV32V-NEXT:    slli s1, s1, 1
-; RV32V-NEXT:    add s1, s1, s2
-; RV32V-NEXT:    add s1, sp, s1
-; RV32V-NEXT:    addi s1, s1, 288
-; RV32V-NEXT:    vs8r.v v24, (s1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (t6), zero
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 2
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 6
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 2
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 5
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 2
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s1, t6
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    add s1, s1, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add t6, t6, s1
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (s0), zero
-; RV32V-NEXT:    csrr t6, vlenb
-; RV32V-NEXT:    slli t6, t6, 3
-; RV32V-NEXT:    mv s0, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s0, s0, t6
-; RV32V-NEXT:    slli t6, t6, 1
-; RV32V-NEXT:    add s0, s0, t6
-; RV32V-NEXT:    slli t6, t6, 2
-; RV32V-NEXT:    add t6, t6, s0
-; RV32V-NEXT:    add t6, sp, t6
-; RV32V-NEXT:    addi t6, t6, 288
-; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (t5), zero
-; RV32V-NEXT:    vlse64.v v24, (t4), zero
-; RV32V-NEXT:    csrr t4, vlenb
-; RV32V-NEXT:    slli t4, t4, 6
-; RV32V-NEXT:    mv t5, t4
-; RV32V-NEXT:    slli t4, t4, 1
-; RV32V-NEXT:    add t4, t4, t5
-; RV32V-NEXT:    add t4, sp, t4
-; RV32V-NEXT:    addi t4, t4, 288
-; RV32V-NEXT:    vs8r.v v24, (t4) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (t2), zero
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t4, t4, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t4, t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t4, t4, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 4
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 5
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 6
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t4, t4, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 6
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 7
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 3
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t4, t4, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 6
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 6
-; RV32V-NEXT:    mv t4, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t2, t2, t4
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s3, s3, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s3
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s2), zero
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s2, s0
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s2, s2, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s2, s2, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s2
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (t6), zero
+; RV32V-NEXT:    vlse64.v v24, (t5), zero
+; RV32V-NEXT:    csrr t5, vlenb
+; RV32V-NEXT:    slli t5, t5, 4
+; RV32V-NEXT:    mv t6, t5
+; RV32V-NEXT:    slli t5, t5, 1
+; RV32V-NEXT:    add t6, t6, t5
+; RV32V-NEXT:    slli t5, t5, 1
+; RV32V-NEXT:    add t6, t6, t5
+; RV32V-NEXT:    slli t5, t5, 1
+; RV32V-NEXT:    add t5, t5, t6
+; RV32V-NEXT:    add t5, sp, t5
+; RV32V-NEXT:    addi t5, t5, 288
+; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (t3), zero
-; RV32V-NEXT:    csrr t2, vlenb
-; RV32V-NEXT:    slli t2, t2, 4
-; RV32V-NEXT:    mv t3, t2
-; RV32V-NEXT:    slli t2, t2, 1
-; RV32V-NEXT:    add t3, t3, t2
-; RV32V-NEXT:    slli t2, t2, 2
-; RV32V-NEXT:    add t2, t2, t3
-; RV32V-NEXT:    add t2, sp, t2
-; RV32V-NEXT:    addi t2, t2, 288
-; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (t1), zero
-; RV32V-NEXT:    vlse64.v v24, (t0), zero
-; RV32V-NEXT:    csrr t0, vlenb
-; RV32V-NEXT:    slli t0, t0, 3
-; RV32V-NEXT:    mv t1, t0
-; RV32V-NEXT:    slli t0, t0, 1
-; RV32V-NEXT:    add t1, t1, t0
-; RV32V-NEXT:    slli t0, t0, 1
-; RV32V-NEXT:    add t1, t1, t0
-; RV32V-NEXT:    slli t0, t0, 2
-; RV32V-NEXT:    add t0, t0, t1
-; RV32V-NEXT:    add t0, sp, t0
-; RV32V-NEXT:    addi t0, t0, 288
-; RV32V-NEXT:    vs8r.v v24, (t0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 5
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 2
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 4
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 2
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 5
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 4
+; RV32V-NEXT:    mv t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t5, t5, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t5
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (t4), zero
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 5
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (t2), zero
+; RV32V-NEXT:    vlse64.v v24, (t1), zero
+; RV32V-NEXT:    csrr t1, vlenb
+; RV32V-NEXT:    slli t1, t1, 3
+; RV32V-NEXT:    mv t2, t1
+; RV32V-NEXT:    slli t1, t1, 2
+; RV32V-NEXT:    add t2, t2, t1
+; RV32V-NEXT:    slli t1, t1, 1
+; RV32V-NEXT:    add t2, t2, t1
+; RV32V-NEXT:    slli t1, t1, 1
+; RV32V-NEXT:    add t1, t1, t2
+; RV32V-NEXT:    add t1, sp, t1
+; RV32V-NEXT:    addi t1, t1, 288
+; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (a7), zero
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 7
+; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 4
-; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 5
+; RV32V-NEXT:    mv t1, a7
 ; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 2
-; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 3
-; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 4
+; RV32V-NEXT:    mv t1, a7
 ; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
 ; RV32V-NEXT:    csrr a7, vlenb
 ; RV32V-NEXT:    slli a7, a7, 4
-; RV32V-NEXT:    mv t0, a7
-; RV32V-NEXT:    slli a7, a7, 2
-; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    mv t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a7, vlenb
 ; RV32V-NEXT:    slli a7, a7, 3
-; RV32V-NEXT:    mv t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    mv t1, a7
 ; RV32V-NEXT:    slli a7, a7, 2
-; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 3
-; RV32V-NEXT:    mv t0, a7
 ; RV32V-NEXT:    slli a7, a7, 4
-; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    mv t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a7, vlenb
-; RV32V-NEXT:    slli a7, a7, 7
+; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a7, vlenb
 ; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t1, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t1, t1, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t1
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (t0), zero
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 3
 ; RV32V-NEXT:    mv t0, a7
 ; RV32V-NEXT:    slli a7, a7, 1
 ; RV32V-NEXT:    add t0, t0, a7
-; RV32V-NEXT:    slli a7, a7, 1
-; RV32V-NEXT:    add t0, t0, a7
 ; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
 ; RV32V-NEXT:    add a7, a7, t0
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (a6), zero
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (a5), zero
+; RV32V-NEXT:    vlse64.v v0, (a6), zero
+; RV32V-NEXT:    vlse64.v v24, (a5), zero
+; RV32V-NEXT:    csrr a5, vlenb
+; RV32V-NEXT:    slli a5, a5, 5
+; RV32V-NEXT:    mv a6, a5
+; RV32V-NEXT:    slli a5, a5, 1
+; RV32V-NEXT:    add a6, a6, a5
+; RV32V-NEXT:    slli a5, a5, 1
+; RV32V-NEXT:    add a5, a5, a6
+; RV32V-NEXT:    add a5, sp, a5
+; RV32V-NEXT:    addi a5, a5, 288
+; RV32V-NEXT:    vs8r.v v24, (a5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (a3), zero
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 5
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 3
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 3
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 3
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 5
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 3
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 5
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 5
+; RV32V-NEXT:    mv a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a5, a5, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a3, a3, a5
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (a4), zero
-; RV32V-NEXT:    csrr a4, vlenb
-; RV32V-NEXT:    slli a4, a4, 4
-; RV32V-NEXT:    mv a5, a4
-; RV32V-NEXT:    slli a4, a4, 1
-; RV32V-NEXT:    add a5, a5, a4
-; RV32V-NEXT:    slli a4, a4, 2
-; RV32V-NEXT:    add a4, a4, a5
-; RV32V-NEXT:    add a4, sp, a4
-; RV32V-NEXT:    addi a4, a4, 288
-; RV32V-NEXT:    vs8r.v v24, (a4) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 5
+; RV32V-NEXT:    mv a4, a3
+; RV32V-NEXT:    slli a3, a3, 2
+; RV32V-NEXT:    add a3, a3, a4
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (a2), zero
 ; RV32V-NEXT:    vlse64.v v24, (a1), zero
 ; RV32V-NEXT:    csrr a1, vlenb
 ; RV32V-NEXT:    slli a1, a1, 3
-; RV32V-NEXT:    mv a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a1, a1, a4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 7
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 3
-; RV32V-NEXT:    mv a4, a1
-; RV32V-NEXT:    slli a1, a1, 3
-; RV32V-NEXT:    add a1, a1, a4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 4
-; RV32V-NEXT:    mv a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 2
-; RV32V-NEXT:    add a1, a1, a4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 7
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 3
-; RV32V-NEXT:    mv a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a1, a1, a4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 4
-; RV32V-NEXT:    mv a4, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a4, a4, a1
-; RV32V-NEXT:    slli a1, a1, 2
-; RV32V-NEXT:    add a1, a1, a4
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 6
-; RV32V-NEXT:    add a1, sp, a1
-; RV32V-NEXT:    addi a1, a1, 288
-; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (a3), zero
-; RV32V-NEXT:    vlse64.v v24, (a2), zero
-; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 3
 ; RV32V-NEXT:    mv a2, a1
 ; RV32V-NEXT:    slli a1, a1, 1
 ; RV32V-NEXT:    add a2, a2, a1
-; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    slli a1, a1, 2
 ; RV32V-NEXT:    add a2, a2, a1
 ; RV32V-NEXT:    slli a1, a1, 1
 ; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s7), zero
+; RV32V-NEXT:    vlse64.v v24, (s1), zero
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 5
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s6), zero
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (s4), zero
+; RV32V-NEXT:    vlse64.v v24, (s8), zero
+; RV32V-NEXT:    csrr a1, vlenb
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    add a1, a1, a2
+; RV32V-NEXT:    add a1, sp, a1
+; RV32V-NEXT:    addi a1, a1, 288
+; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s9), zero
 ; RV32V-NEXT:    addi a1, sp, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 6
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a1, vlenb
 ; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
 ; RV32V-NEXT:    csrr a1, vlenb
-; RV32V-NEXT:    slli a1, a1, 6
+; RV32V-NEXT:    slli a1, a1, 3
+; RV32V-NEXT:    mv a2, a1
+; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    add a2, a2, a1
+; RV32V-NEXT:    slli a1, a1, 2
+; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
 ; RV32V-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
@@ -21271,9 +21339,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    mv a2, a1
 ; RV32V-NEXT:    slli a1, a1, 1
 ; RV32V-NEXT:    add a2, a2, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a2, a2, a1
-; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    slli a1, a1, 3
 ; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
@@ -21284,9 +21350,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    mv a2, a1
 ; RV32V-NEXT:    slli a1, a1, 1
 ; RV32V-NEXT:    add a2, a2, a1
-; RV32V-NEXT:    slli a1, a1, 1
-; RV32V-NEXT:    add a2, a2, a1
-; RV32V-NEXT:    slli a1, a1, 1
+; RV32V-NEXT:    slli a1, a1, 3
 ; RV32V-NEXT:    add a1, a1, a2
 ; RV32V-NEXT:    add a1, sp, a1
 ; RV32V-NEXT:    addi a1, a1, 288
@@ -21306,6 +21370,84 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vxor.vv v16, v24, v16
 ; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 8
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -21313,294 +21455,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 6
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -21614,6 +21469,108 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 4
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
@@ -21627,13 +21584,86 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -21644,9 +21674,43 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -21970,23 +22034,23 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    sub sp, sp, a0
 ; RV32ZVBC32-NEXT:    lui a1, 524288
-; RV32ZVBC32-NEXT:    li s5, 1
+; RV32ZVBC32-NEXT:    li s2, 1
 ; RV32ZVBC32-NEXT:    li a3, 2
 ; RV32ZVBC32-NEXT:    li a2, 4
-; RV32ZVBC32-NEXT:    li s10, 8
+; RV32ZVBC32-NEXT:    li s1, 8
 ; RV32ZVBC32-NEXT:    li a0, 16
-; RV32ZVBC32-NEXT:    li t6, 32
-; RV32ZVBC32-NEXT:    li s1, 64
-; RV32ZVBC32-NEXT:    li s3, 128
-; RV32ZVBC32-NEXT:    li s7, 256
-; RV32ZVBC32-NEXT:    li s4, 512
-; RV32ZVBC32-NEXT:    li s8, 1024
+; RV32ZVBC32-NEXT:    li s4, 32
+; RV32ZVBC32-NEXT:    li s6, 64
+; RV32ZVBC32-NEXT:    li s8, 128
+; RV32ZVBC32-NEXT:    li s9, 256
+; RV32ZVBC32-NEXT:    li s11, 512
+; RV32ZVBC32-NEXT:    li s5, 1024
 ; RV32ZVBC32-NEXT:    lui ra, 1
-; RV32ZVBC32-NEXT:    lui s11, 2
-; RV32ZVBC32-NEXT:    lui s9, 4
-; RV32ZVBC32-NEXT:    lui s6, 8
-; RV32ZVBC32-NEXT:    lui s2, 16
-; RV32ZVBC32-NEXT:    lui s0, 32
+; RV32ZVBC32-NEXT:    lui s10, 2
+; RV32ZVBC32-NEXT:    lui s7, 4
+; RV32ZVBC32-NEXT:    lui s3, 8
+; RV32ZVBC32-NEXT:    lui s0, 16
+; RV32ZVBC32-NEXT:    lui t6, 32
 ; RV32ZVBC32-NEXT:    lui t5, 64
 ; RV32ZVBC32-NEXT:    lui t4, 128
 ; RV32ZVBC32-NEXT:    lui t3, 256
@@ -22000,7 +22064,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    sw a1, 16(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 20(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 272(sp)
-; RV32ZVBC32-NEXT:    sw s5, 276(sp)
+; RV32ZVBC32-NEXT:    sw s2, 276(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 264(sp)
 ; RV32ZVBC32-NEXT:    sw a3, 268(sp)
 ; RV32ZVBC32-NEXT:    lui a3, 65536
@@ -22008,8 +22072,8 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    sw a2, 260(sp)
 ; RV32ZVBC32-NEXT:    lui a2, 131072
 ; RV32ZVBC32-NEXT:    sw zero, 248(sp)
-; RV32ZVBC32-NEXT:    sw s10, 252(sp)
-; RV32ZVBC32-NEXT:    vsetvli s10, zero, e64, m8, ta, ma
+; RV32ZVBC32-NEXT:    sw s1, 252(sp)
+; RV32ZVBC32-NEXT:    vsetvli s1, zero, e64, m8, ta, ma
 ; RV32ZVBC32-NEXT:    vand.vi v24, v16, 2
 ; RV32ZVBC32-NEXT:    vand.vi v0, v16, 1
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
@@ -22024,43 +22088,48 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
-; RV32ZVBC32-NEXT:    addi s10, sp, 16
+; RV32ZVBC32-NEXT:    addi s1, sp, 16
 ; RV32ZVBC32-NEXT:    sw zero, 232(sp)
-; RV32ZVBC32-NEXT:    sw t6, 236(sp)
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t6
-; RV32ZVBC32-NEXT:    sw zero, 224(sp)
-; RV32ZVBC32-NEXT:    sw s1, 228(sp)
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s1
-; RV32ZVBC32-NEXT:    sw zero, 216(sp)
-; RV32ZVBC32-NEXT:    sw s3, 220(sp)
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s3
-; RV32ZVBC32-NEXT:    sw zero, 208(sp)
-; RV32ZVBC32-NEXT:    sw s7, 212(sp)
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s7
-; RV32ZVBC32-NEXT:    sw zero, 200(sp)
-; RV32ZVBC32-NEXT:    sw s4, 204(sp)
+; RV32ZVBC32-NEXT:    sw s4, 236(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, s4
-; RV32ZVBC32-NEXT:    sw zero, 192(sp)
-; RV32ZVBC32-NEXT:    sw s8, 196(sp)
+; RV32ZVBC32-NEXT:    addi s4, sp, 272
+; RV32ZVBC32-NEXT:    sw zero, 224(sp)
+; RV32ZVBC32-NEXT:    sw s6, 228(sp)
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s6
+; RV32ZVBC32-NEXT:    addi s6, sp, 264
+; RV32ZVBC32-NEXT:    sw zero, 216(sp)
+; RV32ZVBC32-NEXT:    sw s8, 220(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, s8
-; RV32ZVBC32-NEXT:    slli s5, s5, 11
-; RV32ZVBC32-NEXT:    sw zero, 184(sp)
-; RV32ZVBC32-NEXT:    sw s5, 188(sp)
+; RV32ZVBC32-NEXT:    addi s8, sp, 256
+; RV32ZVBC32-NEXT:    sw zero, 208(sp)
+; RV32ZVBC32-NEXT:    sw s9, 212(sp)
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s9
+; RV32ZVBC32-NEXT:    addi s9, sp, 248
+; RV32ZVBC32-NEXT:    sw zero, 200(sp)
+; RV32ZVBC32-NEXT:    sw s11, 204(sp)
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s11
+; RV32ZVBC32-NEXT:    addi s11, sp, 240
+; RV32ZVBC32-NEXT:    sw zero, 192(sp)
+; RV32ZVBC32-NEXT:    sw s5, 196(sp)
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, s5
+; RV32ZVBC32-NEXT:    slli s2, s2, 11
+; RV32ZVBC32-NEXT:    sw zero, 184(sp)
+; RV32ZVBC32-NEXT:    sw s2, 188(sp)
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s2
 ; RV32ZVBC32-NEXT:    addi s5, sp, 224
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
@@ -22070,917 +22139,974 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    addi ra, sp, 216
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s11
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s10
 ; RV32ZVBC32-NEXT:    sw zero, 168(sp)
-; RV32ZVBC32-NEXT:    sw s11, 172(sp)
-; RV32ZVBC32-NEXT:    addi s11, sp, 208
+; RV32ZVBC32-NEXT:    sw s10, 172(sp)
+; RV32ZVBC32-NEXT:    addi s10, sp, 208
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s9
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s7
 ; RV32ZVBC32-NEXT:    sw zero, 160(sp)
-; RV32ZVBC32-NEXT:    sw s9, 164(sp)
-; RV32ZVBC32-NEXT:    addi s9, sp, 200
+; RV32ZVBC32-NEXT:    sw s7, 164(sp)
+; RV32ZVBC32-NEXT:    addi s7, sp, 200
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s6
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s3
 ; RV32ZVBC32-NEXT:    sw zero, 152(sp)
-; RV32ZVBC32-NEXT:    sw s6, 156(sp)
-; RV32ZVBC32-NEXT:    addi s6, sp, 192
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s2
-; RV32ZVBC32-NEXT:    sw zero, 144(sp)
-; RV32ZVBC32-NEXT:    sw s2, 148(sp)
-; RV32ZVBC32-NEXT:    addi s3, sp, 184
+; RV32ZVBC32-NEXT:    sw s3, 156(sp)
+; RV32ZVBC32-NEXT:    addi s3, sp, 192
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, s0
+; RV32ZVBC32-NEXT:    sw zero, 144(sp)
+; RV32ZVBC32-NEXT:    sw s0, 148(sp)
+; RV32ZVBC32-NEXT:    addi s0, sp, 184
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, t6
 ; RV32ZVBC32-NEXT:    sw zero, 136(sp)
-; RV32ZVBC32-NEXT:    sw s0, 140(sp)
-; RV32ZVBC32-NEXT:    addi s4, sp, 176
+; RV32ZVBC32-NEXT:    sw t6, 140(sp)
+; RV32ZVBC32-NEXT:    addi s2, sp, 176
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t5
 ; RV32ZVBC32-NEXT:    sw zero, 128(sp)
 ; RV32ZVBC32-NEXT:    sw t5, 132(sp)
-; RV32ZVBC32-NEXT:    addi s2, sp, 168
+; RV32ZVBC32-NEXT:    addi t6, sp, 168
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t4
 ; RV32ZVBC32-NEXT:    sw zero, 120(sp)
 ; RV32ZVBC32-NEXT:    sw t4, 124(sp)
-; RV32ZVBC32-NEXT:    addi s1, sp, 160
+; RV32ZVBC32-NEXT:    addi t5, sp, 160
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t3
 ; RV32ZVBC32-NEXT:    sw zero, 112(sp)
 ; RV32ZVBC32-NEXT:    sw t3, 116(sp)
-; RV32ZVBC32-NEXT:    addi t6, sp, 152
+; RV32ZVBC32-NEXT:    addi t3, sp, 152
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t2
 ; RV32ZVBC32-NEXT:    sw zero, 104(sp)
 ; RV32ZVBC32-NEXT:    sw t2, 108(sp)
-; RV32ZVBC32-NEXT:    addi s0, sp, 144
+; RV32ZVBC32-NEXT:    addi t4, sp, 144
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t1
 ; RV32ZVBC32-NEXT:    sw zero, 96(sp)
 ; RV32ZVBC32-NEXT:    sw t1, 100(sp)
-; RV32ZVBC32-NEXT:    addi t5, sp, 136
+; RV32ZVBC32-NEXT:    addi t2, sp, 136
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, t0
 ; RV32ZVBC32-NEXT:    sw zero, 88(sp)
 ; RV32ZVBC32-NEXT:    sw t0, 92(sp)
-; RV32ZVBC32-NEXT:    addi t4, sp, 128
+; RV32ZVBC32-NEXT:    addi t1, sp, 128
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a7
 ; RV32ZVBC32-NEXT:    sw zero, 80(sp)
 ; RV32ZVBC32-NEXT:    sw a7, 84(sp)
-; RV32ZVBC32-NEXT:    addi t2, sp, 120
+; RV32ZVBC32-NEXT:    addi a7, sp, 120
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a6
 ; RV32ZVBC32-NEXT:    sw zero, 72(sp)
 ; RV32ZVBC32-NEXT:    sw a6, 76(sp)
-; RV32ZVBC32-NEXT:    addi t3, sp, 112
+; RV32ZVBC32-NEXT:    addi t0, sp, 112
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a5
 ; RV32ZVBC32-NEXT:    sw zero, 64(sp)
 ; RV32ZVBC32-NEXT:    sw a5, 68(sp)
-; RV32ZVBC32-NEXT:    addi t1, sp, 104
+; RV32ZVBC32-NEXT:    addi a6, sp, 104
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a4
 ; RV32ZVBC32-NEXT:    sw zero, 56(sp)
 ; RV32ZVBC32-NEXT:    sw a4, 60(sp)
-; RV32ZVBC32-NEXT:    addi t0, sp, 96
+; RV32ZVBC32-NEXT:    addi a5, sp, 96
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a3
 ; RV32ZVBC32-NEXT:    sw zero, 48(sp)
 ; RV32ZVBC32-NEXT:    sw a3, 52(sp)
-; RV32ZVBC32-NEXT:    addi a7, sp, 88
+; RV32ZVBC32-NEXT:    addi a3, sp, 88
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a2
 ; RV32ZVBC32-NEXT:    sw zero, 40(sp)
 ; RV32ZVBC32-NEXT:    sw a2, 44(sp)
+; RV32ZVBC32-NEXT:    addi a4, sp, 80
 ; RV32ZVBC32-NEXT:    sw zero, 32(sp)
 ; RV32ZVBC32-NEXT:    lui a0, 262144
 ; RV32ZVBC32-NEXT:    sw a0, 36(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 24(sp)
 ; RV32ZVBC32-NEXT:    sw a1, 28(sp)
+; RV32ZVBC32-NEXT:    addi a2, sp, 72
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    sw t2, 4(sp) # 4-byte Folded Spill
+; RV32ZVBC32-NEXT:    sw a6, 4(sp) # 4-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
 ; RV32ZVBC32-NEXT:    slli a1, a1, 3
-; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    mv a6, a1
 ; RV32ZVBC32-NEXT:    slli a1, a1, 5
-; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, a1, a6
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    addi a6, sp, 80
-; RV32ZVBC32-NEXT:    addi a5, sp, 72
-; RV32ZVBC32-NEXT:    addi a4, sp, 64
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s1), zero
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 8
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    mv a6, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a6, a6, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a6
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi a1, sp, 56
-; RV32ZVBC32-NEXT:    addi s10, sp, 48
-; RV32ZVBC32-NEXT:    addi a3, sp, 40
-; RV32ZVBC32-NEXT:    addi a2, sp, 32
-; RV32ZVBC32-NEXT:    addi s7, sp, 272
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s7, sp, 264
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s7), zero
-; RV32ZVBC32-NEXT:    addi s7, sp, 256
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s7, sp, 248
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 5
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add s7, s7, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, s7
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s7, sp, 24
-; RV32ZVBC32-NEXT:    addi s8, sp, 240
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
-; RV32ZVBC32-NEXT:    csrr s8, vlenb
-; RV32ZVBC32-NEXT:    slli s8, s8, 4
-; RV32ZVBC32-NEXT:    mv t2, s8
-; RV32ZVBC32-NEXT:    slli s8, s8, 2
-; RV32ZVBC32-NEXT:    add t2, t2, s8
-; RV32ZVBC32-NEXT:    slli s8, s8, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t2
-; RV32ZVBC32-NEXT:    lw t2, 4(sp) # 4-byte Folded Reload
-; RV32ZVBC32-NEXT:    add s8, sp, s8
-; RV32ZVBC32-NEXT:    addi s8, s8, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s8) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s8, sp, 232
+; RV32ZVBC32-NEXT:    addi a1, sp, 64
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s4), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s1, sp, 56
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s6), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s4, s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s4, s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s4, s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s4
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s6, sp, 48
 ; RV32ZVBC32-NEXT:    vlse64.v v0, (s8), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s4, s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s4, s4, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s4
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s4, sp, 40
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s9), zero
+; RV32ZVBC32-NEXT:    addi s8, sp, 32
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s11), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s9, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 2
+; RV32ZVBC32-NEXT:    add s9, s9, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s9, s9, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s9
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s9, sp, 24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 5
+; RV32ZVBC32-NEXT:    mv s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 2
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s11, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr s11, vlenb
+; RV32ZVBC32-NEXT:    slli s11, s11, 4
+; RV32ZVBC32-NEXT:    mv a6, s11
+; RV32ZVBC32-NEXT:    slli s11, s11, 2
+; RV32ZVBC32-NEXT:    add a6, a6, s11
+; RV32ZVBC32-NEXT:    slli s11, s11, 1
+; RV32ZVBC32-NEXT:    add s11, s11, a6
+; RV32ZVBC32-NEXT:    lw a6, 4(sp) # 4-byte Folded Reload
+; RV32ZVBC32-NEXT:    add s11, sp, s11
+; RV32ZVBC32-NEXT:    addi s11, s11, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s11) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s11, sp, 232
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s11), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    slli s5, s5, 8
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (ra), zero
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    add s8, s8, s5
+; RV32ZVBC32-NEXT:    mv s11, s5
 ; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s11
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 4
-; RV32ZVBC32-NEXT:    mv s8, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 3
+; RV32ZVBC32-NEXT:    mv s11, s5
 ; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s8, s8, s5
+; RV32ZVBC32-NEXT:    add s11, s11, s5
 ; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s11
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    mv s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 3
+; RV32ZVBC32-NEXT:    add s5, s5, s11
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 4
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v0, v16, v0
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    mv s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 4
+; RV32ZVBC32-NEXT:    add s5, s5, s11
+; RV32ZVBC32-NEXT:    add s5, sp, s5
+; RV32ZVBC32-NEXT:    addi s5, s5, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (s5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s5, vlenb
+; RV32ZVBC32-NEXT:    slli s5, s5, 8
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    mv s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 3
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s11
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    add s8, s8, s5
+; RV32ZVBC32-NEXT:    mv s11, s5
 ; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s11, s11, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s11
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (s5) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
+; RV32ZVBC32-NEXT:    slli s5, s5, 8
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s11), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s9), zero
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    add s8, s8, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s8
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
 ; RV32ZVBC32-NEXT:    csrr s5, vlenb
 ; RV32ZVBC32-NEXT:    slli s5, s5, 4
-; RV32ZVBC32-NEXT:    mv s6, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 2
-; RV32ZVBC32-NEXT:    add s6, s6, s5
+; RV32ZVBC32-NEXT:    mv s10, s5
 ; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s6
+; RV32ZVBC32-NEXT:    add s10, s10, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s10, s10, s5
+; RV32ZVBC32-NEXT:    slli s5, s5, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s10
 ; RV32ZVBC32-NEXT:    add s5, sp, s5
 ; RV32ZVBC32-NEXT:    addi s5, s5, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s7), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s3), zero
 ; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 6
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v0, v16, v0
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 4
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vs8r.v v0, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
 ; RV32ZVBC32-NEXT:    slli s3, s3, 3
 ; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
 ; RV32ZVBC32-NEXT:    add s5, s5, s3
 ; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 3
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 2
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
 ; RV32ZVBC32-NEXT:    add s5, s5, s3
 ; RV32ZVBC32-NEXT:    slli s3, s3, 1
 ; RV32ZVBC32-NEXT:    add s3, s3, s5
 ; RV32ZVBC32-NEXT:    add s3, sp, s3
 ; RV32ZVBC32-NEXT:    addi s3, s3, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 4
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 5
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 2
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 6
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 4
-; RV32ZVBC32-NEXT:    mv s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s5
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s4), zero
-; RV32ZVBC32-NEXT:    csrr s3, vlenb
-; RV32ZVBC32-NEXT:    slli s3, s3, 6
-; RV32ZVBC32-NEXT:    mv s4, s3
-; RV32ZVBC32-NEXT:    slli s3, s3, 1
-; RV32ZVBC32-NEXT:    add s3, s3, s4
-; RV32ZVBC32-NEXT:    add s3, sp, s3
-; RV32ZVBC32-NEXT:    addi s3, s3, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s2), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s1), zero
-; RV32ZVBC32-NEXT:    csrr s1, vlenb
-; RV32ZVBC32-NEXT:    slli s1, s1, 3
-; RV32ZVBC32-NEXT:    mv s2, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 3
-; RV32ZVBC32-NEXT:    add s2, s2, s1
-; RV32ZVBC32-NEXT:    slli s1, s1, 1
-; RV32ZVBC32-NEXT:    add s1, s1, s2
-; RV32ZVBC32-NEXT:    add s1, sp, s1
-; RV32ZVBC32-NEXT:    addi s1, s1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t6), zero
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 2
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 6
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 2
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 5
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 2
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    add s1, s1, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add t6, t6, s1
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s0), zero
-; RV32ZVBC32-NEXT:    csrr t6, vlenb
-; RV32ZVBC32-NEXT:    slli t6, t6, 3
-; RV32ZVBC32-NEXT:    mv s0, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t6
-; RV32ZVBC32-NEXT:    slli t6, t6, 2
-; RV32ZVBC32-NEXT:    add t6, t6, s0
-; RV32ZVBC32-NEXT:    add t6, sp, t6
-; RV32ZVBC32-NEXT:    addi t6, t6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t5), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t4), zero
-; RV32ZVBC32-NEXT:    csrr t4, vlenb
-; RV32ZVBC32-NEXT:    slli t4, t4, 6
-; RV32ZVBC32-NEXT:    mv t5, t4
-; RV32ZVBC32-NEXT:    slli t4, t4, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t5
-; RV32ZVBC32-NEXT:    add t4, sp, t4
-; RV32ZVBC32-NEXT:    addi t4, t4, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t4) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t2), zero
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 4
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 5
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 6
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 6
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 7
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 3
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t4, t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t2) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 6
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 6
-; RV32ZVBC32-NEXT:    mv t4, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t2, t2, t4
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s3
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s2), zero
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s2, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s2, s2, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s2, s2, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s2
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t5), zero
+; RV32ZVBC32-NEXT:    csrr t5, vlenb
+; RV32ZVBC32-NEXT:    slli t5, t5, 4
+; RV32ZVBC32-NEXT:    mv t6, t5
+; RV32ZVBC32-NEXT:    slli t5, t5, 1
+; RV32ZVBC32-NEXT:    add t6, t6, t5
+; RV32ZVBC32-NEXT:    slli t5, t5, 1
+; RV32ZVBC32-NEXT:    add t6, t6, t5
+; RV32ZVBC32-NEXT:    slli t5, t5, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t6
+; RV32ZVBC32-NEXT:    add t5, sp, t5
+; RV32ZVBC32-NEXT:    addi t5, t5, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (t3), zero
-; RV32ZVBC32-NEXT:    csrr t2, vlenb
-; RV32ZVBC32-NEXT:    slli t2, t2, 4
-; RV32ZVBC32-NEXT:    mv t3, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t2
-; RV32ZVBC32-NEXT:    slli t2, t2, 2
-; RV32ZVBC32-NEXT:    add t2, t2, t3
-; RV32ZVBC32-NEXT:    add t2, sp, t2
-; RV32ZVBC32-NEXT:    addi t2, t2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t1), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t0), zero
-; RV32ZVBC32-NEXT:    csrr t0, vlenb
-; RV32ZVBC32-NEXT:    slli t0, t0, 3
-; RV32ZVBC32-NEXT:    mv t1, t0
-; RV32ZVBC32-NEXT:    slli t0, t0, 1
-; RV32ZVBC32-NEXT:    add t1, t1, t0
-; RV32ZVBC32-NEXT:    slli t0, t0, 1
-; RV32ZVBC32-NEXT:    add t1, t1, t0
-; RV32ZVBC32-NEXT:    slli t0, t0, 2
-; RV32ZVBC32-NEXT:    add t0, t0, t1
-; RV32ZVBC32-NEXT:    add t0, sp, t0
-; RV32ZVBC32-NEXT:    addi t0, t0, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 5
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 4
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 5
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 4
+; RV32ZVBC32-NEXT:    mv t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t5
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t4), zero
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 5
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t1), zero
+; RV32ZVBC32-NEXT:    csrr t1, vlenb
+; RV32ZVBC32-NEXT:    slli t1, t1, 3
+; RV32ZVBC32-NEXT:    mv t2, t1
+; RV32ZVBC32-NEXT:    slli t1, t1, 2
+; RV32ZVBC32-NEXT:    add t2, t2, t1
+; RV32ZVBC32-NEXT:    slli t1, t1, 1
+; RV32ZVBC32-NEXT:    add t2, t2, t1
+; RV32ZVBC32-NEXT:    slli t1, t1, 1
+; RV32ZVBC32-NEXT:    add t1, t1, t2
+; RV32ZVBC32-NEXT:    add t1, sp, t1
+; RV32ZVBC32-NEXT:    addi t1, t1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a7), zero
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 7
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 4
-; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 5
+; RV32ZVBC32-NEXT:    mv t1, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 2
-; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 3
-; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 4
+; RV32ZVBC32-NEXT:    mv t1, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
 ; RV32ZVBC32-NEXT:    slli a7, a7, 4
-; RV32ZVBC32-NEXT:    mv t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 2
-; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    mv t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
 ; RV32ZVBC32-NEXT:    slli a7, a7, 3
-; RV32ZVBC32-NEXT:    mv t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    mv t1, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 2
-; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 3
-; RV32ZVBC32-NEXT:    mv t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 4
-; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    mv t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
-; RV32ZVBC32-NEXT:    slli a7, a7, 7
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
 ; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t1, t1, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t1
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t0), zero
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
 ; RV32ZVBC32-NEXT:    mv t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
 ; RV32ZVBC32-NEXT:    add t0, t0, a7
-; RV32ZVBC32-NEXT:    slli a7, a7, 1
-; RV32ZVBC32-NEXT:    add t0, t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
 ; RV32ZVBC32-NEXT:    add a7, a7, t0
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a6), zero
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (a5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v0, (a6), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a5), zero
+; RV32ZVBC32-NEXT:    csrr a5, vlenb
+; RV32ZVBC32-NEXT:    slli a5, a5, 5
+; RV32ZVBC32-NEXT:    mv a6, a5
+; RV32ZVBC32-NEXT:    slli a5, a5, 1
+; RV32ZVBC32-NEXT:    add a6, a6, a5
+; RV32ZVBC32-NEXT:    slli a5, a5, 1
+; RV32ZVBC32-NEXT:    add a5, a5, a6
+; RV32ZVBC32-NEXT:    add a5, sp, a5
+; RV32ZVBC32-NEXT:    addi a5, a5, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a3), zero
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 5
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 3
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 3
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 3
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 5
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 3
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 5
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 5
+; RV32ZVBC32-NEXT:    mv a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a5, a5, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a3, a3, a5
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a4), zero
-; RV32ZVBC32-NEXT:    csrr a4, vlenb
-; RV32ZVBC32-NEXT:    slli a4, a4, 4
-; RV32ZVBC32-NEXT:    mv a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 1
-; RV32ZVBC32-NEXT:    add a5, a5, a4
-; RV32ZVBC32-NEXT:    slli a4, a4, 2
-; RV32ZVBC32-NEXT:    add a4, a4, a5
-; RV32ZVBC32-NEXT:    add a4, sp, a4
-; RV32ZVBC32-NEXT:    addi a4, a4, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a4) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 5
+; RV32ZVBC32-NEXT:    mv a4, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 2
+; RV32ZVBC32-NEXT:    add a3, a3, a4
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (a2), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a1), zero
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
 ; RV32ZVBC32-NEXT:    slli a1, a1, 3
-; RV32ZVBC32-NEXT:    mv a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 7
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 3
-; RV32ZVBC32-NEXT:    mv a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 3
-; RV32ZVBC32-NEXT:    add a1, a1, a4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 4
-; RV32ZVBC32-NEXT:    mv a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 7
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 3
-; RV32ZVBC32-NEXT:    mv a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 4
-; RV32ZVBC32-NEXT:    mv a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a4
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 6
-; RV32ZVBC32-NEXT:    add a1, sp, a1
-; RV32ZVBC32-NEXT:    addi a1, a1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (a3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a2), zero
-; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 3
 ; RV32ZVBC32-NEXT:    mv a2, a1
 ; RV32ZVBC32-NEXT:    slli a1, a1, 1
 ; RV32ZVBC32-NEXT:    add a2, a2, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
 ; RV32ZVBC32-NEXT:    add a2, a2, a1
 ; RV32ZVBC32-NEXT:    slli a1, a1, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s1), zero
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 5
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s6), zero
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s4), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
+; RV32ZVBC32-NEXT:    csrr a1, vlenb
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a2
+; RV32ZVBC32-NEXT:    add a1, sp, a1
+; RV32ZVBC32-NEXT:    addi a1, a1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s9), zero
 ; RV32ZVBC32-NEXT:    addi a1, sp, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 6
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a1) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
 ; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
 ; RV32ZVBC32-NEXT:    csrr a1, vlenb
-; RV32ZVBC32-NEXT:    slli a1, a1, 6
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
+; RV32ZVBC32-NEXT:    mv a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    add a2, a2, a1
+; RV32ZVBC32-NEXT:    slli a1, a1, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a1) # vscale x 64-byte Folded Spill
@@ -22989,9 +23115,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    mv a2, a1
 ; RV32ZVBC32-NEXT:    slli a1, a1, 1
 ; RV32ZVBC32-NEXT:    add a2, a2, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
 ; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
@@ -23002,9 +23126,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    mv a2, a1
 ; RV32ZVBC32-NEXT:    slli a1, a1, 1
 ; RV32ZVBC32-NEXT:    add a2, a2, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a1
-; RV32ZVBC32-NEXT:    slli a1, a1, 1
+; RV32ZVBC32-NEXT:    slli a1, a1, 3
 ; RV32ZVBC32-NEXT:    add a1, a1, a2
 ; RV32ZVBC32-NEXT:    add a1, sp, a1
 ; RV32ZVBC32-NEXT:    addi a1, a1, 288
@@ -23024,6 +23146,84 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v24, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 8
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -23031,294 +23231,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 6
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -23332,6 +23245,108 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 4
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
@@ -23345,13 +23360,86 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -23362,9 +23450,43 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vv(<vscale x 8 x i64> %va, <vscale x 8 
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -23681,14 +23803,14 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    sub sp, sp, a2
 ; RV32V-NEXT:    sw a0, 8(sp)
 ; RV32V-NEXT:    sw a1, 12(sp)
-; RV32V-NEXT:    addi a0, sp, 8
-; RV32V-NEXT:    lui a1, 524288
+; RV32V-NEXT:    addi a1, sp, 8
+; RV32V-NEXT:    lui a2, 524288
 ; RV32V-NEXT:    li ra, 1
-; RV32V-NEXT:    li a6, 2
-; RV32V-NEXT:    li s8, 4
-; RV32V-NEXT:    li s11, 8
+; RV32V-NEXT:    li a0, 2
+; RV32V-NEXT:    li s9, 4
+; RV32V-NEXT:    li s11, 64
 ; RV32V-NEXT:    li s10, 128
-; RV32V-NEXT:    li s9, 256
+; RV32V-NEXT:    li s8, 256
 ; RV32V-NEXT:    li s7, 512
 ; RV32V-NEXT:    li s6, 1024
 ; RV32V-NEXT:    lui s5, 1
@@ -23704,47 +23826,46 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    lui t1, 1024
 ; RV32V-NEXT:    lui t0, 2048
 ; RV32V-NEXT:    lui a7, 4096
-; RV32V-NEXT:    lui a5, 8192
-; RV32V-NEXT:    lui a4, 16384
-; RV32V-NEXT:    vsetvli a3, zero, e64, m8, ta, ma
-; RV32V-NEXT:    vlse64.v v16, (a0), zero
-; RV32V-NEXT:    lui a2, 32768
-; RV32V-NEXT:    sw a1, 16(sp)
+; RV32V-NEXT:    lui a6, 8192
+; RV32V-NEXT:    lui a5, 16384
+; RV32V-NEXT:    vsetvli a4, zero, e64, m8, ta, ma
+; RV32V-NEXT:    vlse64.v v16, (a1), zero
+; RV32V-NEXT:    lui a3, 32768
+; RV32V-NEXT:    sw a2, 16(sp)
 ; RV32V-NEXT:    lui t3, 524288
 ; RV32V-NEXT:    sw zero, 20(sp)
 ; RV32V-NEXT:    sw zero, 272(sp)
 ; RV32V-NEXT:    sw ra, 276(sp)
 ; RV32V-NEXT:    sw zero, 264(sp)
-; RV32V-NEXT:    sw a6, 268(sp)
-; RV32V-NEXT:    lui a6, 65536
+; RV32V-NEXT:    sw a0, 268(sp)
+; RV32V-NEXT:    lui a2, 65536
 ; RV32V-NEXT:    sw zero, 256(sp)
-; RV32V-NEXT:    sw s8, 260(sp)
+; RV32V-NEXT:    sw s9, 260(sp)
 ; RV32V-NEXT:    lui a1, 131072
 ; RV32V-NEXT:    sw zero, 248(sp)
-; RV32V-NEXT:    sw s11, 252(sp)
+; RV32V-NEXT:    li a0, 8
+; RV32V-NEXT:    sw a0, 252(sp)
 ; RV32V-NEXT:    lui a0, 262144
 ; RV32V-NEXT:    sw zero, 240(sp)
-; RV32V-NEXT:    li a3, 16
-; RV32V-NEXT:    sw a3, 244(sp)
-; RV32V-NEXT:    li s8, 16
+; RV32V-NEXT:    li a4, 16
+; RV32V-NEXT:    sw a4, 244(sp)
+; RV32V-NEXT:    li s9, 16
 ; RV32V-NEXT:    sw zero, 232(sp)
-; RV32V-NEXT:    li a3, 32
-; RV32V-NEXT:    sw a3, 236(sp)
-; RV32V-NEXT:    li a3, 32
+; RV32V-NEXT:    li a4, 32
+; RV32V-NEXT:    sw a4, 236(sp)
+; RV32V-NEXT:    li a4, 32
 ; RV32V-NEXT:    sw zero, 224(sp)
-; RV32V-NEXT:    li s11, 64
 ; RV32V-NEXT:    sw s11, 228(sp)
 ; RV32V-NEXT:    sw zero, 216(sp)
 ; RV32V-NEXT:    sw s10, 220(sp)
+; RV32V-NEXT:    li s10, 128
 ; RV32V-NEXT:    sw zero, 208(sp)
-; RV32V-NEXT:    sw s9, 212(sp)
-; RV32V-NEXT:    li s9, 256
+; RV32V-NEXT:    sw s8, 212(sp)
+; RV32V-NEXT:    li s8, 256
 ; RV32V-NEXT:    sw zero, 200(sp)
 ; RV32V-NEXT:    sw s7, 204(sp)
-; RV32V-NEXT:    li s7, 512
 ; RV32V-NEXT:    sw zero, 192(sp)
 ; RV32V-NEXT:    sw s6, 196(sp)
-; RV32V-NEXT:    li s6, 1024
 ; RV32V-NEXT:    slli ra, ra, 11
 ; RV32V-NEXT:    sw zero, 184(sp)
 ; RV32V-NEXT:    sw ra, 188(sp)
@@ -23776,21 +23897,19 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    sw zero, 80(sp)
 ; RV32V-NEXT:    sw a7, 84(sp)
 ; RV32V-NEXT:    sw zero, 72(sp)
-; RV32V-NEXT:    sw a5, 76(sp)
+; RV32V-NEXT:    sw a6, 76(sp)
 ; RV32V-NEXT:    sw zero, 64(sp)
-; RV32V-NEXT:    sw a4, 68(sp)
+; RV32V-NEXT:    sw a5, 68(sp)
 ; RV32V-NEXT:    sw zero, 56(sp)
-; RV32V-NEXT:    sw a2, 60(sp)
+; RV32V-NEXT:    sw a3, 60(sp)
 ; RV32V-NEXT:    sw zero, 48(sp)
-; RV32V-NEXT:    sw a6, 52(sp)
+; RV32V-NEXT:    sw a2, 52(sp)
 ; RV32V-NEXT:    sw zero, 40(sp)
 ; RV32V-NEXT:    sw a1, 44(sp)
-; RV32V-NEXT:    lui s10, 131072
 ; RV32V-NEXT:    sw zero, 32(sp)
 ; RV32V-NEXT:    sw a0, 36(sp)
 ; RV32V-NEXT:    sw zero, 24(sp)
 ; RV32V-NEXT:    sw t3, 28(sp)
-; RV32V-NEXT:    addi a1, sp, 16
 ; RV32V-NEXT:    vand.vi v24, v16, 2
 ; RV32V-NEXT:    vand.vi v0, v16, 1
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
@@ -23802,30 +23921,34 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vand.vi v0, v16, 8
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s8
+; RV32V-NEXT:    vand.vx v0, v16, s9
+; RV32V-NEXT:    addi s6, sp, 272
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, a3
+; RV32V-NEXT:    vand.vx v0, v16, a4
+; RV32V-NEXT:    addi a3, sp, 264
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    li a0, 64
 ; RV32V-NEXT:    vand.vx v0, v16, a0
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    li a0, 128
+; RV32V-NEXT:    vand.vx v0, v16, s10
+; RV32V-NEXT:    addi s7, sp, 248
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    vand.vx v0, v16, s8
+; RV32V-NEXT:    addi s3, sp, 240
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    li a0, 512
 ; RV32V-NEXT:    vand.vx v0, v16, a0
-; RV32V-NEXT:    addi s8, sp, 248
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s9
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s7
 ; RV32V-NEXT:    addi s9, sp, 232
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s6
-; RV32V-NEXT:    addi s7, sp, 224
+; RV32V-NEXT:    li a0, 1024
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi s5, sp, 224
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, ra
@@ -23833,672 +23956,661 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, s11
-; RV32V-NEXT:    addi s6, sp, 208
+; RV32V-NEXT:    addi s4, sp, 208
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s4
-; RV32V-NEXT:    addi s5, sp, 200
+; RV32V-NEXT:    lui a0, 2
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi s2, sp, 200
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s3
-; RV32V-NEXT:    addi s4, sp, 192
+; RV32V-NEXT:    lui a0, 4
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi s1, sp, 192
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s2
-; RV32V-NEXT:    addi s2, sp, 184
+; RV32V-NEXT:    lui a0, 8
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi s0, sp, 184
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s1
-; RV32V-NEXT:    addi s3, sp, 176
+; RV32V-NEXT:    lui a0, 16
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t6, sp, 176
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s0
-; RV32V-NEXT:    addi s1, sp, 168
+; RV32V-NEXT:    lui a0, 32
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t5, sp, 168
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t6
-; RV32V-NEXT:    addi s0, sp, 160
+; RV32V-NEXT:    lui a0, 64
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t4, sp, 160
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t5
-; RV32V-NEXT:    addi t5, sp, 152
+; RV32V-NEXT:    lui a0, 128
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t3, sp, 152
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t4
-; RV32V-NEXT:    addi t6, sp, 144
+; RV32V-NEXT:    lui a0, 256
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t2, sp, 144
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t2
-; RV32V-NEXT:    addi t4, sp, 136
+; RV32V-NEXT:    lui a0, 512
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t1, sp, 136
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t1
-; RV32V-NEXT:    addi t3, sp, 128
+; RV32V-NEXT:    lui a0, 1024
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi t0, sp, 128
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, t0
-; RV32V-NEXT:    addi t1, sp, 120
+; RV32V-NEXT:    lui a0, 2048
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi a7, sp, 120
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, a7
-; RV32V-NEXT:    addi t2, sp, 112
+; RV32V-NEXT:    lui a0, 4096
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi a6, sp, 112
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, a5
-; RV32V-NEXT:    addi t0, sp, 104
+; RV32V-NEXT:    lui a0, 8192
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi a5, sp, 104
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, a4
-; RV32V-NEXT:    addi a7, sp, 96
+; RV32V-NEXT:    lui a0, 16384
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi a4, sp, 96
+; RV32V-NEXT:    vmul.vv v0, v8, v0
+; RV32V-NEXT:    vxor.vv v24, v24, v0
+; RV32V-NEXT:    lui a0, 32768
+; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    addi a0, sp, 88
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
 ; RV32V-NEXT:    vand.vx v0, v16, a2
-; RV32V-NEXT:    addi a6, sp, 88
+; RV32V-NEXT:    addi a2, sp, 80
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    lui a0, 65536
-; RV32V-NEXT:    vand.vx v0, v16, a0
+; RV32V-NEXT:    vand.vx v0, v16, a1
+; RV32V-NEXT:    addi a1, sp, 72
 ; RV32V-NEXT:    vmul.vv v0, v8, v0
 ; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    vand.vx v0, v16, s10
-; RV32V-NEXT:    vmul.vv v0, v8, v0
-; RV32V-NEXT:    vxor.vv v24, v24, v0
-; RV32V-NEXT:    sw t1, 4(sp) # 4-byte Folded Spill
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a2, a0
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    add a0, a0, a2
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (a1), zero
-; RV32V-NEXT:    addi a5, sp, 80
-; RV32V-NEXT:    addi a4, sp, 72
-; RV32V-NEXT:    addi a2, sp, 64
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 8
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi a0, sp, 56
-; RV32V-NEXT:    addi s11, sp, 48
-; RV32V-NEXT:    addi a3, sp, 40
-; RV32V-NEXT:    addi a1, sp, 32
-; RV32V-NEXT:    addi s10, sp, 272
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s10
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s10, sp, 264
-; RV32V-NEXT:    vlse64.v v0, (s10), zero
-; RV32V-NEXT:    addi s10, sp, 256
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s10
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    sw a6, 4(sp) # 4-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s8, a6
+; RV32V-NEXT:    slli a6, a6, 5
+; RV32V-NEXT:    add a6, a6, s8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s8, sp, 16
 ; RV32V-NEXT:    vlse64.v v24, (s8), zero
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 5
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add s8, s8, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, s8
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    addi s8, sp, 24
-; RV32V-NEXT:    addi s10, sp, 240
-; RV32V-NEXT:    vlse64.v v24, (s10), zero
-; RV32V-NEXT:    csrr s10, vlenb
-; RV32V-NEXT:    slli s10, s10, 4
-; RV32V-NEXT:    mv t1, s10
-; RV32V-NEXT:    slli s10, s10, 2
-; RV32V-NEXT:    add t1, t1, s10
-; RV32V-NEXT:    slli s10, s10, 1
-; RV32V-NEXT:    add s10, s10, t1
-; RV32V-NEXT:    lw t1, 4(sp) # 4-byte Folded Reload
-; RV32V-NEXT:    add s10, sp, s10
-; RV32V-NEXT:    addi s10, s10, 288
-; RV32V-NEXT:    vs8r.v v24, (s10) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (s9), zero
-; RV32V-NEXT:    vlse64.v v24, (s7), zero
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (ra), zero
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 4
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 4
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s7, vlenb
-; RV32V-NEXT:    slli s7, s7, 3
-; RV32V-NEXT:    mv s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 2
-; RV32V-NEXT:    add s9, s9, s7
-; RV32V-NEXT:    slli s7, s7, 1
-; RV32V-NEXT:    add s7, s7, s9
-; RV32V-NEXT:    add s7, sp, s7
-; RV32V-NEXT:    addi s7, s7, 288
-; RV32V-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 5
+; RV32V-NEXT:    mv s8, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s8, s8, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s11, sp, 64
 ; RV32V-NEXT:    vlse64.v v0, (s6), zero
-; RV32V-NEXT:    vlse64.v v24, (s5), zero
-; RV32V-NEXT:    csrr s5, vlenb
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    mv s6, s5
-; RV32V-NEXT:    slli s5, s5, 3
-; RV32V-NEXT:    add s6, s6, s5
-; RV32V-NEXT:    slli s5, s5, 1
-; RV32V-NEXT:    add s5, s5, s6
-; RV32V-NEXT:    add s5, sp, s5
-; RV32V-NEXT:    addi s5, s5, 288
-; RV32V-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s4), zero
-; RV32V-NEXT:    csrr s4, vlenb
-; RV32V-NEXT:    slli s4, s4, 4
-; RV32V-NEXT:    mv s5, s4
-; RV32V-NEXT:    slli s4, s4, 2
-; RV32V-NEXT:    add s5, s5, s4
-; RV32V-NEXT:    slli s4, s4, 1
-; RV32V-NEXT:    add s4, s4, s5
-; RV32V-NEXT:    add s4, sp, s4
-; RV32V-NEXT:    addi s4, s4, 288
-; RV32V-NEXT:    vs8r.v v24, (s4) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s2), zero
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 6
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v0, v16, v0
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 4
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v0, (s2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 3
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 3
-; RV32V-NEXT:    add s4, s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 3
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 2
-; RV32V-NEXT:    add s4, s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 4
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 2
-; RV32V-NEXT:    add s4, s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 5
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 2
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 6
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 4
-; RV32V-NEXT:    mv s4, s2
-; RV32V-NEXT:    slli s2, s2, 2
-; RV32V-NEXT:    add s4, s4, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s4
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s10, sp, 56
+; RV32V-NEXT:    vlse64.v v0, (a3), zero
+; RV32V-NEXT:    csrr a3, vlenb
+; RV32V-NEXT:    slli a3, a3, 3
+; RV32V-NEXT:    mv a6, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a6, a6, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a6, a6, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a6, a6, a3
+; RV32V-NEXT:    slli a3, a3, 1
+; RV32V-NEXT:    add a3, a3, a6
+; RV32V-NEXT:    add a3, sp, a3
+; RV32V-NEXT:    addi a3, a3, 288
+; RV32V-NEXT:    vs8r.v v0, (a3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi a3, sp, 48
+; RV32V-NEXT:    addi s6, sp, 256
+; RV32V-NEXT:    vlse64.v v0, (s6), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s6, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s6, s6, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s6, s6, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s6
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s8, sp, 40
+; RV32V-NEXT:    vlse64.v v0, (s7), zero
+; RV32V-NEXT:    addi s7, sp, 32
 ; RV32V-NEXT:    vlse64.v v24, (s3), zero
-; RV32V-NEXT:    csrr s2, vlenb
-; RV32V-NEXT:    slli s2, s2, 6
-; RV32V-NEXT:    mv s3, s2
-; RV32V-NEXT:    slli s2, s2, 1
-; RV32V-NEXT:    add s2, s2, s3
-; RV32V-NEXT:    add s2, sp, s2
-; RV32V-NEXT:    addi s2, s2, 288
-; RV32V-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (s1), zero
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 2
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    addi s6, sp, 24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 5
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 8
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 2
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    slli a6, a6, 1
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a6, vlenb
+; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    mv s3, a6
+; RV32V-NEXT:    slli a6, a6, 3
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    add a6, sp, a6
+; RV32V-NEXT:    addi a6, a6, 288
+; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 4
+; RV32V-NEXT:    mv a6, s3
+; RV32V-NEXT:    slli s3, s3, 2
+; RV32V-NEXT:    add a6, a6, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, a6
+; RV32V-NEXT:    lw a6, 4(sp) # 4-byte Folded Reload
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (s9), zero
+; RV32V-NEXT:    vlse64.v v24, (s5), zero
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 8
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (ra), zero
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 2
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v0, v16, v0
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 4
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v0, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 8
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 3
+; RV32V-NEXT:    mv s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s5, s5, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, s5
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 8
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s4), zero
+; RV32V-NEXT:    csrr s3, vlenb
+; RV32V-NEXT:    slli s3, s3, 4
+; RV32V-NEXT:    mv s4, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s4, s4, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s4, s4, s3
+; RV32V-NEXT:    slli s3, s3, 1
+; RV32V-NEXT:    add s3, s3, s4
+; RV32V-NEXT:    add s3, sp, s3
+; RV32V-NEXT:    addi s3, s3, 288
+; RV32V-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (s2), zero
+; RV32V-NEXT:    vlse64.v v24, (s1), zero
+; RV32V-NEXT:    csrr s1, vlenb
+; RV32V-NEXT:    slli s1, s1, 3
+; RV32V-NEXT:    mv s2, s1
+; RV32V-NEXT:    slli s1, s1, 1
+; RV32V-NEXT:    add s2, s2, s1
+; RV32V-NEXT:    slli s1, s1, 1
+; RV32V-NEXT:    add s2, s2, s1
+; RV32V-NEXT:    slli s1, s1, 1
+; RV32V-NEXT:    add s2, s2, s1
+; RV32V-NEXT:    slli s1, s1, 1
+; RV32V-NEXT:    add s1, s1, s2
+; RV32V-NEXT:    add s1, sp, s1
+; RV32V-NEXT:    addi s1, s1, 288
+; RV32V-NEXT:    vs8r.v v24, (s1) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (s0), zero
 ; RV32V-NEXT:    csrr s0, vlenb
 ; RV32V-NEXT:    slli s0, s0, 3
 ; RV32V-NEXT:    mv s1, s0
-; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
 ; RV32V-NEXT:    add s1, s1, s0
 ; RV32V-NEXT:    slli s0, s0, 1
 ; RV32V-NEXT:    add s0, s0, s1
 ; RV32V-NEXT:    add s0, sp, s0
 ; RV32V-NEXT:    addi s0, s0, 288
 ; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (t5), zero
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 2
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 6
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 4
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 2
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 6
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 5
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 7
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 2
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 6
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 2
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv s0, t5
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    add s0, s0, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t5, t5, s0
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr s0, vlenb
+; RV32V-NEXT:    slli s0, s0, 3
+; RV32V-NEXT:    mv s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s1, s1, s0
+; RV32V-NEXT:    slli s0, s0, 1
+; RV32V-NEXT:    add s0, s0, s1
+; RV32V-NEXT:    add s0, sp, s0
+; RV32V-NEXT:    addi s0, s0, 288
+; RV32V-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (t6), zero
-; RV32V-NEXT:    csrr t5, vlenb
-; RV32V-NEXT:    slli t5, t5, 3
-; RV32V-NEXT:    mv t6, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t6, t6, t5
-; RV32V-NEXT:    slli t5, t5, 1
-; RV32V-NEXT:    add t6, t6, t5
-; RV32V-NEXT:    slli t5, t5, 2
-; RV32V-NEXT:    add t5, t5, t6
-; RV32V-NEXT:    add t5, sp, t5
-; RV32V-NEXT:    addi t5, t5, 288
-; RV32V-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (t4), zero
+; RV32V-NEXT:    csrr t6, vlenb
+; RV32V-NEXT:    slli t6, t6, 3
+; RV32V-NEXT:    mv s0, t6
+; RV32V-NEXT:    slli t6, t6, 2
+; RV32V-NEXT:    add s0, s0, t6
+; RV32V-NEXT:    slli t6, t6, 1
+; RV32V-NEXT:    add s0, s0, t6
+; RV32V-NEXT:    slli t6, t6, 1
+; RV32V-NEXT:    add t6, t6, s0
+; RV32V-NEXT:    add t6, sp, t6
+; RV32V-NEXT:    addi t6, t6, 288
+; RV32V-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (t5), zero
+; RV32V-NEXT:    vlse64.v v24, (t4), zero
+; RV32V-NEXT:    csrr t4, vlenb
+; RV32V-NEXT:    slli t4, t4, 4
+; RV32V-NEXT:    mv t5, t4
+; RV32V-NEXT:    slli t4, t4, 1
+; RV32V-NEXT:    add t5, t5, t4
+; RV32V-NEXT:    slli t4, t4, 1
+; RV32V-NEXT:    add t5, t5, t4
+; RV32V-NEXT:    slli t4, t4, 1
+; RV32V-NEXT:    add t4, t4, t5
+; RV32V-NEXT:    add t4, sp, t4
+; RV32V-NEXT:    addi t4, t4, 288
+; RV32V-NEXT:    vs8r.v v24, (t4) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (t3), zero
 ; RV32V-NEXT:    csrr t3, vlenb
-; RV32V-NEXT:    slli t3, t3, 6
+; RV32V-NEXT:    slli t3, t3, 5
 ; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
 ; RV32V-NEXT:    slli t3, t3, 1
 ; RV32V-NEXT:    add t3, t3, t4
 ; RV32V-NEXT:    add t3, sp, t3
 ; RV32V-NEXT:    addi t3, t3, 288
 ; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (t1), zero
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t3, t3, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t3, t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t3, t3, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 2
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 5
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t3, t3, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 6
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 4
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 3
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t3, t3, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 3
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 2
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 5
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 6
-; RV32V-NEXT:    mv t3, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t1, t1, t3
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr t3, vlenb
+; RV32V-NEXT:    slli t3, t3, 4
+; RV32V-NEXT:    mv t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t4, t4, t3
+; RV32V-NEXT:    slli t3, t3, 1
+; RV32V-NEXT:    add t3, t3, t4
+; RV32V-NEXT:    add t3, sp, t3
+; RV32V-NEXT:    addi t3, t3, 288
+; RV32V-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (t2), zero
-; RV32V-NEXT:    csrr t1, vlenb
-; RV32V-NEXT:    slli t1, t1, 4
-; RV32V-NEXT:    mv t2, t1
-; RV32V-NEXT:    slli t1, t1, 1
-; RV32V-NEXT:    add t2, t2, t1
-; RV32V-NEXT:    slli t1, t1, 2
-; RV32V-NEXT:    add t1, t1, t2
-; RV32V-NEXT:    add t1, sp, t1
-; RV32V-NEXT:    addi t1, t1, 288
-; RV32V-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (t0), zero
+; RV32V-NEXT:    csrr t2, vlenb
+; RV32V-NEXT:    slli t2, t2, 5
+; RV32V-NEXT:    mv t3, t2
+; RV32V-NEXT:    slli t2, t2, 1
+; RV32V-NEXT:    add t3, t3, t2
+; RV32V-NEXT:    slli t2, t2, 1
+; RV32V-NEXT:    add t2, t2, t3
+; RV32V-NEXT:    add t2, sp, t2
+; RV32V-NEXT:    addi t2, t2, 288
+; RV32V-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (t1), zero
+; RV32V-NEXT:    vlse64.v v24, (t0), zero
+; RV32V-NEXT:    csrr t0, vlenb
+; RV32V-NEXT:    slli t0, t0, 3
+; RV32V-NEXT:    mv t1, t0
+; RV32V-NEXT:    slli t0, t0, 2
+; RV32V-NEXT:    add t1, t1, t0
+; RV32V-NEXT:    slli t0, t0, 1
+; RV32V-NEXT:    add t1, t1, t0
+; RV32V-NEXT:    slli t0, t0, 1
+; RV32V-NEXT:    add t0, t0, t1
+; RV32V-NEXT:    add t0, sp, t0
+; RV32V-NEXT:    addi t0, t0, 288
+; RV32V-NEXT:    vs8r.v v24, (t0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (a7), zero
 ; RV32V-NEXT:    csrr a7, vlenb
 ; RV32V-NEXT:    slli a7, a7, 3
 ; RV32V-NEXT:    mv t0, a7
 ; RV32V-NEXT:    slli a7, a7, 1
 ; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 5
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 4
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 4
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 4
+; RV32V-NEXT:    mv t0, a7
 ; RV32V-NEXT:    slli a7, a7, 1
 ; RV32V-NEXT:    add t0, t0, a7
 ; RV32V-NEXT:    slli a7, a7, 2
@@ -24506,206 +24618,291 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    add a7, sp, a7
 ; RV32V-NEXT:    addi a7, a7, 288
 ; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a7, vlenb
+; RV32V-NEXT:    slli a7, a7, 3
+; RV32V-NEXT:    mv t0, a7
+; RV32V-NEXT:    slli a7, a7, 2
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add t0, t0, a7
+; RV32V-NEXT:    slli a7, a7, 1
+; RV32V-NEXT:    add a7, a7, t0
+; RV32V-NEXT:    add a7, sp, a7
+; RV32V-NEXT:    addi a7, a7, 288
+; RV32V-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (a6), zero
 ; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 4
-; RV32V-NEXT:    mv a7, a6
-; RV32V-NEXT:    slli a6, a6, 1
-; RV32V-NEXT:    add a7, a7, a6
-; RV32V-NEXT:    slli a6, a6, 2
-; RV32V-NEXT:    add a6, a6, a7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 3
-; RV32V-NEXT:    mv a7, a6
-; RV32V-NEXT:    slli a6, a6, 1
-; RV32V-NEXT:    add a6, a6, a7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vand.vv v24, v16, v0
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 4
-; RV32V-NEXT:    mv a7, a6
-; RV32V-NEXT:    slli a6, a6, 2
-; RV32V-NEXT:    add a6, a6, a7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a6, vlenb
 ; RV32V-NEXT:    slli a6, a6, 3
 ; RV32V-NEXT:    mv a7, a6
 ; RV32V-NEXT:    slli a6, a6, 1
 ; RV32V-NEXT:    add a7, a7, a6
-; RV32V-NEXT:    slli a6, a6, 1
-; RV32V-NEXT:    add a7, a7, a6
 ; RV32V-NEXT:    slli a6, a6, 2
-; RV32V-NEXT:    add a6, a6, a7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 3
-; RV32V-NEXT:    mv a7, a6
-; RV32V-NEXT:    slli a6, a6, 4
+; RV32V-NEXT:    add a7, a7, a6
+; RV32V-NEXT:    slli a6, a6, 1
 ; RV32V-NEXT:    add a6, a6, a7
 ; RV32V-NEXT:    add a6, sp, a6
 ; RV32V-NEXT:    addi a6, a6, 288
 ; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vand.vv v24, v16, v24
-; RV32V-NEXT:    csrr a6, vlenb
-; RV32V-NEXT:    slli a6, a6, 3
-; RV32V-NEXT:    mv a7, a6
-; RV32V-NEXT:    slli a6, a6, 1
-; RV32V-NEXT:    add a7, a7, a6
-; RV32V-NEXT:    slli a6, a6, 1
-; RV32V-NEXT:    add a7, a7, a6
-; RV32V-NEXT:    slli a6, a6, 2
-; RV32V-NEXT:    add a6, a6, a7
-; RV32V-NEXT:    add a6, sp, a6
-; RV32V-NEXT:    addi a6, a6, 288
-; RV32V-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (a5), zero
-; RV32V-NEXT:    csrr a5, vlenb
-; RV32V-NEXT:    slli a5, a5, 7
-; RV32V-NEXT:    add a5, sp, a5
-; RV32V-NEXT:    addi a5, a5, 288
-; RV32V-NEXT:    vs8r.v v24, (a5) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (a4), zero
-; RV32V-NEXT:    vlse64.v v24, (a2), zero
-; RV32V-NEXT:    csrr a2, vlenb
-; RV32V-NEXT:    slli a2, a2, 4
-; RV32V-NEXT:    mv a4, a2
-; RV32V-NEXT:    slli a2, a2, 1
-; RV32V-NEXT:    add a4, a4, a2
-; RV32V-NEXT:    slli a2, a2, 2
-; RV32V-NEXT:    add a2, a2, a4
-; RV32V-NEXT:    add a2, sp, a2
-; RV32V-NEXT:    addi a2, a2, 288
-; RV32V-NEXT:    vs8r.v v24, (a2) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (a5), zero
+; RV32V-NEXT:    vlse64.v v24, (a4), zero
+; RV32V-NEXT:    csrr a4, vlenb
+; RV32V-NEXT:    slli a4, a4, 5
+; RV32V-NEXT:    mv a5, a4
+; RV32V-NEXT:    slli a4, a4, 1
+; RV32V-NEXT:    add a5, a5, a4
+; RV32V-NEXT:    slli a4, a4, 1
+; RV32V-NEXT:    add a4, a4, a5
+; RV32V-NEXT:    add a4, sp, a4
+; RV32V-NEXT:    addi a4, a4, 288
+; RV32V-NEXT:    vs8r.v v24, (a4) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vlse64.v v24, (a0), zero
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a2
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 7
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a2, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a2
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a2, a0
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a4, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a2
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 7
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a2
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a4, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a4
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a2, a0
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a4, a0
 ; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a2, a2, a0
+; RV32V-NEXT:    add a4, a4, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (a2), zero
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a2, a0
 ; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a0, a0, a2
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (a1), zero
 ; RV32V-NEXT:    vlse64.v v24, (s11), zero
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 6
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v0, (a3), zero
-; RV32V-NEXT:    vlse64.v v24, (a1), zero
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32V-NEXT:    vlse64.v v24, (s8), zero
+; RV32V-NEXT:    vlse64.v v24, (s10), zero
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vand.vv v24, v16, v0
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vand.vv v24, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (a3), zero
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v0, (s8), zero
+; RV32V-NEXT:    vlse64.v v24, (s7), zero
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32V-NEXT:    vlse64.v v24, (s6), zero
 ; RV32V-NEXT:    addi a0, sp, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vand.vv v24, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32V-NEXT:    vand.vv v24, v16, v0
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
@@ -24714,9 +24911,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    slli a0, a0, 3
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -24727,9 +24922,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    slli a0, a0, 3
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -24750,6 +24943,84 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vxor.vv v16, v24, v16
 ; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 8
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -24757,294 +25028,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 5
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 6
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
-; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 2
-; RV32V-NEXT:    add a0, a0, a1
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 4
-; RV32V-NEXT:    add a0, sp, a0
-; RV32V-NEXT:    addi a0, a0, 288
-; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32V-NEXT:    vmul.vv v24, v8, v24
-; RV32V-NEXT:    vxor.vv v16, v16, v24
-; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    mv a1, a0
-; RV32V-NEXT:    slli a0, a0, 3
-; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -25058,6 +25042,108 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 4
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 4
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
@@ -25071,13 +25157,86 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
 ; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32V-NEXT:    vmul.vv v24, v8, v24
 ; RV32V-NEXT:    vxor.vv v16, v16, v24
 ; RV32V-NEXT:    csrr a0, vlenb
-; RV32V-NEXT:    slli a0, a0, 6
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 5
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
 ; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -25088,9 +25247,43 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32V-NEXT:    mv a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
 ; RV32V-NEXT:    add a1, a1, a0
-; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    slli a0, a0, 2
 ; RV32V-NEXT:    add a1, a1, a0
 ; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 2
+; RV32V-NEXT:    add a0, a0, a1
+; RV32V-NEXT:    add a0, sp, a0
+; RV32V-NEXT:    addi a0, a0, 288
+; RV32V-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32V-NEXT:    vmul.vv v24, v8, v24
+; RV32V-NEXT:    vxor.vv v16, v16, v24
+; RV32V-NEXT:    csrr a0, vlenb
+; RV32V-NEXT:    slli a0, a0, 3
+; RV32V-NEXT:    mv a1, a0
+; RV32V-NEXT:    slli a0, a0, 1
+; RV32V-NEXT:    add a1, a1, a0
+; RV32V-NEXT:    slli a0, a0, 3
 ; RV32V-NEXT:    add a0, a0, a1
 ; RV32V-NEXT:    add a0, sp, a0
 ; RV32V-NEXT:    addi a0, a0, 288
@@ -25413,14 +25606,14 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    sub sp, sp, a2
 ; RV32ZVBC32-NEXT:    sw a0, 8(sp)
 ; RV32ZVBC32-NEXT:    sw a1, 12(sp)
-; RV32ZVBC32-NEXT:    addi a0, sp, 8
-; RV32ZVBC32-NEXT:    lui a1, 524288
+; RV32ZVBC32-NEXT:    addi a1, sp, 8
+; RV32ZVBC32-NEXT:    lui a2, 524288
 ; RV32ZVBC32-NEXT:    li ra, 1
-; RV32ZVBC32-NEXT:    li a6, 2
-; RV32ZVBC32-NEXT:    li s8, 4
-; RV32ZVBC32-NEXT:    li s11, 8
+; RV32ZVBC32-NEXT:    li a0, 2
+; RV32ZVBC32-NEXT:    li s9, 4
+; RV32ZVBC32-NEXT:    li s11, 64
 ; RV32ZVBC32-NEXT:    li s10, 128
-; RV32ZVBC32-NEXT:    li s9, 256
+; RV32ZVBC32-NEXT:    li s8, 256
 ; RV32ZVBC32-NEXT:    li s7, 512
 ; RV32ZVBC32-NEXT:    li s6, 1024
 ; RV32ZVBC32-NEXT:    lui s5, 1
@@ -25436,47 +25629,46 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    lui t1, 1024
 ; RV32ZVBC32-NEXT:    lui t0, 2048
 ; RV32ZVBC32-NEXT:    lui a7, 4096
-; RV32ZVBC32-NEXT:    lui a5, 8192
-; RV32ZVBC32-NEXT:    lui a4, 16384
-; RV32ZVBC32-NEXT:    vsetvli a3, zero, e64, m8, ta, ma
-; RV32ZVBC32-NEXT:    vlse64.v v16, (a0), zero
-; RV32ZVBC32-NEXT:    lui a2, 32768
-; RV32ZVBC32-NEXT:    sw a1, 16(sp)
+; RV32ZVBC32-NEXT:    lui a6, 8192
+; RV32ZVBC32-NEXT:    lui a5, 16384
+; RV32ZVBC32-NEXT:    vsetvli a4, zero, e64, m8, ta, ma
+; RV32ZVBC32-NEXT:    vlse64.v v16, (a1), zero
+; RV32ZVBC32-NEXT:    lui a3, 32768
+; RV32ZVBC32-NEXT:    sw a2, 16(sp)
 ; RV32ZVBC32-NEXT:    lui t3, 524288
 ; RV32ZVBC32-NEXT:    sw zero, 20(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 272(sp)
 ; RV32ZVBC32-NEXT:    sw ra, 276(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 264(sp)
-; RV32ZVBC32-NEXT:    sw a6, 268(sp)
-; RV32ZVBC32-NEXT:    lui a6, 65536
+; RV32ZVBC32-NEXT:    sw a0, 268(sp)
+; RV32ZVBC32-NEXT:    lui a2, 65536
 ; RV32ZVBC32-NEXT:    sw zero, 256(sp)
-; RV32ZVBC32-NEXT:    sw s8, 260(sp)
+; RV32ZVBC32-NEXT:    sw s9, 260(sp)
 ; RV32ZVBC32-NEXT:    lui a1, 131072
 ; RV32ZVBC32-NEXT:    sw zero, 248(sp)
-; RV32ZVBC32-NEXT:    sw s11, 252(sp)
+; RV32ZVBC32-NEXT:    li a0, 8
+; RV32ZVBC32-NEXT:    sw a0, 252(sp)
 ; RV32ZVBC32-NEXT:    lui a0, 262144
 ; RV32ZVBC32-NEXT:    sw zero, 240(sp)
-; RV32ZVBC32-NEXT:    li a3, 16
-; RV32ZVBC32-NEXT:    sw a3, 244(sp)
-; RV32ZVBC32-NEXT:    li s8, 16
+; RV32ZVBC32-NEXT:    li a4, 16
+; RV32ZVBC32-NEXT:    sw a4, 244(sp)
+; RV32ZVBC32-NEXT:    li s9, 16
 ; RV32ZVBC32-NEXT:    sw zero, 232(sp)
-; RV32ZVBC32-NEXT:    li a3, 32
-; RV32ZVBC32-NEXT:    sw a3, 236(sp)
-; RV32ZVBC32-NEXT:    li a3, 32
+; RV32ZVBC32-NEXT:    li a4, 32
+; RV32ZVBC32-NEXT:    sw a4, 236(sp)
+; RV32ZVBC32-NEXT:    li a4, 32
 ; RV32ZVBC32-NEXT:    sw zero, 224(sp)
-; RV32ZVBC32-NEXT:    li s11, 64
 ; RV32ZVBC32-NEXT:    sw s11, 228(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 216(sp)
 ; RV32ZVBC32-NEXT:    sw s10, 220(sp)
+; RV32ZVBC32-NEXT:    li s10, 128
 ; RV32ZVBC32-NEXT:    sw zero, 208(sp)
-; RV32ZVBC32-NEXT:    sw s9, 212(sp)
-; RV32ZVBC32-NEXT:    li s9, 256
+; RV32ZVBC32-NEXT:    sw s8, 212(sp)
+; RV32ZVBC32-NEXT:    li s8, 256
 ; RV32ZVBC32-NEXT:    sw zero, 200(sp)
 ; RV32ZVBC32-NEXT:    sw s7, 204(sp)
-; RV32ZVBC32-NEXT:    li s7, 512
 ; RV32ZVBC32-NEXT:    sw zero, 192(sp)
 ; RV32ZVBC32-NEXT:    sw s6, 196(sp)
-; RV32ZVBC32-NEXT:    li s6, 1024
 ; RV32ZVBC32-NEXT:    slli ra, ra, 11
 ; RV32ZVBC32-NEXT:    sw zero, 184(sp)
 ; RV32ZVBC32-NEXT:    sw ra, 188(sp)
@@ -25508,21 +25700,19 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    sw zero, 80(sp)
 ; RV32ZVBC32-NEXT:    sw a7, 84(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 72(sp)
-; RV32ZVBC32-NEXT:    sw a5, 76(sp)
+; RV32ZVBC32-NEXT:    sw a6, 76(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 64(sp)
-; RV32ZVBC32-NEXT:    sw a4, 68(sp)
+; RV32ZVBC32-NEXT:    sw a5, 68(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 56(sp)
-; RV32ZVBC32-NEXT:    sw a2, 60(sp)
+; RV32ZVBC32-NEXT:    sw a3, 60(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 48(sp)
-; RV32ZVBC32-NEXT:    sw a6, 52(sp)
+; RV32ZVBC32-NEXT:    sw a2, 52(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 40(sp)
 ; RV32ZVBC32-NEXT:    sw a1, 44(sp)
-; RV32ZVBC32-NEXT:    lui s10, 131072
 ; RV32ZVBC32-NEXT:    sw zero, 32(sp)
 ; RV32ZVBC32-NEXT:    sw a0, 36(sp)
 ; RV32ZVBC32-NEXT:    sw zero, 24(sp)
 ; RV32ZVBC32-NEXT:    sw t3, 28(sp)
-; RV32ZVBC32-NEXT:    addi a1, sp, 16
 ; RV32ZVBC32-NEXT:    vand.vi v24, v16, 2
 ; RV32ZVBC32-NEXT:    vand.vi v0, v16, 1
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
@@ -25534,30 +25724,34 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vand.vi v0, v16, 8
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s8
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s9
+; RV32ZVBC32-NEXT:    addi s6, sp, 272
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, a3
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a4
+; RV32ZVBC32-NEXT:    addi a3, sp, 264
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    li a0, 64
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    li a0, 128
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s10
+; RV32ZVBC32-NEXT:    addi s7, sp, 248
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, s8
+; RV32ZVBC32-NEXT:    addi s3, sp, 240
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    li a0, 512
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
-; RV32ZVBC32-NEXT:    addi s8, sp, 248
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s9
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s7
 ; RV32ZVBC32-NEXT:    addi s9, sp, 232
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s6
-; RV32ZVBC32-NEXT:    addi s7, sp, 224
+; RV32ZVBC32-NEXT:    li a0, 1024
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi s5, sp, 224
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, ra
@@ -25565,672 +25759,661 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, s11
-; RV32ZVBC32-NEXT:    addi s6, sp, 208
+; RV32ZVBC32-NEXT:    addi s4, sp, 208
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s4
-; RV32ZVBC32-NEXT:    addi s5, sp, 200
+; RV32ZVBC32-NEXT:    lui a0, 2
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi s2, sp, 200
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s3
-; RV32ZVBC32-NEXT:    addi s4, sp, 192
+; RV32ZVBC32-NEXT:    lui a0, 4
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi s1, sp, 192
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s2
-; RV32ZVBC32-NEXT:    addi s2, sp, 184
+; RV32ZVBC32-NEXT:    lui a0, 8
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi s0, sp, 184
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s1
-; RV32ZVBC32-NEXT:    addi s3, sp, 176
+; RV32ZVBC32-NEXT:    lui a0, 16
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t6, sp, 176
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s0
-; RV32ZVBC32-NEXT:    addi s1, sp, 168
+; RV32ZVBC32-NEXT:    lui a0, 32
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t5, sp, 168
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t6
-; RV32ZVBC32-NEXT:    addi s0, sp, 160
+; RV32ZVBC32-NEXT:    lui a0, 64
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t4, sp, 160
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t5
-; RV32ZVBC32-NEXT:    addi t5, sp, 152
+; RV32ZVBC32-NEXT:    lui a0, 128
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t3, sp, 152
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t4
-; RV32ZVBC32-NEXT:    addi t6, sp, 144
+; RV32ZVBC32-NEXT:    lui a0, 256
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t2, sp, 144
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t2
-; RV32ZVBC32-NEXT:    addi t4, sp, 136
+; RV32ZVBC32-NEXT:    lui a0, 512
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t1, sp, 136
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t1
-; RV32ZVBC32-NEXT:    addi t3, sp, 128
+; RV32ZVBC32-NEXT:    lui a0, 1024
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi t0, sp, 128
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, t0
-; RV32ZVBC32-NEXT:    addi t1, sp, 120
+; RV32ZVBC32-NEXT:    lui a0, 2048
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi a7, sp, 120
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, a7
-; RV32ZVBC32-NEXT:    addi t2, sp, 112
+; RV32ZVBC32-NEXT:    lui a0, 4096
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi a6, sp, 112
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, a5
-; RV32ZVBC32-NEXT:    addi t0, sp, 104
+; RV32ZVBC32-NEXT:    lui a0, 8192
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi a5, sp, 104
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, a4
-; RV32ZVBC32-NEXT:    addi a7, sp, 96
+; RV32ZVBC32-NEXT:    lui a0, 16384
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi a4, sp, 96
+; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
+; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
+; RV32ZVBC32-NEXT:    lui a0, 32768
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    addi a0, sp, 88
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
 ; RV32ZVBC32-NEXT:    vand.vx v0, v16, a2
-; RV32ZVBC32-NEXT:    addi a6, sp, 88
+; RV32ZVBC32-NEXT:    addi a2, sp, 80
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    lui a0, 65536
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, a0
+; RV32ZVBC32-NEXT:    vand.vx v0, v16, a1
+; RV32ZVBC32-NEXT:    addi a1, sp, 72
 ; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
 ; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    vand.vx v0, v16, s10
-; RV32ZVBC32-NEXT:    vmul.vv v0, v8, v0
-; RV32ZVBC32-NEXT:    vxor.vv v24, v24, v0
-; RV32ZVBC32-NEXT:    sw t1, 4(sp) # 4-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    add a0, a0, a2
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a1), zero
-; RV32ZVBC32-NEXT:    addi a5, sp, 80
-; RV32ZVBC32-NEXT:    addi a4, sp, 72
-; RV32ZVBC32-NEXT:    addi a2, sp, 64
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 8
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi a0, sp, 56
-; RV32ZVBC32-NEXT:    addi s11, sp, 48
-; RV32ZVBC32-NEXT:    addi a3, sp, 40
-; RV32ZVBC32-NEXT:    addi a1, sp, 32
-; RV32ZVBC32-NEXT:    addi s10, sp, 272
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s10
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s10, sp, 264
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s10), zero
-; RV32ZVBC32-NEXT:    addi s10, sp, 256
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s10
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    sw a6, 4(sp) # 4-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s8, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 5
+; RV32ZVBC32-NEXT:    add a6, a6, s8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s8, sp, 16
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 5
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add s8, s8, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, s8
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    addi s8, sp, 24
-; RV32ZVBC32-NEXT:    addi s10, sp, 240
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
-; RV32ZVBC32-NEXT:    csrr s10, vlenb
-; RV32ZVBC32-NEXT:    slli s10, s10, 4
-; RV32ZVBC32-NEXT:    mv t1, s10
-; RV32ZVBC32-NEXT:    slli s10, s10, 2
-; RV32ZVBC32-NEXT:    add t1, t1, s10
-; RV32ZVBC32-NEXT:    slli s10, s10, 1
-; RV32ZVBC32-NEXT:    add s10, s10, t1
-; RV32ZVBC32-NEXT:    lw t1, 4(sp) # 4-byte Folded Reload
-; RV32ZVBC32-NEXT:    add s10, sp, s10
-; RV32ZVBC32-NEXT:    addi s10, s10, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s10) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s9), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (ra), zero
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 4
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 4
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s7) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s7, vlenb
-; RV32ZVBC32-NEXT:    slli s7, s7, 3
-; RV32ZVBC32-NEXT:    mv s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 2
-; RV32ZVBC32-NEXT:    add s9, s9, s7
-; RV32ZVBC32-NEXT:    slli s7, s7, 1
-; RV32ZVBC32-NEXT:    add s7, s7, s9
-; RV32ZVBC32-NEXT:    add s7, sp, s7
-; RV32ZVBC32-NEXT:    addi s7, s7, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 5
+; RV32ZVBC32-NEXT:    mv s8, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s8, s8, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s11, sp, 64
 ; RV32ZVBC32-NEXT:    vlse64.v v0, (s6), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
-; RV32ZVBC32-NEXT:    csrr s5, vlenb
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    mv s6, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 3
-; RV32ZVBC32-NEXT:    add s6, s6, s5
-; RV32ZVBC32-NEXT:    slli s5, s5, 1
-; RV32ZVBC32-NEXT:    add s5, s5, s6
-; RV32ZVBC32-NEXT:    add s5, sp, s5
-; RV32ZVBC32-NEXT:    addi s5, s5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s4), zero
-; RV32ZVBC32-NEXT:    csrr s4, vlenb
-; RV32ZVBC32-NEXT:    slli s4, s4, 4
-; RV32ZVBC32-NEXT:    mv s5, s4
-; RV32ZVBC32-NEXT:    slli s4, s4, 2
-; RV32ZVBC32-NEXT:    add s5, s5, s4
-; RV32ZVBC32-NEXT:    slli s4, s4, 1
-; RV32ZVBC32-NEXT:    add s4, s4, s5
-; RV32ZVBC32-NEXT:    add s4, sp, s4
-; RV32ZVBC32-NEXT:    addi s4, s4, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s4) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s2), zero
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 6
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v0, v16, v0
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 4
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v0, (s2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 3
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 3
-; RV32ZVBC32-NEXT:    add s4, s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 3
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 2
-; RV32ZVBC32-NEXT:    add s4, s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 4
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 2
-; RV32ZVBC32-NEXT:    add s4, s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 5
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 2
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 6
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (s2) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 4
-; RV32ZVBC32-NEXT:    mv s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 2
-; RV32ZVBC32-NEXT:    add s4, s4, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s4
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s10, sp, 56
+; RV32ZVBC32-NEXT:    vlse64.v v0, (a3), zero
+; RV32ZVBC32-NEXT:    csrr a3, vlenb
+; RV32ZVBC32-NEXT:    slli a3, a3, 3
+; RV32ZVBC32-NEXT:    mv a6, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a6, a6, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a6, a6, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a6, a6, a3
+; RV32ZVBC32-NEXT:    slli a3, a3, 1
+; RV32ZVBC32-NEXT:    add a3, a3, a6
+; RV32ZVBC32-NEXT:    add a3, sp, a3
+; RV32ZVBC32-NEXT:    addi a3, a3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi a3, sp, 48
+; RV32ZVBC32-NEXT:    addi s6, sp, 256
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s6), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s6, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s6, s6, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s6, s6, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s6
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s8, sp, 40
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s7), zero
+; RV32ZVBC32-NEXT:    addi s7, sp, 32
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s3), zero
-; RV32ZVBC32-NEXT:    csrr s2, vlenb
-; RV32ZVBC32-NEXT:    slli s2, s2, 6
-; RV32ZVBC32-NEXT:    mv s3, s2
-; RV32ZVBC32-NEXT:    slli s2, s2, 1
-; RV32ZVBC32-NEXT:    add s2, s2, s3
-; RV32ZVBC32-NEXT:    add s2, sp, s2
-; RV32ZVBC32-NEXT:    addi s2, s2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (s2) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (s1), zero
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 2
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    addi s6, sp, 24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 5
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 8
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 2
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a6, vlenb
+; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    mv s3, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 3
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    add a6, sp, a6
+; RV32ZVBC32-NEXT:    addi a6, a6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 4
+; RV32ZVBC32-NEXT:    mv a6, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 2
+; RV32ZVBC32-NEXT:    add a6, a6, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, a6
+; RV32ZVBC32-NEXT:    lw a6, 4(sp) # 4-byte Folded Reload
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s9), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s5), zero
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 8
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (ra), zero
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 2
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v0, v16, v0
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 4
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v0, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 8
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 3
+; RV32ZVBC32-NEXT:    mv s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s5, s5, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s5
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s3) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 8
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s4), zero
+; RV32ZVBC32-NEXT:    csrr s3, vlenb
+; RV32ZVBC32-NEXT:    slli s3, s3, 4
+; RV32ZVBC32-NEXT:    mv s4, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s4, s4, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s4, s4, s3
+; RV32ZVBC32-NEXT:    slli s3, s3, 1
+; RV32ZVBC32-NEXT:    add s3, s3, s4
+; RV32ZVBC32-NEXT:    add s3, sp, s3
+; RV32ZVBC32-NEXT:    addi s3, s3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s2), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s1), zero
+; RV32ZVBC32-NEXT:    csrr s1, vlenb
+; RV32ZVBC32-NEXT:    slli s1, s1, 3
+; RV32ZVBC32-NEXT:    mv s2, s1
+; RV32ZVBC32-NEXT:    slli s1, s1, 1
+; RV32ZVBC32-NEXT:    add s2, s2, s1
+; RV32ZVBC32-NEXT:    slli s1, s1, 1
+; RV32ZVBC32-NEXT:    add s2, s2, s1
+; RV32ZVBC32-NEXT:    slli s1, s1, 1
+; RV32ZVBC32-NEXT:    add s2, s2, s1
+; RV32ZVBC32-NEXT:    slli s1, s1, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s2
+; RV32ZVBC32-NEXT:    add s1, sp, s1
+; RV32ZVBC32-NEXT:    addi s1, s1, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s1) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s0), zero
 ; RV32ZVBC32-NEXT:    csrr s0, vlenb
 ; RV32ZVBC32-NEXT:    slli s0, s0, 3
 ; RV32ZVBC32-NEXT:    mv s1, s0
-; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
 ; RV32ZVBC32-NEXT:    add s1, s1, s0
 ; RV32ZVBC32-NEXT:    slli s0, s0, 1
 ; RV32ZVBC32-NEXT:    add s0, s0, s1
 ; RV32ZVBC32-NEXT:    add s0, sp, s0
 ; RV32ZVBC32-NEXT:    addi s0, s0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t5), zero
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 2
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 6
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 4
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 2
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 6
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 5
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 7
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 2
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t5) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 6
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 2
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (s0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    add s0, s0, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t5, t5, s0
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr s0, vlenb
+; RV32ZVBC32-NEXT:    slli s0, s0, 3
+; RV32ZVBC32-NEXT:    mv s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s1, s1, s0
+; RV32ZVBC32-NEXT:    slli s0, s0, 1
+; RV32ZVBC32-NEXT:    add s0, s0, s1
+; RV32ZVBC32-NEXT:    add s0, sp, s0
+; RV32ZVBC32-NEXT:    addi s0, s0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (s0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (t6), zero
-; RV32ZVBC32-NEXT:    csrr t5, vlenb
-; RV32ZVBC32-NEXT:    slli t5, t5, 3
-; RV32ZVBC32-NEXT:    mv t6, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t6, t6, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 1
-; RV32ZVBC32-NEXT:    add t6, t6, t5
-; RV32ZVBC32-NEXT:    slli t5, t5, 2
-; RV32ZVBC32-NEXT:    add t5, t5, t6
-; RV32ZVBC32-NEXT:    add t5, sp, t5
-; RV32ZVBC32-NEXT:    addi t5, t5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t4), zero
+; RV32ZVBC32-NEXT:    csrr t6, vlenb
+; RV32ZVBC32-NEXT:    slli t6, t6, 3
+; RV32ZVBC32-NEXT:    mv s0, t6
+; RV32ZVBC32-NEXT:    slli t6, t6, 2
+; RV32ZVBC32-NEXT:    add s0, s0, t6
+; RV32ZVBC32-NEXT:    slli t6, t6, 1
+; RV32ZVBC32-NEXT:    add s0, s0, t6
+; RV32ZVBC32-NEXT:    slli t6, t6, 1
+; RV32ZVBC32-NEXT:    add t6, t6, s0
+; RV32ZVBC32-NEXT:    add t6, sp, t6
+; RV32ZVBC32-NEXT:    addi t6, t6, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t6) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t4), zero
+; RV32ZVBC32-NEXT:    csrr t4, vlenb
+; RV32ZVBC32-NEXT:    slli t4, t4, 4
+; RV32ZVBC32-NEXT:    mv t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
+; RV32ZVBC32-NEXT:    add t5, t5, t4
+; RV32ZVBC32-NEXT:    slli t4, t4, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t5
+; RV32ZVBC32-NEXT:    add t4, sp, t4
+; RV32ZVBC32-NEXT:    addi t4, t4, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t4) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (t3), zero
 ; RV32ZVBC32-NEXT:    csrr t3, vlenb
-; RV32ZVBC32-NEXT:    slli t3, t3, 6
+; RV32ZVBC32-NEXT:    slli t3, t3, 5
 ; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
 ; RV32ZVBC32-NEXT:    slli t3, t3, 1
 ; RV32ZVBC32-NEXT:    add t3, t3, t4
 ; RV32ZVBC32-NEXT:    add t3, sp, t3
 ; RV32ZVBC32-NEXT:    addi t3, t3, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (t1), zero
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 5
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 6
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 4
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 3
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t3, t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (t1) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 3
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 2
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 5
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (t3) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 6
-; RV32ZVBC32-NEXT:    mv t3, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t1, t1, t3
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr t3, vlenb
+; RV32ZVBC32-NEXT:    slli t3, t3, 4
+; RV32ZVBC32-NEXT:    mv t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t4, t4, t3
+; RV32ZVBC32-NEXT:    slli t3, t3, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t4
+; RV32ZVBC32-NEXT:    add t3, sp, t3
+; RV32ZVBC32-NEXT:    addi t3, t3, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t3) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (t2), zero
-; RV32ZVBC32-NEXT:    csrr t1, vlenb
-; RV32ZVBC32-NEXT:    slli t1, t1, 4
-; RV32ZVBC32-NEXT:    mv t2, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 1
-; RV32ZVBC32-NEXT:    add t2, t2, t1
-; RV32ZVBC32-NEXT:    slli t1, t1, 2
-; RV32ZVBC32-NEXT:    add t1, t1, t2
-; RV32ZVBC32-NEXT:    add t1, sp, t1
-; RV32ZVBC32-NEXT:    addi t1, t1, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (t1) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (t0), zero
+; RV32ZVBC32-NEXT:    csrr t2, vlenb
+; RV32ZVBC32-NEXT:    slli t2, t2, 5
+; RV32ZVBC32-NEXT:    mv t3, t2
+; RV32ZVBC32-NEXT:    slli t2, t2, 1
+; RV32ZVBC32-NEXT:    add t3, t3, t2
+; RV32ZVBC32-NEXT:    slli t2, t2, 1
+; RV32ZVBC32-NEXT:    add t2, t2, t3
+; RV32ZVBC32-NEXT:    add t2, sp, t2
+; RV32ZVBC32-NEXT:    addi t2, t2, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t2) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (t1), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (t0), zero
+; RV32ZVBC32-NEXT:    csrr t0, vlenb
+; RV32ZVBC32-NEXT:    slli t0, t0, 3
+; RV32ZVBC32-NEXT:    mv t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 2
+; RV32ZVBC32-NEXT:    add t1, t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 1
+; RV32ZVBC32-NEXT:    add t1, t1, t0
+; RV32ZVBC32-NEXT:    slli t0, t0, 1
+; RV32ZVBC32-NEXT:    add t0, t0, t1
+; RV32ZVBC32-NEXT:    add t0, sp, t0
+; RV32ZVBC32-NEXT:    addi t0, t0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (t0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a7), zero
 ; RV32ZVBC32-NEXT:    csrr a7, vlenb
 ; RV32ZVBC32-NEXT:    slli a7, a7, 3
 ; RV32ZVBC32-NEXT:    mv t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
 ; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 5
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 4
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 4
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 4
+; RV32ZVBC32-NEXT:    mv t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 1
 ; RV32ZVBC32-NEXT:    add t0, t0, a7
 ; RV32ZVBC32-NEXT:    slli a7, a7, 2
@@ -26238,206 +26421,291 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    add a7, sp, a7
 ; RV32ZVBC32-NEXT:    addi a7, a7, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a7) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a7, vlenb
+; RV32ZVBC32-NEXT:    slli a7, a7, 3
+; RV32ZVBC32-NEXT:    mv t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 2
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add t0, t0, a7
+; RV32ZVBC32-NEXT:    slli a7, a7, 1
+; RV32ZVBC32-NEXT:    add a7, a7, t0
+; RV32ZVBC32-NEXT:    add a7, sp, a7
+; RV32ZVBC32-NEXT:    addi a7, a7, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a7) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a6), zero
 ; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 4
-; RV32ZVBC32-NEXT:    mv a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 1
-; RV32ZVBC32-NEXT:    add a7, a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 2
-; RV32ZVBC32-NEXT:    add a6, a6, a7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 3
-; RV32ZVBC32-NEXT:    mv a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 1
-; RV32ZVBC32-NEXT:    add a6, a6, a7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 4
-; RV32ZVBC32-NEXT:    mv a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 2
-; RV32ZVBC32-NEXT:    add a6, a6, a7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
 ; RV32ZVBC32-NEXT:    slli a6, a6, 3
 ; RV32ZVBC32-NEXT:    mv a7, a6
 ; RV32ZVBC32-NEXT:    slli a6, a6, 1
 ; RV32ZVBC32-NEXT:    add a7, a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 1
-; RV32ZVBC32-NEXT:    add a7, a7, a6
 ; RV32ZVBC32-NEXT:    slli a6, a6, 2
-; RV32ZVBC32-NEXT:    add a6, a6, a7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 3
-; RV32ZVBC32-NEXT:    mv a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 4
+; RV32ZVBC32-NEXT:    add a7, a7, a6
+; RV32ZVBC32-NEXT:    slli a6, a6, 1
 ; RV32ZVBC32-NEXT:    add a6, a6, a7
 ; RV32ZVBC32-NEXT:    add a6, sp, a6
 ; RV32ZVBC32-NEXT:    addi a6, a6, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a6) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
-; RV32ZVBC32-NEXT:    csrr a6, vlenb
-; RV32ZVBC32-NEXT:    slli a6, a6, 3
-; RV32ZVBC32-NEXT:    mv a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 1
-; RV32ZVBC32-NEXT:    add a7, a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 1
-; RV32ZVBC32-NEXT:    add a7, a7, a6
-; RV32ZVBC32-NEXT:    slli a6, a6, 2
-; RV32ZVBC32-NEXT:    add a6, a6, a7
-; RV32ZVBC32-NEXT:    add a6, sp, a6
-; RV32ZVBC32-NEXT:    addi a6, a6, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a6) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a5), zero
-; RV32ZVBC32-NEXT:    csrr a5, vlenb
-; RV32ZVBC32-NEXT:    slli a5, a5, 7
-; RV32ZVBC32-NEXT:    add a5, sp, a5
-; RV32ZVBC32-NEXT:    addi a5, a5, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a5) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (a4), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a2), zero
-; RV32ZVBC32-NEXT:    csrr a2, vlenb
-; RV32ZVBC32-NEXT:    slli a2, a2, 4
-; RV32ZVBC32-NEXT:    mv a4, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 1
-; RV32ZVBC32-NEXT:    add a4, a4, a2
-; RV32ZVBC32-NEXT:    slli a2, a2, 2
-; RV32ZVBC32-NEXT:    add a2, a2, a4
-; RV32ZVBC32-NEXT:    add a2, sp, a2
-; RV32ZVBC32-NEXT:    addi a2, a2, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a2) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (a5), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a4), zero
+; RV32ZVBC32-NEXT:    csrr a4, vlenb
+; RV32ZVBC32-NEXT:    slli a4, a4, 5
+; RV32ZVBC32-NEXT:    mv a5, a4
+; RV32ZVBC32-NEXT:    slli a4, a4, 1
+; RV32ZVBC32-NEXT:    add a5, a5, a4
+; RV32ZVBC32-NEXT:    slli a4, a4, 1
+; RV32ZVBC32-NEXT:    add a4, a4, a5
+; RV32ZVBC32-NEXT:    add a4, sp, a4
+; RV32ZVBC32-NEXT:    addi a4, a4, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a4) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (a0), zero
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a2
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 7
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a2
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a2, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a4, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a2
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 7
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a2
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a4
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a2, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a4, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a2, a2, a0
+; RV32ZVBC32-NEXT:    add a4, a4, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a2), zero
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a2, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a0, a0, a2
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (a1), zero
 ; RV32ZVBC32-NEXT:    vlse64.v v24, (s11), zero
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 6
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v0, (a3), zero
-; RV32ZVBC32-NEXT:    vlse64.v v24, (a1), zero
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
-; RV32ZVBC32-NEXT:    vlse64.v v24, (s8), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s10), zero
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (a3), zero
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v0, (s8), zero
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s7), zero
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
+; RV32ZVBC32-NEXT:    vlse64.v v24, (s6), zero
 ; RV32ZVBC32-NEXT:    addi a0, sp, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
 ; RV32ZVBC32-NEXT:    vand.vv v24, v16, v0
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vs8r.v v24, (a0) # vscale x 64-byte Folded Spill
@@ -26446,9 +26714,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -26459,9 +26725,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -26482,6 +26746,84 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v24, v16
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 8
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
@@ -26489,294 +26831,7 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 5
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 6
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
-; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 2
-; RV32ZVBC32-NEXT:    add a0, a0, a1
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 4
-; RV32ZVBC32-NEXT:    add a0, sp, a0
-; RV32ZVBC32-NEXT:    addi a0, a0, 288
-; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
-; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
-; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
-; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    mv a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 3
-; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -26790,6 +26845,108 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 4
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 4
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
@@ -26803,13 +26960,86 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
 ; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
 ; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
 ; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
 ; RV32ZVBC32-NEXT:    csrr a0, vlenb
-; RV32ZVBC32-NEXT:    slli a0, a0, 6
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 5
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288
 ; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
@@ -26820,9 +27050,43 @@ define <vscale x 8 x i64> @clmul_nxv8i64_vx(<vscale x 8 x i64> %va, i64 %b) noun
 ; RV32ZVBC32-NEXT:    mv a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
-; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
 ; RV32ZVBC32-NEXT:    add a1, a1, a0
 ; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 2
+; RV32ZVBC32-NEXT:    add a0, a0, a1
+; RV32ZVBC32-NEXT:    add a0, sp, a0
+; RV32ZVBC32-NEXT:    addi a0, a0, 288
+; RV32ZVBC32-NEXT:    vl8r.v v24, (a0) # vscale x 64-byte Folded Reload
+; RV32ZVBC32-NEXT:    vmul.vv v24, v8, v24
+; RV32ZVBC32-NEXT:    vxor.vv v16, v16, v24
+; RV32ZVBC32-NEXT:    csrr a0, vlenb
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
+; RV32ZVBC32-NEXT:    mv a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 1
+; RV32ZVBC32-NEXT:    add a1, a1, a0
+; RV32ZVBC32-NEXT:    slli a0, a0, 3
 ; RV32ZVBC32-NEXT:    add a0, a0, a1
 ; RV32ZVBC32-NEXT:    add a0, sp, a0
 ; RV32ZVBC32-NEXT:    addi a0, a0, 288

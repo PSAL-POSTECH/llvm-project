@@ -441,44 +441,47 @@ define half @vreduce_ord_fadd_v32f16(ptr %x, half %s) {
 ; ZVFHMIN32-NEXT:    addi s0, sp, 128
 ; ZVFHMIN32-NEXT:    .cfi_def_cfa s0, 0
 ; ZVFHMIN32-NEXT:    andi sp, sp, -64
-; ZVFHMIN32-NEXT:    li a1, 32
-; ZVFHMIN32-NEXT:    vsetvli zero, a1, e16, m4, ta, ma
+; ZVFHMIN32-NEXT:    li a5, 32
+; ZVFHMIN32-NEXT:    vsetvli zero, a5, e16, m4, ta, ma
 ; ZVFHMIN32-NEXT:    vle16.v v8, (a0)
-; ZVFHMIN32-NEXT:    mv a0, sp
-; ZVFHMIN32-NEXT:    vse16.v v8, (a0)
+; ZVFHMIN32-NEXT:    mv a7, sp
 ; ZVFHMIN32-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
-; ZVFHMIN32-NEXT:    vslidedown.vi v16, v8, 15
-; ZVFHMIN32-NEXT:    vslidedown.vi v18, v8, 14
-; ZVFHMIN32-NEXT:    vslidedown.vi v20, v8, 13
-; ZVFHMIN32-NEXT:    vslidedown.vi v10, v8, 12
-; ZVFHMIN32-NEXT:    vslidedown.vi v12, v8, 11
-; ZVFHMIN32-NEXT:    vslidedown.vi v14, v8, 10
-; ZVFHMIN32-NEXT:    vslidedown.vi v22, v8, 9
+; ZVFHMIN32-NEXT:    vslidedown.vi v12, v8, 15
+; ZVFHMIN32-NEXT:    vslidedown.vi v14, v8, 14
+; ZVFHMIN32-NEXT:    vslidedown.vi v16, v8, 13
+; ZVFHMIN32-NEXT:    vmv.x.s a0, v12
+; ZVFHMIN32-NEXT:    vslidedown.vi v12, v8, 12
+; ZVFHMIN32-NEXT:    vmv.x.s a1, v14
+; ZVFHMIN32-NEXT:    vslidedown.vi v14, v8, 11
+; ZVFHMIN32-NEXT:    vmv.x.s a2, v16
+; ZVFHMIN32-NEXT:    vslidedown.vi v16, v8, 9
+; ZVFHMIN32-NEXT:    vmv.x.s a3, v16
+; ZVFHMIN32-NEXT:    vslidedown.vi v16, v8, 8
+; ZVFHMIN32-NEXT:    vmv.x.s a4, v16
 ; ZVFHMIN32-NEXT:    vsetivli zero, 1, e16, m1, ta, ma
-; ZVFHMIN32-NEXT:    vslidedown.vi v11, v8, 7
-; ZVFHMIN32-NEXT:    vslidedown.vi v13, v8, 6
-; ZVFHMIN32-NEXT:    vslidedown.vi v15, v8, 5
-; ZVFHMIN32-NEXT:    vslidedown.vi v17, v8, 4
-; ZVFHMIN32-NEXT:    vslidedown.vi v19, v8, 3
-; ZVFHMIN32-NEXT:    vslidedown.vi v21, v8, 2
-; ZVFHMIN32-NEXT:    vslidedown.vi v23, v8, 1
-; ZVFHMIN32-NEXT:    vmv.x.s a5, v8
-; ZVFHMIN32-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
-; ZVFHMIN32-NEXT:    vslidedown.vi v8, v8, 8
-; ZVFHMIN32-NEXT:    vmv.x.s a0, v16
-; ZVFHMIN32-NEXT:    vmv.x.s a1, v18
-; ZVFHMIN32-NEXT:    vmv.x.s a2, v20
-; ZVFHMIN32-NEXT:    vmv.x.s a3, v22
-; ZVFHMIN32-NEXT:    vmv.x.s a4, v8
-; ZVFHMIN32-NEXT:    vmv.x.s a6, v11
-; ZVFHMIN32-NEXT:    vmv.x.s a7, v13
+; ZVFHMIN32-NEXT:    vslidedown.vi v13, v8, 7
+; ZVFHMIN32-NEXT:    vslidedown.vi v15, v8, 6
+; ZVFHMIN32-NEXT:    vmv.x.s a6, v13
+; ZVFHMIN32-NEXT:    vslidedown.vi v13, v8, 5
 ; ZVFHMIN32-NEXT:    vmv.x.s t0, v15
-; ZVFHMIN32-NEXT:    vmv.x.s t1, v17
-; ZVFHMIN32-NEXT:    vmv.x.s t2, v19
-; ZVFHMIN32-NEXT:    vmv.x.s t3, v21
-; ZVFHMIN32-NEXT:    vmv.x.s t4, v23
-; ZVFHMIN32-NEXT:    fmv.h.x fa5, a5
+; ZVFHMIN32-NEXT:    vslidedown.vi v15, v8, 4
+; ZVFHMIN32-NEXT:    vmv.x.s t1, v13
+; ZVFHMIN32-NEXT:    vslidedown.vi v13, v8, 3
+; ZVFHMIN32-NEXT:    vmv.x.s t2, v15
+; ZVFHMIN32-NEXT:    vslidedown.vi v15, v8, 2
+; ZVFHMIN32-NEXT:    vmv.x.s t3, v13
+; ZVFHMIN32-NEXT:    vslidedown.vi v13, v8, 1
+; ZVFHMIN32-NEXT:    vmv.x.s t4, v15
+; ZVFHMIN32-NEXT:    vmv.x.s t5, v13
+; ZVFHMIN32-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
+; ZVFHMIN32-NEXT:    vslidedown.vi v16, v8, 10
+; ZVFHMIN32-NEXT:    vmv.x.s t6, v8
+; ZVFHMIN32-NEXT:    vsetvli zero, a5, e16, m4, ta, ma
+; ZVFHMIN32-NEXT:    vse16.v v8, (a7)
+; ZVFHMIN32-NEXT:    fmv.h.x fa5, t6
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa0, fa5
+; ZVFHMIN32-NEXT:    fmv.h.x fa4, t5
+; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, t4
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, t3
@@ -489,20 +492,18 @@ define half @vreduce_ord_fadd_v32f16(ptr %x, half %s) {
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, t0
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
-; ZVFHMIN32-NEXT:    fmv.h.x fa4, a7
-; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, a6
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, a4
+; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
+; ZVFHMIN32-NEXT:    fmv.h.x fa4, a3
+; ZVFHMIN32-NEXT:    vmv.x.s a3, v16
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN32-NEXT:    vmv.x.s a3, v14
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN32-NEXT:    vmv.x.s a3, v12
-; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
-; ZVFHMIN32-NEXT:    fmv.h.x fa4, a3
-; ZVFHMIN32-NEXT:    vmv.x.s a3, v10
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN32-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN32-NEXT:    fadd.h fa5, fa5, fa4
@@ -581,44 +582,47 @@ define half @vreduce_ord_fadd_v32f16(ptr %x, half %s) {
 ; ZVFHMIN64-NEXT:    addi s0, sp, 128
 ; ZVFHMIN64-NEXT:    .cfi_def_cfa s0, 0
 ; ZVFHMIN64-NEXT:    andi sp, sp, -64
-; ZVFHMIN64-NEXT:    li a1, 32
-; ZVFHMIN64-NEXT:    vsetvli zero, a1, e16, m4, ta, ma
+; ZVFHMIN64-NEXT:    li a5, 32
+; ZVFHMIN64-NEXT:    vsetvli zero, a5, e16, m4, ta, ma
 ; ZVFHMIN64-NEXT:    vle16.v v8, (a0)
-; ZVFHMIN64-NEXT:    mv a0, sp
-; ZVFHMIN64-NEXT:    vse16.v v8, (a0)
+; ZVFHMIN64-NEXT:    mv a7, sp
 ; ZVFHMIN64-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
-; ZVFHMIN64-NEXT:    vslidedown.vi v16, v8, 15
-; ZVFHMIN64-NEXT:    vslidedown.vi v18, v8, 14
-; ZVFHMIN64-NEXT:    vslidedown.vi v20, v8, 13
-; ZVFHMIN64-NEXT:    vslidedown.vi v10, v8, 12
-; ZVFHMIN64-NEXT:    vslidedown.vi v12, v8, 11
-; ZVFHMIN64-NEXT:    vslidedown.vi v14, v8, 10
-; ZVFHMIN64-NEXT:    vslidedown.vi v22, v8, 9
+; ZVFHMIN64-NEXT:    vslidedown.vi v12, v8, 15
+; ZVFHMIN64-NEXT:    vslidedown.vi v14, v8, 14
+; ZVFHMIN64-NEXT:    vslidedown.vi v16, v8, 13
+; ZVFHMIN64-NEXT:    vmv.x.s a0, v12
+; ZVFHMIN64-NEXT:    vslidedown.vi v12, v8, 12
+; ZVFHMIN64-NEXT:    vmv.x.s a1, v14
+; ZVFHMIN64-NEXT:    vslidedown.vi v14, v8, 11
+; ZVFHMIN64-NEXT:    vmv.x.s a2, v16
+; ZVFHMIN64-NEXT:    vslidedown.vi v16, v8, 9
+; ZVFHMIN64-NEXT:    vmv.x.s a3, v16
+; ZVFHMIN64-NEXT:    vslidedown.vi v16, v8, 8
+; ZVFHMIN64-NEXT:    vmv.x.s a4, v16
 ; ZVFHMIN64-NEXT:    vsetivli zero, 1, e16, m1, ta, ma
-; ZVFHMIN64-NEXT:    vslidedown.vi v11, v8, 7
-; ZVFHMIN64-NEXT:    vslidedown.vi v13, v8, 6
-; ZVFHMIN64-NEXT:    vslidedown.vi v15, v8, 5
-; ZVFHMIN64-NEXT:    vslidedown.vi v17, v8, 4
-; ZVFHMIN64-NEXT:    vslidedown.vi v19, v8, 3
-; ZVFHMIN64-NEXT:    vslidedown.vi v21, v8, 2
-; ZVFHMIN64-NEXT:    vslidedown.vi v23, v8, 1
-; ZVFHMIN64-NEXT:    vmv.x.s a5, v8
-; ZVFHMIN64-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
-; ZVFHMIN64-NEXT:    vslidedown.vi v8, v8, 8
-; ZVFHMIN64-NEXT:    vmv.x.s a0, v16
-; ZVFHMIN64-NEXT:    vmv.x.s a1, v18
-; ZVFHMIN64-NEXT:    vmv.x.s a2, v20
-; ZVFHMIN64-NEXT:    vmv.x.s a3, v22
-; ZVFHMIN64-NEXT:    vmv.x.s a4, v8
-; ZVFHMIN64-NEXT:    vmv.x.s a6, v11
-; ZVFHMIN64-NEXT:    vmv.x.s a7, v13
+; ZVFHMIN64-NEXT:    vslidedown.vi v13, v8, 7
+; ZVFHMIN64-NEXT:    vslidedown.vi v15, v8, 6
+; ZVFHMIN64-NEXT:    vmv.x.s a6, v13
+; ZVFHMIN64-NEXT:    vslidedown.vi v13, v8, 5
 ; ZVFHMIN64-NEXT:    vmv.x.s t0, v15
-; ZVFHMIN64-NEXT:    vmv.x.s t1, v17
-; ZVFHMIN64-NEXT:    vmv.x.s t2, v19
-; ZVFHMIN64-NEXT:    vmv.x.s t3, v21
-; ZVFHMIN64-NEXT:    vmv.x.s t4, v23
-; ZVFHMIN64-NEXT:    fmv.h.x fa5, a5
+; ZVFHMIN64-NEXT:    vslidedown.vi v15, v8, 4
+; ZVFHMIN64-NEXT:    vmv.x.s t1, v13
+; ZVFHMIN64-NEXT:    vslidedown.vi v13, v8, 3
+; ZVFHMIN64-NEXT:    vmv.x.s t2, v15
+; ZVFHMIN64-NEXT:    vslidedown.vi v15, v8, 2
+; ZVFHMIN64-NEXT:    vmv.x.s t3, v13
+; ZVFHMIN64-NEXT:    vslidedown.vi v13, v8, 1
+; ZVFHMIN64-NEXT:    vmv.x.s t4, v15
+; ZVFHMIN64-NEXT:    vmv.x.s t5, v13
+; ZVFHMIN64-NEXT:    vsetivli zero, 1, e16, m2, ta, ma
+; ZVFHMIN64-NEXT:    vslidedown.vi v16, v8, 10
+; ZVFHMIN64-NEXT:    vmv.x.s t6, v8
+; ZVFHMIN64-NEXT:    vsetvli zero, a5, e16, m4, ta, ma
+; ZVFHMIN64-NEXT:    vse16.v v8, (a7)
+; ZVFHMIN64-NEXT:    fmv.h.x fa5, t6
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa0, fa5
+; ZVFHMIN64-NEXT:    fmv.h.x fa4, t5
+; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, t4
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, t3
@@ -629,20 +633,18 @@ define half @vreduce_ord_fadd_v32f16(ptr %x, half %s) {
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, t0
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
-; ZVFHMIN64-NEXT:    fmv.h.x fa4, a7
-; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, a6
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, a4
+; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
+; ZVFHMIN64-NEXT:    fmv.h.x fa4, a3
+; ZVFHMIN64-NEXT:    vmv.x.s a3, v16
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN64-NEXT:    vmv.x.s a3, v14
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN64-NEXT:    vmv.x.s a3, v12
-; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
-; ZVFHMIN64-NEXT:    fmv.h.x fa4, a3
-; ZVFHMIN64-NEXT:    vmv.x.s a3, v10
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
 ; ZVFHMIN64-NEXT:    fmv.h.x fa4, a3
 ; ZVFHMIN64-NEXT:    fadd.h fa5, fa5, fa4
