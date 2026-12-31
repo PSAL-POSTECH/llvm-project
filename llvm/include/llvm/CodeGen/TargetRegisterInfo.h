@@ -1001,6 +1001,19 @@ public:
   virtual unsigned getRegPressureSetLimit(const MachineFunction &MF,
                                           unsigned Idx) const = 0;
 
+  /// The registers of \p RC that the subtarget does not have at all.
+  virtual unsigned getNumAbsentRegs(const TargetRegisterClass &RC) const {
+    return 0;
+  }
+
+  /// The reserved registers of this dimension that the subtarget does not have
+  /// at all. Who reads getRegPressureSetLimit without adjusting it for reserved
+  /// registers subtracts these.
+  virtual unsigned getNumAbsentRegsOfPressureSet(const MachineFunction &MF,
+                                                 unsigned Idx) const {
+    return 0;
+  }
+
   /// Get the dimensions of register pressure impacted by this register class.
   /// Returns a -1 terminated array of pressure set IDs.
   virtual const int *getRegClassPressureSets(

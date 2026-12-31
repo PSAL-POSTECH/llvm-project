@@ -25791,6 +25791,14 @@ RISCVTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
     }
   }
 
+  // Whether it is or has a vector register that the core does not have
+  auto IsAbsent = [&](MCRegister Reg) {
+    return any_of(TRI->subregs_inclusive(Reg), [](MCPhysReg R) {
+      return R >= RISCV::V0 + RISCV::getNumVectorRegisters() &&
+             R <= RISCV::V255;
+    });
+  };
+
   if (Subtarget.hasVInstructions()) {
     Register VReg = StringSwitch<Register>(Constraint.lower())
                         .Case("{v0}", RISCV::V0)
@@ -25826,6 +25834,13 @@ RISCVTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
                         .Case("{v30}", RISCV::V30)
                         .Case("{v31}", RISCV::V31)
                         .Default(RISCV::NoRegister);
+    std::string Lower = Constraint.lower();
+    StringRef Name = Lower;
+    unsigned Number;
+    if (Name.consume_front("{v") && Name.consume_back("}") &&
+        !Name.getAsInteger(10, Number) && Number >= 32 &&
+        Number < RISCV::getNumVectorRegisters())
+      VReg = RISCV::V0 + Number;
     if (VReg != RISCV::NoRegister) {
       if (TRI->isTypeLegalForClass(RISCV::ZZZ_VMRegClass, VT.SimpleTy))
         return std::make_pair(VReg, &RISCV::ZZZ_VMRegClass);
@@ -25835,13 +25850,19 @@ RISCVTargetLowering::getRegForInlineAsmConstraint(const TargetRegisterInfo *TRI,
            {&RISCV::VRM2RegClass, &RISCV::VRM4RegClass, &RISCV::VRM8RegClass}) {
         if (TRI->isTypeLegalForClass(*RC, VT.SimpleTy)) {
           VReg = TRI->getMatchingSuperReg(VReg, RISCV::sub_vrm1_0, RC);
+          if (VReg && IsAbsent(VReg))
+            return std::make_pair(0U, nullptr);
           return std::make_pair(VReg, RC);
         }
       }
     }
   }
 
-  return TargetLowering::getRegForInlineAsmConstraint(TRI, Constraint, VT);
+  std::pair<unsigned, const TargetRegisterClass *> Res =
+      TargetLowering::getRegForInlineAsmConstraint(TRI, Constraint, VT);
+  if (Res.first && IsAbsent(Res.first))
+    return std::make_pair(0U, nullptr);
+  return Res;
 }
 
 InlineAsm::ConstraintCode

@@ -1257,9 +1257,11 @@ bool MachineSinking::registerPressureExceedsLimit(
     const MachineBasicBlock &MBB) {
   std::vector<unsigned> BBRegisterPressure = getBBRegisterPressure(MBB, false);
 
+  const MachineFunction &MF = *MBB.getParent();
   for (unsigned PS = 0; PS < BBRegisterPressure.size(); ++PS) {
     if (BBRegisterPressure[PS] >=
-        TRI->getRegPressureSetLimit(*MBB.getParent(), PS)) {
+        TRI->getRegPressureSetLimit(MF, PS) -
+            TRI->getNumAbsentRegsOfPressureSet(MF, PS)) {
       return true;
     }
   }

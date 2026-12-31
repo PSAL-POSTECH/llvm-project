@@ -55,7 +55,7 @@ static_assert(RISCV::F1_Q == RISCV::F0_Q + 1, "Register list not consecutive");
 static_assert(RISCV::F31_Q == RISCV::F0_Q + 31,
               "Register list not consecutive");
 static_assert(RISCV::V1 == RISCV::V0 + 1, "Register list not consecutive");
-static_assert(RISCV::V31 == RISCV::V0 + 31, "Register list not consecutive");
+static_assert(RISCV::V255 == RISCV::V0 + 255, "Register list not consecutive");
 
 RISCVRegisterInfo::RISCVRegisterInfo(unsigned HwMode)
     : RISCVGenRegisterInfo(RISCV::X1, /*DwarfFlavour*/0, /*EHFlavor*/0,
@@ -173,6 +173,39 @@ RISCVRegisterInfo::getRegClassForTypeOnBank(LLT Ty, const RegisterBank &RB,
   return nullptr;
 }
 
+unsigned
+RISCVRegisterInfo::getNumAbsentRegs(const TargetRegisterClass &RC) const {
+  if (!isRVVRegClass(&RC))
+    return 0;
+  return count_if(RC, [&](MCPhysReg Reg) {
+    return any_of(subregs_inclusive(Reg), [&](MCPhysReg Sub) {
+      return Sub >= RISCV::V0 + RISCV::getNumVectorRegisters() &&
+             Sub <= RISCV::V255;
+    });
+  });
+}
+
+// The sets are numbered by their size, with the registers there are none of.
+unsigned
+RISCVRegisterInfo::getRegPressureSetScore(const MachineFunction &MF,
+                                          unsigned PSetID) const {
+  return (getRegPressureSetLimit(MF, PSetID) -
+          getNumAbsentRegsOfPressureSet(MF, PSetID)) *
+             getNumRegPressureSets() +
+         PSetID;
+}
+
+unsigned
+RISCVRegisterInfo::getNumAbsentRegsOfPressureSet(const MachineFunction &MF,
+                                                 unsigned Idx) const {
+  // A set that counts v255 counts all from v32 on.
+  for (const int *Set = getRegUnitPressureSets(*regunits(RISCV::V255).begin());
+       *Set != -1; ++Set)
+    if (unsigned(*Set) == Idx)
+      return 256 - RISCV::getNumVectorRegisters();
+  return 0;
+}
+
 BitVector RISCVRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   const RISCVFrameLowering *TFI = getFrameLowering(MF);
   BitVector Reserved(getNumRegs());
@@ -217,6 +250,9 @@ BitVector RISCVRegisterInfo::getReservedRegs(const MachineFunction &MF) const {
   markSuperRegs(Reserved, RISCV::VTYPE);
   markSuperRegs(Reserved, RISCV::VXSAT);
   markSuperRegs(Reserved, RISCV::VXRM);
+
+  for (unsigned R = RISCV::getNumVectorRegisters(); R < 256; ++R)
+    markSuperRegs(Reserved, RISCV::V0 + R);
 
   // Floating point environment registers.
   markSuperRegs(Reserved, RISCV::FRM);
@@ -966,7 +1002,7 @@ RISCVRegisterInfo::getCallPreservedMask(const MachineFunction & MF,
 const TargetRegisterClass *
 RISCVRegisterInfo::getLargestLegalSuperClass(const TargetRegisterClass *RC,
                                              const MachineFunction &) const {
-  if (RC == &RISCV::VMV0RegClass)
+  if (RC == &RISCV::VMV0RegClass || RC == &RISCV::VRMaskRegClass)
     return &RISCV::VRRegClass;
   if (RC == &RISCV::VRNoV0RegClass)
     return &RISCV::VRRegClass;

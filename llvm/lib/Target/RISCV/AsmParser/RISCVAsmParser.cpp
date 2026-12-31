@@ -1807,6 +1807,8 @@ MCRegister RISCVAsmParser::matchRegisterNameHelper(StringRef Name) const {
     Reg = MatchRegisterAltName(Name);
   if (isRVE() && Reg >= RISCV::X16 && Reg <= RISCV::X31)
     Reg = MCRegister();
+  if (Reg >= RISCV::V0 + RISCV::getNumVectorRegisters() && Reg <= RISCV::V255)
+    Reg = MCRegister();
   return Reg;
 }
 

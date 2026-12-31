@@ -212,6 +212,10 @@ void RISCVInstPrinter::printZeroOffsetMemOp(const MCInst *MI, unsigned OpNo,
   const MCOperand &MO = MI->getOperand(OpNo);
 
   assert(MO.isReg() && "printZeroOffsetMemOp can only print register operands");
+  // The offset of a vector load or store that RISCVVectorOffset gave one
+  if (unsigned Own = MII.get(MI->getOpcode()).getNumOperands();
+      MI->getNumOperands() > Own)
+    O << MI->getOperand(Own).getImm();
   O << "(";
   printRegName(O, MO.getReg());
   O << ")";

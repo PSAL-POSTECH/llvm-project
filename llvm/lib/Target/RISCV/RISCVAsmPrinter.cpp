@@ -1177,6 +1177,11 @@ static bool lowerRISCVVMachineInstrToMCInst(const MachineInstr *MI,
   }
 
   assert(OutMI.getNumOperands() == OutMCID.getNumOperands());
+  // The offset RISCVVectorOffset gives a load or a store
+  if (MI->getNumOperands() > MCID.getNumOperands() &&
+      MI->getOperand(MCID.getNumOperands()).isImm())
+    OutMI.addOperand(MCOperand::createImm(
+        MI->getOperand(MCID.getNumOperands()).getImm()));
   return true;
 }
 

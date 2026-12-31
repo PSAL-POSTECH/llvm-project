@@ -86,6 +86,11 @@ struct RISCVRegisterInfo : public RISCVGenRegisterInfo {
   const MCPhysReg *getIPRACSRegs(const MachineFunction *MF) const override;
 
   BitVector getReservedRegs(const MachineFunction &MF) const override;
+  unsigned getNumAbsentRegs(const TargetRegisterClass &RC) const override;
+  unsigned getRegPressureSetScore(const MachineFunction &MF,
+                                  unsigned PSetID) const override;
+  unsigned getNumAbsentRegsOfPressureSet(const MachineFunction &MF,
+                                         unsigned Idx) const override;
   bool isAsmClobberable(const MachineFunction &MF,
                         MCRegister PhysReg) const override;
 

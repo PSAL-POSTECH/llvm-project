@@ -28,6 +28,7 @@
 #include "llvm/MC/MCStreamer.h"
 #include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/CommandLine.h"
 #include "llvm/Support/Compiler.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/MathExtras.h"
@@ -45,6 +46,16 @@
 #include "RISCVGenSubtargetInfo.inc"
 
 using namespace llvm;
+
+static cl::opt<unsigned> VectorRegisters(
+    "riscv-vector-registers", cl::init(32), cl::Hidden,
+    cl::desc("Vector registers that may be allocated"));
+
+unsigned RISCV::getNumVectorRegisters() {
+  if (VectorRegisters < 32 || VectorRegisters > 256)
+    reportFatalUsageError("riscv-vector-registers has to be from 32 to 256");
+  return VectorRegisters;
+}
 
 static MCInstrInfo *createRISCVMCInstrInfo() {
   MCInstrInfo *X = new MCInstrInfo();
