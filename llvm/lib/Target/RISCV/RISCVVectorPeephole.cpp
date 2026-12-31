@@ -476,8 +476,11 @@ bool RISCVVectorPeephole::ensureDominates(ArrayRef<const MachineOperand *> Defs,
       continue;
 
     MachineInstr *Def = MRI->getVRegDef(MO->getReg());
-    if (Def->getParent() == Dest->getParent() && !dominates(Def, *Dest)) {
-      if (!RISCVInstrInfo::isSafeToMove(*Dest, *Def->getNextNode()))
+    // Use goes in front of Dest, so a Def that is Dest does not dominate it.
+    if (Def->getParent() == Dest->getParent() &&
+        (Def == Dest || !dominates(Def, *Dest))) {
+      // Past everything from Use on, not only from where the last Def put it
+      if (!RISCVInstrInfo::isSafeToMove(Use, *Def->getNextNode()))
         return false;
       Dest = Def->getNextNode();
     }

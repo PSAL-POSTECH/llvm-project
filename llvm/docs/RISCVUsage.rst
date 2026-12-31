@@ -478,6 +478,9 @@ The current vendor extensions supported are:
 ``Xwchc``
   LLVM implements `the custom compressed opcodes present in some QingKe cores` by WCH / Nanjing Qinheng Microelectronics. The vendor refers to these opcodes by the name "XW".
 
+``Xwideregfile``
+  LLVM implements the wide vector register file of PyTorchSim's simulated cores: a 32-bit word in front of a vector instruction names v0-v255, a mask of v0-v15 and a byte offset. ``-riscv-vector-registers`` says how many registers there are. The assembler takes the registers, not the mask or the offset.
+
 ``Xqccmp``
   LLVM implements `version 0.3 of the 16-bit Push/Pop instructions and double-moves extension specification <https://github.com/quic/riscv-unified-db/releases/tag/Xqccmp_extension-0.3.0>`__ by Qualcomm. All instructions are prefixed with `qc.` as described in the specification.
 

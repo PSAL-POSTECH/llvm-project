@@ -77,6 +77,9 @@ void initializeRISCVOptWInstrsPass(PassRegistry &);
 FunctionPass *createRISCVFoldMemOffsetPass();
 void initializeRISCVFoldMemOffsetPass(PassRegistry &);
 
+FunctionPass *createRISCVVectorOffsetPass();
+void initializeRISCVVectorOffsetPass(PassRegistry &);
+
 FunctionPass *createRISCVMergeBaseOffsetOptPass();
 void initializeRISCVMergeBaseOffsetOptPass(PassRegistry &);
 

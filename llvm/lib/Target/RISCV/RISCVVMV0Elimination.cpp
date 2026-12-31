@@ -77,11 +77,40 @@ static bool isVMV0(const MCOperandInfo &MCOI) {
   return MCOI.RegClass == RISCV::VMV0RegClassID;
 }
 
+// With a mask in any of v0-v15 there is no copy to v0 to make. But a result
+// that may not be in v0, by its register class, may not overlap the mask it is
+// computed under either: it is written as if before the mask is read.
+static bool keepResultsOffMasks(MachineFunction &MF) {
+  const TargetInstrInfo *TII = MF.getSubtarget().getInstrInfo();
+  const TargetRegisterInfo *TRI = MF.getSubtarget().getRegisterInfo();
+  bool MadeChange = false;
+  for (MachineBasicBlock &MBB : MF)
+    for (MachineInstr &MI : MBB) {
+      const MCInstrDesc &Desc = MI.getDesc();
+      if (!Desc.getNumDefs() || none_of(Desc.operands(), isVMV0))
+        continue;
+      const TargetRegisterClass *RC = TII->getRegClass(Desc, 0);
+      if (!RISCVRegisterInfo::isRVVRegClass(RC) ||
+          any_of(TRI->superregs_inclusive(RISCV::V0),
+                 [&](MCPhysReg Reg) { return RC->contains(Reg); }))
+        continue;
+      MI.getOperand(0).setIsEarlyClobber();
+      MadeChange = true;
+    }
+  return MadeChange;
+}
+
 bool RISCVVMV0Elimination::runOnMachineFunction(MachineFunction &MF) {
   // Skip if the vector extension is not enabled.
   const RISCVSubtarget *ST = &MF.getSubtarget<RISCVSubtarget>();
   if (!ST->hasVInstructions())
     return false;
+
+  // Without optimization the mask still goes to v0: the fast allocator might
+  // leave no group of eight registers beside a mask in any other.
+  if (ST->hasVendorXwideregfile() &&
+      MF.getTarget().getOptLevel() != CodeGenOptLevel::None)
+    return keepResultsOffMasks(MF);
 
   MachineRegisterInfo &MRI = MF.getRegInfo();
   const TargetInstrInfo *TII = ST->getInstrInfo();
@@ -160,7 +189,8 @@ bool RISCVVMV0Elimination::runOnMachineFunction(MachineFunction &MF) {
     for (MachineInstr &MI : MBB) {
       for (MachineOperand &MO : MI.uses()) {
         if (MO.isReg() && MO.getReg().isVirtual() &&
-            MRI.getRegClass(MO.getReg()) == &RISCV::VMV0RegClass) {
+            (MRI.getRegClass(MO.getReg()) == &RISCV::VMV0RegClass ||
+             MRI.getRegClass(MO.getReg()) == &RISCV::VRMaskRegClass)) {
           MRI.recomputeRegClass(MO.getReg());
           assert((MRI.getRegClass(MO.getReg()) != &RISCV::VMV0RegClass ||
                   MI.isInlineAsm() ||

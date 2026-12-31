@@ -16,6 +16,11 @@ class RISCVReg<bits<5> Enc, string n, list<string> alt = []> : Register<n> {
   let AltNames = alt;
 }
 
+class RISCVVReg<bits<8> Enc, string n, list<Register> subregs = []>
+    : RegisterWithSubRegs<n, subregs> {
+  let HWEncoding{7-0} = Enc;
+}
+
 class RISCVRegWithSubRegs<bits<5> Enc, string n, list<Register> subregs,
                           list<string> alt = []>
       : RegisterWithSubRegs<n, subregs> {
@@ -712,13 +717,13 @@ class IndexSet<int tuple_index, int nf, int lmul, bit isV0 = false> {
     !foldl([]<int>,
               !if(isV0, [0],
                 !cond(
-                  !eq(lmul, 1): !listconcat(!range(8, 32), !range(1, 8)),
-                  !eq(lmul, 2): !listconcat(!range(4, 16), !range(1, 4)),
-                  !eq(lmul, 4): !listconcat(!range(2, 8), !range(1, 2)))),
+                  !eq(lmul, 1): !listconcat(!range(8, 64), !range(1, 8)),
+                  !eq(lmul, 2): !listconcat(!range(4, 32), !range(1, 4)),
+                  !eq(lmul, 4): !listconcat(!range(2, 16), !range(1, 2)))),
               L, i,
               !listconcat(L,
                           !if(!le(!mul(!add(i, tuple_index), lmul),
-                                  !sub(!add(32, !mul(tuple_index, lmul)), !mul(nf, lmul))),
+                                  !sub(!add(64, !mul(tuple_index, lmul)), !mul(nf, lmul))),
                               [!mul(!add(i, tuple_index), lmul)], [])));
 }
 
@@ -752,12 +757,14 @@ class VRegList<list<dag> LIn, int start, int nf, int lmul, bit isV0> {
 // Vector registers
 //===----------------------------------------------------------------------===//
 
-foreach Index = !range(0, 32, 1) in {
-  def V#Index : RISCVReg<Index, "v"#Index>, DwarfRegNum<[!add(Index, 96)]>;
+foreach Index = !range(0, 256, 1) in {
+  def V#Index : RISCVVReg<Index, "v"#Index>,
+                DwarfRegNum<[!if(!lt(Index, 32), !add(Index, 96),
+                                 !add(Index, 8160))]>;
 }
 
-foreach Index = !range(0, 32, 2) in {
-  def V#Index#M2 : RISCVRegWithSubRegs<Index, "v"#Index,
+foreach Index = !range(0, 256, 2) in {
+  def V#Index#M2 : RISCVVReg<Index, "v"#Index,
                      [!cast<Register>("V"#Index),
                       !cast<Register>("V"#!add(Index, 1))]>,
                    DwarfRegAlias<!cast<Register>("V"#Index)> {
@@ -765,8 +772,8 @@ foreach Index = !range(0, 32, 2) in {
   }
 }
 
-foreach Index = !range(0, 32, 4) in {
-  def V#Index#M4 : RISCVRegWithSubRegs<Index, "v"#Index,
+foreach Index = !range(0, 256, 4) in {
+  def V#Index#M4 : RISCVVReg<Index, "v"#Index,
                      [!cast<Register>("V"#Index#"M2"),
                       !cast<Register>("V"#!add(Index, 2)#"M2")]>,
                    DwarfRegAlias<!cast<Register>("V"#Index)> {
@@ -774,8 +781,8 @@ foreach Index = !range(0, 32, 4) in {
   }
 }
 
-foreach Index = !range(0, 32, 8) in {
-  def V#Index#M8 : RISCVRegWithSubRegs<Index, "v"#Index,
+foreach Index = !range(0, 256, 8) in {
+  def V#Index#M8 : RISCVVReg<Index, "v"#Index,
                      [!cast<Register>("V"#Index#"M4"),
                       !cast<Register>("V"#!add(Index, 4)#"M4")]>,
                    DwarfRegAlias<!cast<Register>("V"#Index)> {
@@ -823,6 +830,8 @@ class VReg<list<ValueType> regTypes, dag regList, int Vlmul, int nf = 1>
 
   let Size = !mul(VLMul, NF, 64);
   let CopyCost = !mul(VLMul, NF);
+  // A segment's registers count among all vector registers.
+  let GeneratePressureSet = !eq(NF, 1);
   // Prefer to allocate high LMUL registers first.
   let AllocationPriority = !if(!gt(Vlmul, 1), Vlmul, 0);
 }
@@ -861,14 +870,14 @@ defvar VM8VTs = [vint8m8_t, vint16m8_t, vint32m8_t, vint64m8_t,
 // allocation order.
 
 def VR : VReg<!listconcat(VM1VTs, VMaskVTs),
-              (add (sequence "V%u", 8, 31),
+              (add (sequence "V%u", 8, 255),
                    (sequence "V%u", 7, 0)), 1> {
   let DecoderMethod = "DecodeSimpleRegisterClass<RISCV::V0, 32>";
 }
 
 def VRNoV0 : VReg<!listconcat(VM1VTs, VMaskVTs), (sub VR, V0), 1>;
 
-def VRM2 : VReg<VM2VTs, (add (sequence "V%uM2", 8, 31, 2),
+def VRM2 : VReg<VM2VTs, (add (sequence "V%uM2", 8, 255, 2),
                              (sequence "V%uM2", 6, 0, 2)), 2> {
   let DecoderMethod = "DecodeVectorRegisterClass<RISCV::VRM2RegClassID, 32, 2>";
 }
@@ -876,13 +885,15 @@ def VRM2 : VReg<VM2VTs, (add (sequence "V%uM2", 8, 31, 2),
 def VRM2NoV0 : VReg<VM2VTs, (sub VRM2, V0M2), 2>;
 
 def VRM4 : VReg<VM4VTs, (add V8M4, V12M4, V16M4, V20M4,
-                             V24M4, V28M4, V4M4, V0M4), 4> {
+                             V24M4, V28M4, (sequence "V%uM4", 32, 255, 4),
+                             V4M4, V0M4), 4> {
   let DecoderMethod = "DecodeVectorRegisterClass<RISCV::VRM4RegClassID, 32, 4>";
 }
 
 def VRM4NoV0 : VReg<VM4VTs, (sub VRM4, V0M4), 4>;
 
-def VRM8 : VReg<VM8VTs, (add V8M8, V16M8, V24M8, V0M8), 8> {
+def VRM8 : VReg<VM8VTs, (add V8M8, V16M8, V24M8,
+                             (sequence "V%uM8", 32, 255, 8), V0M8), 8> {
   let DecoderMethod = "DecodeVectorRegisterClass<RISCV::VRM8RegClassID, 32, 8>";
 }
 
@@ -902,6 +913,23 @@ def ZZZ_VRMF2 : VReg<VMF2VTs, (add VR), 1>;
 def ZZZ_VRMF2NoV0 : VReg<VMF2VTs, (add VRNoV0), 1>;
 
 def VMV0 : VReg<VMaskVTs, (add V0), 1>;
+
+// The registers an instruction with a word in front of it can read its mask
+// from, in place of VMV0 (RISCVInstrInfo::getRegClass).
+// The other classes are those TableGen infers from it, spelled out so that they
+// add no pressure set either.
+let GeneratePressureSet = 0 in {
+def VRMask : VReg<VMaskVTs, (add (sequence "V%u", 0, 15)), 1>;
+def VRMaskNoV0 : VReg<VMaskVTs, (sub VRMask, V0), 1>;
+def VRM2Mask : VReg<VM2VTs, (add (sequence "V%uM2", 0, 15, 2)), 2>;
+def VRM2MaskNoV0 : VReg<VM2VTs, (sub VRM2Mask, V0M2), 2>;
+def VRM4Mask : VReg<VM4VTs, (add (sequence "V%uM4", 0, 15, 4)), 4>;
+def VRM4MaskNoV0 : VReg<VM4VTs, (sub VRM4Mask, V0M4), 4>;
+def VRM8Mask : VReg<VM8VTs, (add V0M8, V8M8), 8>;
+def VRM8MaskNoV0 : VReg<VM8VTs, (add V8M8), 8>;
+}
+// One more it infers, which does have a pressure set: that of v0.
+def VRM8V0 : VReg<VM8VTs, (add V0M8), 8>;
 
 // The register class is added for inline assembly for vector mask types.
 // The ZZZ_ prefix is to make sure these are ordered after VR/VRNoV0 in the

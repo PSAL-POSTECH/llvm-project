@@ -75,7 +75,9 @@ constrainRegClass(MachineRegisterInfo &MRI, Register Reg,
       MRI.getTargetRegisterInfo()->getCommonSubClass(OldRC, RC);
   if (!NewRC || NewRC == OldRC)
     return NewRC;
-  if (NewRC->getNumRegs() < MinNumRegs)
+  if (NewRC->getNumRegs() -
+          MRI.getTargetRegisterInfo()->getNumAbsentRegs(*NewRC) <
+      MinNumRegs)
     return nullptr;
   MRI.setRegClass(Reg, NewRC);
   return NewRC;

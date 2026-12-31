@@ -134,6 +134,7 @@ extern "C" LLVM_ABI LLVM_EXTERNAL_VISIBILITY void LLVMInitializeRISCVTarget() {
   initializeRISCVMergeBaseOffsetOptPass(*PR);
   initializeRISCVOptWInstrsPass(*PR);
   initializeRISCVFoldMemOffsetPass(*PR);
+  initializeRISCVVectorOffsetPass(*PR);
   initializeRISCVPreRAExpandPseudoPass(*PR);
   initializeRISCVExpandPseudoPass(*PR);
   initializeRISCVVectorPeepholePass(*PR);
@@ -275,8 +276,12 @@ RISCVTargetMachine::getSubtargetImpl(const Function &F) const {
 MachineFunctionInfo *RISCVTargetMachine::createMachineFunctionInfo(
     BumpPtrAllocator &Allocator, const Function &F,
     const TargetSubtargetInfo *STI) const {
+  const auto *ST = static_cast<const RISCVSubtarget *>(STI);
+  if (RISCV::getNumVectorRegisters() > 32 && !ST->hasVendorXwideregfile())
+    reportFatalUsageError("riscv-vector-registers above 32 requires "
+                          "'xwideregfile'");
   return RISCVMachineFunctionInfo::create<RISCVMachineFunctionInfo>(
-      Allocator, F, static_cast<const RISCVSubtarget *>(STI));
+      Allocator, F, ST);
 }
 
 TargetTransformInfo
@@ -586,8 +591,10 @@ void RISCVPassConfig::addPreEmitPass() {
   if (TM->getOptLevel() >= CodeGenOptLevel::Default &&
       EnableRISCVCopyPropagation)
     addPass(createMachineCopyPropagationPass(true));
-  if (TM->getOptLevel() >= CodeGenOptLevel::Default)
+  if (TM->getOptLevel() >= CodeGenOptLevel::Default) {
+    addPass(createRISCVVectorOffsetPass());
     addPass(createRISCVLateBranchOptPass());
+  }
   // The IndirectBranchTrackingPass inserts lpad and could have changed the
   // basic block alignment. It must be done before Branch Relaxation to
   // prevent the adjusted offset exceeding the branch range.

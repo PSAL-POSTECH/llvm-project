@@ -109,6 +109,12 @@ public:
                                SmallVectorImpl<MCFixup> &Fixups,
                                const MCSubtargetInfo &STI) const;
 
+  /// The word in front of a vector instruction that its own 32 bits do not
+  /// hold, 0 for none: [6:0] 0111111; [9:7], [12:10], [15:13] bits 7-5 of vd,
+  /// vs1, vs2; [19:16] the mask register; [31:20] the byte offset of a load or
+  /// a store.
+  uint32_t getWideningWord(const MCInst &MI, const MCSubtargetInfo &STI) const;
+
   unsigned getVMaskReg(const MCInst &MI, unsigned OpNo,
                        SmallVectorImpl<MCFixup> &Fixups,
                        const MCSubtargetInfo &STI) const;
@@ -494,6 +500,8 @@ void RISCVMCCodeEmitter::encodeInstruction(const MCInst &MI,
   }
   case 4: {
     uint32_t Bits = getBinaryCodeForInstr(MI, Fixups, STI);
+    if (uint32_t Word = getWideningWord(MI, STI))
+      support::endian::write(CB, Word, llvm::endianness::little);
     support::endian::write(CB, Bits, llvm::endianness::little);
     break;
   }
@@ -515,6 +523,51 @@ void RISCVMCCodeEmitter::encodeInstruction(const MCInst &MI,
   }
 
   ++MCNumEmitted; // Keep track of the # of mi's emitted.
+}
+
+uint32_t
+RISCVMCCodeEmitter::getWideningWord(const MCInst &MI,
+                                    const MCSubtargetInfo &STI) const {
+  const MCInstrDesc &Desc = MCII.get(MI.getOpcode());
+  const MCRegisterInfo &MRI = *Ctx.getRegisterInfo();
+  uint32_t Word = 0;
+
+  for (unsigned I = 0, E = MI.getNumOperands(); I != E; ++I) {
+    const MCOperand &MO = MI.getOperand(I);
+    if (I >= Desc.getNumOperands()) {
+      Word |= uint32_t(MO.getImm()) << 20;
+      continue;
+    }
+    if (!MO.isReg() || !MO.getReg())
+      continue;
+    // The first register of a group
+    MCRegister Reg = MO.getReg();
+    if (MCRegister First = MRI.getSubReg(Reg, RISCV::sub_vrm1_0))
+      Reg = First;
+    if (!MRI.getRegClass(RISCV::VRRegClassID).contains(Reg))
+      continue;
+    unsigned Number = MRI.getEncodingValue(Reg);
+    if (Desc.operands()[I].RegClass == RISCV::VMV0RegClassID) {
+      Word |= Number << 16;
+      continue;
+    }
+    if (Number < 32)
+      continue;
+    // The field the register is in: the bits that change with it
+    SmallVector<MCFixup, 1> None;
+    MCInst Other = MI;
+    Other.getOperand(I).setReg(RISCV::V0);
+    uint32_t Zeros = getBinaryCodeForInstr(Other, None, STI);
+    Other.getOperand(I).setReg(RISCV::V31);
+    uint32_t Field = Zeros ^ uint32_t(getBinaryCodeForInstr(Other, None, STI));
+    if (Field & (1 << 7))
+      Word |= Number / 32 << 7;
+    if (Field & (1 << 15))
+      Word |= Number / 32 << 10;
+    if (Field & (1 << 20))
+      Word |= Number / 32 << 13;
+  }
+  return Word ? Word | 0x3f : 0;
 }
 
 uint64_t
@@ -797,14 +850,8 @@ unsigned RISCVMCCodeEmitter::getVMaskReg(const MCInst &MI, unsigned OpNo,
   MCOperand MO = MI.getOperand(OpNo);
   assert(MO.isReg() && "Expected a register.");
 
-  switch (MO.getReg().id()) {
-  default:
-    llvm_unreachable("Invalid mask register.");
-  case RISCV::V0:
-    return 0;
-  case RISCV::NoRegister:
-    return 1;
-  }
+  // getWideningWord says which register
+  return MO.getReg() == RISCV::NoRegister;
 }
 
 unsigned RISCVMCCodeEmitter::getRlistOpValue(const MCInst &MI, unsigned OpNo,

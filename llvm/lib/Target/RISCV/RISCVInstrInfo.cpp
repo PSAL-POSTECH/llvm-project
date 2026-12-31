@@ -1980,6 +1980,53 @@ RISCVInstrInfo::optimizeSelect(MachineInstr &MI,
   return NewMI;
 }
 
+bool RISCVInstrInfo::isExtraOperand(const MachineInstr &MI,
+                                    unsigned OpNum) const {
+  return STI.hasVendorXwideregfile() && (MI.mayLoad() || MI.mayStore()) &&
+         OpNum == MI.getDesc().getNumOperands() && MI.getOperand(OpNum).isImm();
+}
+
+const TargetRegisterClass *
+RISCVInstrInfo::getRegClass(const MCInstrDesc &MCID, unsigned OpNum) const {
+  const TargetRegisterClass *RC = TargetInstrInfo::getRegClass(MCID, OpNum);
+  // The word in front of an instruction names a mask of v0-v15
+  return RC == &RISCV::VMV0RegClass && STI.hasVendorXwideregfile()
+             ? &RISCV::VRMaskRegClass
+             : RC;
+}
+
+// The first register of a vector register, a group or a segment
+static MCRegister getFirstVectorReg(const TargetRegisterInfo &TRI,
+                                    MCRegister Reg) {
+  if (MCRegister First = TRI.getSubReg(Reg, RISCV::sub_vrm1_0))
+    Reg = First;
+  return RISCV::VRRegClass.contains(Reg) ? Reg : MCRegister();
+}
+
+// Whether RISCVMCCodeEmitter puts a word in front of the instruction
+static bool hasWideningWord(const MachineInstr &MI,
+                            const TargetRegisterInfo &TRI) {
+  // Nothing is emitted for these
+  if (MI.isMetaInstruction() || MI.getOpcode() == TargetOpcode::INIT_UNDEF)
+    return false;
+  const MCInstrDesc &Desc = MI.getDesc();
+  if (!Desc.isVariadic() && MI.getNumOperands() > Desc.getNumOperands() &&
+      MI.getOperand(Desc.getNumOperands()).isImm())
+    return true;
+  for (const auto &[I, MO] : enumerate(MI.explicit_operands())) {
+    if (!MO.isReg() || !MO.getReg().isPhysical() || I >= Desc.getNumOperands())
+      continue;
+    if (Desc.operands()[I].RegClass == RISCV::VMV0RegClassID) {
+      if (MO.getReg() != RISCV::V0)
+        return true;
+      continue;
+    }
+    if (getFirstVectorReg(TRI, MO.getReg()) >= RISCV::V32)
+      return true;
+  }
+  return false;
+}
+
 unsigned RISCVInstrInfo::getInstSizeInBytes(const MachineInstr &MI) const {
   if (MI.isMetaInstruction())
     return 0;
@@ -1994,12 +2041,13 @@ unsigned RISCVInstrInfo::getInstSizeInBytes(const MachineInstr &MI) const {
   }
 
   if (requiresNTLHint(MI)) {
+    unsigned Word = hasWideningWord(MI, *STI.getRegisterInfo()) ? 4 : 0;
     if (STI.hasStdExtZca()) {
       if (isCompressibleInst(MI, STI))
         return 4; // c.ntl.all + c.load/c.store
-      return 6;   // c.ntl.all + load/store
+      return Word + 6;   // c.ntl.all + load/store
     }
-    return 8; // ntl.all + load/store
+    return Word + 8; // ntl.all + load/store
   }
 
   if (Opcode == TargetOpcode::BUNDLE)
@@ -2009,6 +2057,9 @@ unsigned RISCVInstrInfo::getInstSizeInBytes(const MachineInstr &MI) const {
     if (isCompressibleInst(MI, STI))
       return 2;
   }
+
+  if (hasWideningWord(MI, *STI.getRegisterInfo()))
+    return 8;
 
   switch (Opcode) {
   case RISCV::PseudoMV_FPR16INX:
@@ -2105,6 +2156,18 @@ unsigned RISCVInstrInfo::getInstSizeInBytes(const MachineInstr &MI) const {
   default:
     return get(Opcode).getSize();
   }
+}
+
+TargetInstrInfo::InstSizeVerifyMode
+RISCVInstrInfo::getInstSizeVerifyMode(const MachineInstr &MI) const {
+  // The word RISCVMCCodeEmitter puts in front of a vector instruction
+  if (!MI.isMetaInstruction() && !MI.isVariadic() &&
+      any_of(MI.explicit_operands(), [&](const MachineOperand &MO) {
+        return MO.isReg() && MO.getReg().isPhysical() &&
+               getFirstVectorReg(*STI.getRegisterInfo(), MO.getReg());
+      }))
+    return InstSizeVerifyMode::ExactSize;
+  return InstSizeVerifyMode::NoVerify;
 }
 
 bool RISCVInstrInfo::isAsCheapAsAMove(const MachineInstr &MI) const {
@@ -2341,7 +2404,28 @@ bool RISCVInstrInfo::areRVVInstsReassociable(const MachineInstr &Root,
     return false;
 
   // Mask
-  if (RISCVII::usesMaskPolicy(TSFlags)) {
+  // Until RISCVVMV0Elimination, it is a virtual register, a copy of its own.
+  // What two copies of v0 hold may differ.
+  auto GetCopied = [&](Register Reg) {
+    while (const MachineInstr *Def = MRI->getUniqueVRegDef(Reg)) {
+      if (!Def->isFullCopy() || !Def->getOperand(1).getReg().isVirtual())
+        break;
+      Reg = Def->getOperand(1).getReg();
+    }
+    return Reg;
+  };
+  Register Mask;
+  for (const auto &[I, Op] : enumerate(Desc.operands())) {
+    if (Op.RegClass != RISCV::VMV0RegClassID)
+      continue;
+    Mask = Root.getOperand(I).getReg();
+    Register PrevMask = Prev.getOperand(I).getReg();
+    if (Mask != PrevMask &&
+        (!Mask.isVirtual() || !PrevMask.isVirtual() ||
+         GetCopied(Mask) != GetCopied(PrevMask)))
+      return false;
+  }
+  if (Mask == RISCV::V0) {
     const MachineBasicBlock *MBB = Root.getParent();
     const MachineBasicBlock::const_reverse_iterator It1(&Root);
     const MachineBasicBlock::const_reverse_iterator It2(&Prev);

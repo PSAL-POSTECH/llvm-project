@@ -42,6 +42,9 @@ createRISCVMachObjectWriter(uint32_t CPUType, uint32_t CPUSubtype);
 
 namespace RISCV {
 void updateCZceFeatureImplications(MCSubtargetInfo &STI);
+
+/// How many of v0-v255 there are: 32 but for -riscv-vector-registers.
+unsigned getNumVectorRegisters();
 }
 
 } // namespace llvm
